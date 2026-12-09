@@ -10,6 +10,8 @@ Kişisel portfolyo / CV web sitesi.
 - Bu proje COSA Ops'tan tamamen bağımsızdır.
 - Büyük işlerde önce plan çıkar, onay almadan uygulamaya geçme.
 - Herkese açık sayfalara kişisel bilgi (telefon, adres) eklemeden önce sor.
+- Kontroller: `npm run check` ve `npm run build`.
+- Yayınlamadan (main'e push veya `wrangler deploy`) önce sahibinin açık onayını al. Gerçek yayın mekanizması doğrulanmadı.
 
 ## İş bitince
 - docs/STATUS.md'yi güncelle
