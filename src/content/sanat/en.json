@@ -1,7 +1,7 @@
 {
   "name": "Berkay Yazar",
   "title": "Actor · Improviser · Theatre-Maker",
-  "about": "I have worked in independent theatre in Ankara since 2018. I am a founding member of Gri Şehir Tiyatrosu and Sisifos Sanat, where alongside acting I take on production, organisation and technical work such as lighting and sound operation. I practise physical theatre and improvisation, and work with Cosa Sahne on improvisation performances and workshop organisation. Working with limited resources has taught me to think of performance together with the practical labour that makes it possible.",
+  "about": "I began in a school theatre group in 2014 and have worked in independent theatre in Ankara since 2018, across acting, production and technical roles. I co-founded Gri Şehir Tiyatrosu and Sisifos Sanat. At Cosa Sahne, I perform improvisation, organise workshops and teach acting. I practise physical theatre and improvisation. Working with limited resources has taught me to think of performance together with the practical labour that makes it possible.",
   "sections": [
     {
       "id": "works",
@@ -11,16 +11,16 @@
         {
           "id": "waiting-for-waiting-for-godot",
           "featured": true,
-          "ongoing": true,
           "date": "2025-01",
           "categories": [
             "acting",
             "production"
           ],
           "title": "Waiting for Waiting for Godot (Ester)",
-          "meta": "Sisifos Sanat, 2025–Present",
+          "meta": "Sisifos Sanat, 2025–Feb 2026",
           "roles": [
             "Actor (Ester)",
+            "Co-producer",
             "Production and technical coordination"
           ],
           "text": "By Dave Hanson. A three-person meta-theatrical comedy about two actors endlessly waiting to rehearse Waiting for Godot. Alongside acting, I coordinated logistics and resources and designed an adaptable stage layout and technical rider for a touring-friendly setup with minimal equipment."
@@ -33,11 +33,11 @@
             "acting"
           ],
           "title": "Kaktüslü Adam (The Man With The Cactus Plant)",
-          "meta": "Sisifos Sanat, 2023",
+          "meta": "Sisifos Sanat, 2023–Jan 2024",
           "roles": [
             "Actor (Kaktüslü Adam)"
           ],
-          "text": "Written and directed by Burak Efe Meyilli, an absurd play about unemployment and systemic pressure seen through a grotesque lens. I performed in the 2023 revival, interpreting the text through a distinct physical score and grotesque character makeup. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards."
+          "text": "Written and directed by Burak Efe Meyilli, an absurd play about unemployment and systemic pressure seen through a grotesque lens. I performed in the 2023 revival, interpreting the text through a distinct physical score and grotesque character makeup. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards. The production had its final performance in January 2024."
         },
         {
           "id": "kaktuslu-adam-2021",
@@ -77,13 +77,13 @@
         },
         {
           "id": "ahlar-agaci",
-          "date": "2023",
+          "date": "2023-01",
           "categories": [
             "production",
             "technical"
           ],
           "title": "Ah'lar Ağacı (The Tree of Ah's)",
-          "meta": "Gri Şehir Tiyatrosu, 2023",
+          "meta": "Gri Şehir Tiyatrosu, Jan–Jun 2023",
           "roles": [
             "Technical operation (lighting)",
             "Production and stage setup"
@@ -110,15 +110,15 @@
         {
           "id": "leenane",
           "featured": true,
-          "date": "2022",
+          "date": "2022-05",
           "categories": [
             "acting",
             "production"
           ],
-          "title": "The Beauty Queen of Leenane",
-          "meta": "Gri Şehir Tiyatrosu, 2022–2023",
+          "title": "The Beauty Queen of Leenane (Pato)",
+          "meta": "Gri Şehir Tiyatrosu, May 2022–May 2023",
           "roles": [
-            "Actor",
+            "Actor (Pato)",
             "Stage setup"
           ],
           "text": "The company's return to the stage after the pandemic and its most frequently performed production. Also responsible for installing key set components, including a working tap and plumbing system."
@@ -130,10 +130,10 @@
           "categories": [
             "acting"
           ],
-          "title": "Dr. Jekyll & Mr. Hyde",
+          "title": "Dr. Jekyll & Mr. Hyde (Dr. Lanyon / Hyde 2)",
           "meta": "Gri Şehir Tiyatrosu, 2018–2020",
           "roles": [
-            "Actor"
+            "Actor (Dr. Lanyon / Hyde 2)"
           ],
           "text": "The Turkish premiere. Ten distinct spaces created with four chairs, a coffee table, a trunk and a rotating door; sold-out audiences and touring before the pandemic ended the run."
         },
@@ -143,29 +143,33 @@
           "categories": [
             "acting"
           ],
-          "title": "Colonel Bird",
+          "title": "Colonel Bird (Davud)",
           "meta": "Gri Şehir Tiyatrosu, 2018–2019",
           "roles": [
-            "Actor"
+            "Actor (Davud)"
           ],
           "text": "The company's debut and first fully independent production."
         },
         {
           "id": "kirik-pot-dogaclama",
-          "date": "2026-05",
+          "date": "2025-07",
           "featured": true,
           "ongoing": true,
           "categories": [
             "improvisation"
           ],
           "title": "Kırık Pot Doğaçlama",
-          "meta": "May 2026–Present · Fade Stage · Short-form improvisation",
-          "text": "Short-form improvisation work and stage performances with Kırık Pot Doğaçlama.",
+          "meta": "Jul 2025–Present · Cosa Sahne · First performance: May 2026",
+          "text": "The ensemble began improvisation classes at Cosa Sahne in July 2025, continued through the season and first performed under the name Kırık Pot at Fade Stage in May 2026. We continue classes and rehearsals at Cosa Sahne. I perform short-form improvisation and theatre sports, contribute to organisation through my responsibilities at Cosa Sahne, and work with the team on new performance formats.",
           "links": [
             {
               "label": "Instagram @kirikpotdogaclama",
               "url": "https://www.instagram.com/kirikpotdogaclama/"
             }
+          ],
+          "roles": [
+            "Performer",
+            "Organisational support"
           ]
         },
         {
@@ -175,9 +179,12 @@
           "categories": [
             "improvisation"
           ],
-          "title": "DasDas Improvisation Festival",
-          "meta": "September 2026 · DasDas, Istanbul · Cosa Sahne",
-          "text": "Improvisational theatre performance with Cosa Sahne at the DasDas Improvisation Festival."
+          "title": "DasDas Improvisational Theatre Festival",
+          "meta": "5 Sep 2026 · DasDas, Istanbul · Cosa Sahne",
+          "text": "At the 4–6 September 2026 festival, which brought together improvisation ensembles from across Türkiye, I performed with Cosa Sahne on 5 September in a one-hour show of short- and medium-form improvisation.",
+          "roles": [
+            "Performer"
+          ]
         },
         {
           "id": "lysistrata-nin-elmasi",
@@ -189,7 +196,13 @@
           "title": "Lysistrata'nın Elması",
           "company": "Aksi Tiyatro",
           "meta": "Aksi Tiyatro · 2026–Present",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
+          ]
         },
         {
           "id": "domuz",
@@ -201,7 +214,13 @@
           "title": "Domuz",
           "company": "Farabi Sahnesi",
           "meta": "Farabi Sahnesi · 2026–Present",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
+          ]
         },
         {
           "id": "rumuz-goncagul",
@@ -213,7 +232,13 @@
           "title": "Rumuz Goncagül",
           "company": "MasKumpanya",
           "meta": "MasKumpanya · 2026–Present",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
+          ]
         },
         {
           "id": "yapay-zamanlar",
@@ -227,7 +252,10 @@
           "meta": "Bedi Sanat · 2026–Present",
           "ongoing": true,
           "roles": [
-            "Stage manager (reji direktörü)"
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
           ]
         },
         {
@@ -242,7 +270,10 @@
           "meta": "Bedi Sanat · 2026–Present",
           "ongoing": true,
           "roles": [
-            "Stage manager (reji direktörü)"
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
           ]
         },
         {
@@ -254,7 +285,14 @@
           ],
           "title": "Kocasını Pişiren Kadınlar",
           "company": "Aksi Tiyatro",
-          "meta": "Aksi Tiyatro · June 2026"
+          "meta": "Aksi Tiyatro · 3 and 30 June 2026",
+          "roles": [
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
+          ],
+          "text": "The final performance took place on 30 June 2026."
         },
         {
           "id": "ispirtizma",
@@ -265,7 +303,39 @@
           ],
           "title": "İspirtizma",
           "company": "Mustafa Budak Lab",
-          "meta": "Mustafa Budak Lab · March–May 2026"
+          "meta": "Mustafa Budak Lab · March–May 2026",
+          "roles": [
+            "Lighting and sound operation",
+            "Lighting realisation",
+            "Set installation and dismantling",
+            "Organisational support"
+          ]
+        },
+        {
+          "id": "teleport-2024",
+          "date": "2024",
+          "categories": [
+            "technical"
+          ],
+          "title": "Teleport",
+          "meta": "Sisifos Sanat, 2024",
+          "roles": [
+            "Technical support"
+          ]
+        },
+        {
+          "id": "ormanlardan-hemen-onceki-gece",
+          "date": "2022",
+          "categories": [
+            "production",
+            "technical"
+          ],
+          "title": "Ormanlardan Hemen Önceki Gece",
+          "meta": "Sisifos Sanat, 2022",
+          "roles": [
+            "Organisational support",
+            "Technical support"
+          ]
         }
       ],
       "filters": [
@@ -291,12 +361,12 @@
             "Production coordination",
             "Technical and backstage work"
           ],
-          "text": "Involved in Colonel Bird, Dr. Jekyll & Mr. Hyde, The Beauty Queen of Leenane and Ah'lar Ağacı."
+          "text": "Involved in Colonel Bird, Dr. Jekyll & Mr. Hyde, The Beauty Queen of Leenane and Ah'lar Ağacı. The company is now effectively inactive."
         },
         {
           "id": "sisifos-sanat",
           "title": "Sisifos Sanat",
-          "meta": "2021–2026",
+          "meta": "2021–Present · Last performance: Feb 2026",
           "roles": [
             "Founding member",
             "Acting",
@@ -305,20 +375,21 @@
             "Festival and venue organisation",
             "Technical operation"
           ],
-          "text": "Involved in Kaktüslü Adam, Art and Waiting for Waiting for Godot."
+          "text": "Involved in Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Art, Teleport and Waiting for Waiting for Godot. I remain affiliated with the company, which has had no new production since Godot's final performance in February 2026."
         },
         {
           "id": "cosa-sahne",
           "title": "Cosa Sahne",
-          "meta": "2026–Present",
+          "meta": "Sep 2025–Present",
           "roles": [
             "Theatre workshop organisation",
             "Improvisation",
             "Performance organisation",
             "Instructor and participant coordination",
-            "Rehearsal and venue operations"
+            "Rehearsal and venue operations",
+            "Acting instructor (Jul 2026–)"
           ],
-          "text": "Improvisation performances and theatre workshops."
+          "text": "I began attending workshops in 2025 and joined the team around September 2025. I have taught acting since July 2026."
         }
       ]
     },
@@ -339,9 +410,11 @@
             "Production coordination",
             "Festival technical requirements",
             "Technical riders",
-            "Touring adaptations"
+            "Touring adaptations",
+            "Set installation and dismantling",
+            "General organisational support"
           ],
-          "text": "Technical and production work as a founding member of Gri Şehir Tiyatrosu and Sisifos Sanat. I also work freelance in lighting and sound realisation and operation."
+          "text": "Alongside my production and technical work at Gri Şehir Tiyatrosu and Sisifos Sanat, I undertake freelance lighting and sound operation, lighting realisation, set installation and dismantling, and general organisational support."
         }
       ]
     },
@@ -353,15 +426,46 @@
         {
           "id": "cosa-sahne-atolyesi",
           "date": "2026-07",
-          "title": "Cosa Sahne: Drama, Improvisation & Theatre Workshop",
-          "meta": "July–September 2026 · Cosa Sahne · Eight-week programme · Acting techniques and theatre",
+          "title": "Cosa Sahne: Acting Techniques & Theatre Workshop",
+          "meta": "July–September 2026 · Cosa Sahne · Eight-week programme",
           "roles": [
             "Instructor",
             "Facilitator",
             "Assistant",
             "Organiser"
           ],
-          "text": "Group theatre and improvisation exercises, acting and scene work."
+          "text": "The programme began with ensemble and circle work, followed by Lecoq-based acting, Laban movement analysis and text work. It concluded with participants presenting monologues."
+        },
+        {
+          "id": "isc-cappadocia-2026",
+          "date": "2026-04",
+          "title": "International Stage Camp (ISC) – Shakespeare’s Globe Cappadocia Edition",
+          "meta": "No Tiyatro · 23–26 Apr 2026",
+          "roles": [
+            "On-site operations officer"
+          ],
+          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
+        },
+        {
+          "id": "isc-ephesus-2026",
+          "date": "2026-07",
+          "title": "International Stage Camp (ISC) – Ephesus Edition (II)",
+          "meta": "No Tiyatro · 23–26 Jul 2026",
+          "roles": [
+            "On-site operations officer"
+          ],
+          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
+        },
+        {
+          "id": "cosa-sahne-oyun-cikarma",
+          "date": "2026-10",
+          "ongoing": true,
+          "title": "Cosa Sahne: Play Production Workshop",
+          "meta": "Oct 2026–Present · Expected completion: June 2027",
+          "roles": [
+            "Instructor"
+          ],
+          "text": "Building on the ensemble, acting and text work of the summer workshop, the group selected Sam Bobrick’s Yolcular. We are currently working towards staging the play."
         }
       ]
     },
@@ -382,22 +486,22 @@
         },
         {
           "id": "meisner",
-          "date": "2025-05",
+          "date": "2025-04",
           "categories": [
             "acting"
           ],
           "title": "Meisner-based Acting",
-          "meta": "Aras Kösedağ, May & Jul 2025",
+          "meta": "Aras Kösedağ, Apr and Jul 2025",
           "text": "Listening, impulsive reaction, subtext and moment-to-moment presence through Meisner's repetition. Helped organise a follow-up workshop for Sisifos Sanat."
         },
         {
           "id": "laban",
-          "date": "2024-06",
+          "date": "2025-06",
           "categories": [
             "physical"
           ],
           "title": "Laban Movement Analysis",
-          "meta": "Ümit Erlim, Jun 2024",
+          "meta": "Ümit Erlim, Jun 2025",
           "text": "Effort actions, spatial orientation, weight–time–flow dynamics and embodied character work."
         },
         {
@@ -476,7 +580,8 @@
             "improvisation"
           ],
           "title": "Spolin-based Improvisation",
-          "meta": "Jason Hale"
+          "meta": "Jason Hale, Nov 2024",
+          "date": "2024-11"
         },
         {
           "id": "eskicioglu-mime",
@@ -484,7 +589,8 @@
             "physical"
           ],
           "title": "Gesture, Mime and Pantomime",
-          "meta": "Tuğba Eskicioğlu"
+          "meta": "Tuğba Eskicioğlu, Apr 2025",
+          "date": "2025-04"
         },
         {
           "id": "sarikaya-viewpoints",
@@ -492,7 +598,8 @@
             "physical"
           ],
           "title": "Viewpoints",
-          "meta": "Pelin Sarıkaya"
+          "meta": "Pelin Sarıkaya, 18 Oct 2025 · 3 hours",
+          "date": "2025-10"
         },
         {
           "id": "glass-physical-ensemble",
@@ -500,15 +607,8 @@
             "physical"
           ],
           "title": "Physical Theatre & Ensemble",
-          "meta": "David Glass"
-        },
-        {
-          "id": "hunter-physical-performance",
-          "categories": [
-            "physical"
-          ],
-          "title": "Physical Performance",
-          "meta": "Paul Hunter"
+          "meta": "David Glass, 5–7 Dec 2025",
+          "date": "2025-12"
         },
         {
           "id": "meindl-self-tape",
@@ -516,7 +616,8 @@
             "acting"
           ],
           "title": "Self-tape / Screen Acting",
-          "meta": "Anthony Meindl"
+          "meta": "Anthony Meindl, 20–21 Dec 2025",
+          "date": "2025-12"
         },
         {
           "id": "letailleur-acting",
@@ -524,7 +625,8 @@
             "acting"
           ],
           "title": "Acting",
-          "meta": "Erica Letailleur"
+          "meta": "Erica Letailleur, Nov 2024",
+          "date": "2024-11"
         },
         {
           "id": "tuncer-acting",
@@ -532,7 +634,42 @@
             "acting"
           ],
           "title": "Theatre / Acting",
-          "meta": "Kubilay QB Tunçer"
+          "meta": "Kubilay QB Tunçer, Jan 2025",
+          "date": "2025-01"
+        },
+        {
+          "id": "school-theatre",
+          "date": "2014",
+          "categories": [
+            "acting"
+          ],
+          "title": "School theatre group",
+          "meta": "2014–2015"
+        },
+        {
+          "id": "baskent-theatre",
+          "date": "2016",
+          "categories": [
+            "acting",
+            "physical",
+            "improvisation",
+            "creation"
+          ],
+          "title": "Başkent University Theatre Society",
+          "meta": "2016–2019",
+          "text": "Instructor-led practice in acting, movement, voice, breath, improvisation, character analysis and dramaturgy. The society produced an average of two plays per year."
+        },
+        {
+          "id": "isc-winter-2026",
+          "date": "2026-01",
+          "categories": [
+            "creation"
+          ],
+          "title": "International Stage Camp (ISC) – Winter Edition",
+          "meta": "No Tiyatro · 29 Jan–1 Feb 2026 · Eve Leigh, Simon Stephens",
+          "roles": [
+            "Participant"
+          ]
         }
       ],
       "filters": [
@@ -558,7 +695,7 @@
         {
           "id": "skill-improvisation",
           "title": "Improvisation",
-          "practice": "Long-form and short-form improvisation practice; short-form stage performances.",
+          "practice": "Long- and short-form improvisation practice; short- and medium-form stage performances and theatre sports.",
           "training": "Spolin-based improvisation."
         },
         {
@@ -575,7 +712,7 @@
         {
           "id": "skill-technical",
           "title": "Technical Theatre",
-          "practice": "Lighting and sound operation, lighting realisation, technical and stage setup, technical riders."
+          "practice": "Lighting and sound operation, lighting realisation, technical setup, set installation and dismantling, and technical rider preparation."
         },
         {
           "id": "skill-production",
@@ -586,12 +723,12 @@
         {
           "id": "skill-facilitation",
           "title": "Workshop Facilitation",
-          "practice": "Organisation and facilitation of the Cosa Sahne workshop; helped organise a follow-up workshop for Sisifos Sanat."
+          "practice": "Acting instruction and organisation in Cosa Sahne’s acting techniques and play production workshops; support in organising a follow-up workshop for Sisifos Sanat."
         },
         {
           "id": "skill-languages",
           "title": "Languages",
-          "text": "Turkish (native), English (B2, working proficiency; TOEFL iBT 87)."
+          "text": "Turkish (native), English (B2, working proficiency; TOEFL iBT 87, 2021)."
         }
       ]
     },

@@ -29,7 +29,11 @@
       "physical": "Fiziksel Tiyatro",
       "creation": "Yazı ve Yönetmenlik",
       "freelance": "Freelance Teknik Tiyatro"
-    }
+    },
+    "currentWorks": "Güncel Sahne Çalışmaları",
+    "currentWorksNav": "Sahnede",
+    "allWorks": "Tüm Çalışmalar",
+    "allWorksNav": "Tüm Krediler"
   },
   "en": {
     "pick": "Choose a profile",
@@ -61,6 +65,10 @@
       "physical": "Physical Theatre",
       "creation": "Writing & Directing",
       "freelance": "Freelance Technical Theatre"
-    }
+    },
+    "currentWorks": "Current Stage Work",
+    "currentWorksNav": "Current",
+    "allWorks": "All Works",
+    "allWorksNav": "All Credits"
   }
 }

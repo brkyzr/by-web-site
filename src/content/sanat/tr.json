@@ -1,7 +1,7 @@
 {
   "name": "Berkay Yazar",
   "title": "Oyuncu · Doğaçlamacı · Tiyatro Yapımcısı",
-  "about": "2018'den beri Ankara'da bağımsız tiyatro topluluklarında çalışıyorum. Gri Şehir Tiyatrosu ve Sisifos Sanat'ın kurucu üyesiyim; oyunculuğun yanında prodüksiyon, organizasyon ve ışık, ses operasyonu gibi teknik işleri üstleniyorum. Fiziksel tiyatro ve doğaçlama çalışıyor, Cosa Sahne ile doğaçlama performansları ve atölye organizasyonu yapıyorum. Kısıtlı imkânlarla çalışmak, performansı onu mümkün kılan pratik emekle birlikte düşünmemi sağladı.",
+  "about": "Tiyatroya 2014'te lise topluluğunda başladım. 2018'den beri Ankara'da bağımsız tiyatro yapımlarında oyunculuk, prodüksiyon ve teknik görevler üstleniyorum. Gri Şehir Tiyatrosu ve Sisifos Sanat'ın kurucularındanım. Cosa Sahne'de doğaçlama performansları, atölye organizasyonu ve oyunculuk eğitmenliği yapıyorum. Fiziksel tiyatro ve doğaçlama çalışıyorum. Kısıtlı imkânlarla çalışmak, performansı onu mümkün kılan pratik emekle birlikte düşünmemi sağladı.",
   "sections": [
     {
       "id": "works",
@@ -11,16 +11,16 @@
         {
           "id": "waiting-for-waiting-for-godot",
           "featured": true,
-          "ongoing": true,
           "date": "2025-01",
           "categories": [
             "acting",
             "production"
           ],
           "title": "Godot'yu Beklerken'i Beklerken (Ester)",
-          "meta": "Sisifos Sanat, 2025–Devam ediyor",
+          "meta": "Sisifos Sanat, 2025–Şubat 2026",
           "roles": [
             "Oyuncu (Ester)",
+            "Ortak yapımcı",
             "Prodüksiyon ve teknik koordinasyon"
           ],
           "text": "Dave Hanson'ın yazdığı, Godot'yu Beklerken'i prova etmeyi sonsuza dek bekleyen iki oyuncuyu anlatan üç kişilik meta-tiyatral komedi. Oyunculuğun yanında lojistik ve kaynakları koordine ettim; asgari ekipmanla turneye uygun, uyarlanabilir bir sahne düzeni ve teknik rider tasarladım."
@@ -33,11 +33,11 @@
             "acting"
           ],
           "title": "Kaktüslü Adam",
-          "meta": "Sisifos Sanat, 2023",
+          "meta": "Sisifos Sanat, 2023–Ocak 2024",
           "roles": [
             "Oyuncu (Kaktüslü Adam)"
           ],
-          "text": "Burak Efe Meyilli'nin yazıp yönettiği, işsizlik ve sistemsel baskıyı grotesk bir bakışla ele alan absürt oyun. 2023'teki yeniden sahnelemede oyuncu olarak yer aldım; metni özgün bir fiziksel partitür ve grotesk karakter makyajıyla yorumladım. Oyunun metni, Direklerarası Seyirci Ödülleri'nde \"En İyi Oyun Yazarı\" ödülünü aldı."
+          "text": "Burak Efe Meyilli'nin yazıp yönettiği, işsizlik ve sistemsel baskıyı grotesk bir bakışla ele alan absürt oyun. 2023'teki yeniden sahnelemede oyuncu olarak yer aldım; metni özgün bir fiziksel partitür ve grotesk karakter makyajıyla yorumladım. Oyunun metni, Direklerarası Seyirci Ödülleri'nde \"En İyi Oyun Yazarı\" ödülünü aldı. Oyun Ocak 2024’te son kez sahnelendi."
         },
         {
           "id": "kaktuslu-adam-2021",
@@ -77,13 +77,13 @@
         },
         {
           "id": "ahlar-agaci",
-          "date": "2023",
+          "date": "2023-01",
           "categories": [
             "production",
             "technical"
           ],
           "title": "Ah'lar Ağacı",
-          "meta": "Gri Şehir Tiyatrosu, 2023",
+          "meta": "Gri Şehir Tiyatrosu, Ocak–Haziran 2023",
           "roles": [
             "Teknik operasyon (ışık)",
             "Prodüksiyon ve sahne kurulumu"
@@ -110,15 +110,15 @@
         {
           "id": "leenane",
           "featured": true,
-          "date": "2022",
+          "date": "2022-05",
           "categories": [
             "acting",
             "production"
           ],
-          "title": "Leenane'in Güzellik Kraliçesi",
-          "meta": "Gri Şehir Tiyatrosu, 2022–2023",
+          "title": "Leenane'in Güzellik Kraliçesi (Pato)",
+          "meta": "Gri Şehir Tiyatrosu, Mayıs 2022–Mayıs 2023",
           "roles": [
-            "Oyuncu",
+            "Oyuncu (Pato)",
             "Sahne kurulumu"
           ],
           "text": "Topluluğun pandemi sonrası sahneye dönüşü ve repertuvarının en çok oynanan yapımı. Çalışan musluk ve tesisat sistemi dahil kritik dekor parçalarının kurulumundan da sorumluydum."
@@ -130,10 +130,10 @@
           "categories": [
             "acting"
           ],
-          "title": "Dr. Jekyll ile Bay Hyde",
+          "title": "Dr. Jekyll ile Bay Hyde (Dr. Lanyon / Hyde 2)",
           "meta": "Gri Şehir Tiyatrosu, 2018–2020",
           "roles": [
-            "Oyuncu"
+            "Oyuncu (Dr. Lanyon / Hyde 2)"
           ],
           "text": "Türkiye prömiyeri. Dört sandalye, bir sehpa, bir sandık ve döner bir kapıyla on farklı mekân yaratıldı; pandemi oyunu bitirene kadar biletler tükendi ve turne yapıldı."
         },
@@ -143,29 +143,33 @@
           "categories": [
             "acting"
           ],
-          "title": "Albay Kuş",
+          "title": "Albay Kuş (Davud)",
           "meta": "Gri Şehir Tiyatrosu, 2018–2019",
           "roles": [
-            "Oyuncu"
+            "Oyuncu (Davud)"
           ],
           "text": "Topluluğun ilk yapımı ve tamamen bağımsız ilk projesi."
         },
         {
           "id": "kirik-pot-dogaclama",
-          "date": "2026-05",
+          "date": "2025-07",
           "featured": true,
           "ongoing": true,
           "categories": [
             "improvisation"
           ],
           "title": "Kırık Pot Doğaçlama",
-          "meta": "Mayıs 2026–Devam ediyor · Fade Stage · Kısa form doğaçlama",
-          "text": "Kırık Pot Doğaçlama ile kısa form doğaçlama çalışmaları ve sahne performansları.",
+          "meta": "Temmuz 2025–Devam ediyor · Cosa Sahne · İlk gösteri: Mayıs 2026",
+          "text": "Temmuz 2025’te Cosa Sahne’nin doğaçlama dersleriyle başlayan ekip sezon boyunca çalışmalarını sürdürdü ve Mayıs 2026’da Kırık Pot adıyla Fade Stage’de ilk kez sahneye çıktı. Ders ve provalarımız Cosa Sahne bünyesinde devam ediyor. Oyuncu olarak kısa form ve tiyatro sporu gösterilerinde yer alıyor, Cosa Sahne’deki görevlerim kapsamında organizasyona da katkıda bulunuyorum. Yeni gösteri formatları üzerinde çalışıyoruz.",
           "links": [
             {
               "label": "Instagram @kirikpotdogaclama",
               "url": "https://www.instagram.com/kirikpotdogaclama/"
             }
+          ],
+          "roles": [
+            "Oyuncu",
+            "Organizasyon desteği"
           ]
         },
         {
@@ -175,9 +179,12 @@
           "categories": [
             "improvisation"
           ],
-          "title": "DasDas Doğaçlama Festivali",
-          "meta": "Eylül 2026 · DasDas, İstanbul · Cosa Sahne",
-          "text": "Cosa Sahne ekibiyle DasDas Doğaçlama Festivali kapsamında doğaçlama tiyatro performansı."
+          "title": "DasDas Doğaçlama Tiyatro Festivali",
+          "meta": "5 Eylül 2026 · DasDas, İstanbul · Cosa Sahne",
+          "text": "4–6 Eylül 2026 tarihlerinde Türkiye’nin farklı şehirlerinden doğaçlama topluluklarının katıldığı festivalde, Cosa Sahne ekibiyle 5 Eylül’de bir saatlik kısa ve orta form doğaçlama gösterisi gerçekleştirdik.",
+          "roles": [
+            "Oyuncu"
+          ]
         },
         {
           "id": "lysistrata-nin-elmasi",
@@ -189,7 +196,13 @@
           "title": "Lysistrata'nın Elması",
           "company": "Aksi Tiyatro",
           "meta": "Aksi Tiyatro · 2026–Devam ediyor",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
+          ]
         },
         {
           "id": "domuz",
@@ -201,7 +214,13 @@
           "title": "Domuz",
           "company": "Farabi Sahnesi",
           "meta": "Farabi Sahnesi · 2026–Devam ediyor",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
+          ]
         },
         {
           "id": "rumuz-goncagul",
@@ -213,7 +232,13 @@
           "title": "Rumuz Goncagül",
           "company": "MasKumpanya",
           "meta": "MasKumpanya · 2026–Devam ediyor",
-          "ongoing": true
+          "ongoing": true,
+          "roles": [
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
+          ]
         },
         {
           "id": "yapay-zamanlar",
@@ -227,7 +252,10 @@
           "meta": "Bedi Sanat · 2026–Devam ediyor",
           "ongoing": true,
           "roles": [
-            "Reji direktörü"
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
           ]
         },
         {
@@ -242,7 +270,10 @@
           "meta": "Bedi Sanat · 2026–Devam ediyor",
           "ongoing": true,
           "roles": [
-            "Reji direktörü"
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
           ]
         },
         {
@@ -254,7 +285,14 @@
           ],
           "title": "Kocasını Pişiren Kadınlar",
           "company": "Aksi Tiyatro",
-          "meta": "Aksi Tiyatro · Haziran 2026"
+          "meta": "Aksi Tiyatro · 3 ve 30 Haziran 2026",
+          "roles": [
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
+          ],
+          "text": "Son temsil 30 Haziran 2026’da gerçekleşti."
         },
         {
           "id": "ispirtizma",
@@ -265,7 +303,39 @@
           ],
           "title": "İspirtizma",
           "company": "Mustafa Budak Lab",
-          "meta": "Mustafa Budak Lab · Mart–Mayıs 2026"
+          "meta": "Mustafa Budak Lab · Mart–Mayıs 2026",
+          "roles": [
+            "Işık ve ses operatörlüğü",
+            "Işık realizasyonu",
+            "Dekor kurulum ve sökümü",
+            "Organizasyon desteği"
+          ]
+        },
+        {
+          "id": "teleport-2024",
+          "date": "2024",
+          "categories": [
+            "technical"
+          ],
+          "title": "Teleport",
+          "meta": "Sisifos Sanat, 2024",
+          "roles": [
+            "Teknik destek"
+          ]
+        },
+        {
+          "id": "ormanlardan-hemen-onceki-gece",
+          "date": "2022",
+          "categories": [
+            "production",
+            "technical"
+          ],
+          "title": "Ormanlardan Hemen Önceki Gece",
+          "meta": "Sisifos Sanat, 2022",
+          "roles": [
+            "Organizasyon desteği",
+            "Teknik destek"
+          ]
         }
       ],
       "filters": [
@@ -291,12 +361,12 @@
             "Prodüksiyon koordinasyonu",
             "Teknik ve sahne arkası çalışmalar"
           ],
-          "text": "Albay Kuş, Dr. Jekyll ile Bay Hyde, Leenane'in Güzellik Kraliçesi ve Ah'lar Ağacı yapımlarında yer aldım."
+          "text": "Albay Kuş, Dr. Jekyll ile Bay Hyde, Leenane'in Güzellik Kraliçesi ve Ah'lar Ağacı yapımlarında yer aldım. Topluluk bugün fiilen faaliyet göstermiyor."
         },
         {
           "id": "sisifos-sanat",
           "title": "Sisifos Sanat",
-          "meta": "2021–2026",
+          "meta": "2021–Devam ediyor · Son temsil: Şubat 2026",
           "roles": [
             "Kurucu üye",
             "Oyunculuk",
@@ -305,20 +375,21 @@
             "Festival ve mekân organizasyonu",
             "Teknik operasyon"
           ],
-          "text": "Kaktüslü Adam, Sanat ve Godot'yu Beklerken'i Beklerken yapımlarında yer aldım."
+          "text": "Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Sanat, Teleport ve Godot'yu Beklerken'i Beklerken yapımlarında yer aldım. Toplulukla bağım sürüyor. Oyunun Şubat 2026'daki finalinden beri yeni bir yapım çıkmadı."
         },
         {
           "id": "cosa-sahne",
           "title": "Cosa Sahne",
-          "meta": "2026–Devam ediyor",
+          "meta": "Eylül 2025–Devam ediyor",
           "roles": [
             "Tiyatro atölyesi organizasyonu",
             "Doğaçlama",
             "Performans organizasyonu",
             "Eğitmen ve katılımcı koordinasyonu",
-            "Prova ve mekân operasyonları"
+            "Prova ve mekân operasyonları",
+            "Oyunculuk eğitmenliği (Temmuz 2026–)"
           ],
-          "text": "Doğaçlama performansları ve tiyatro atölyeleri."
+          "text": "2025'te atölyelere katılmaya başladım ve yaklaşık Eylül 2025'te ekibe dahil oldum. Temmuz 2026'dan beri oyunculuk eğitmenliği yapıyorum."
         }
       ]
     },
@@ -339,9 +410,11 @@
             "Prodüksiyon koordinasyonu",
             "Festival teknik gereksinimleri",
             "Teknik rider hazırlama",
-            "Turneye uygun uyarlamalar"
+            "Turneye uygun uyarlamalar",
+            "Dekor kurulum ve sökümü",
+            "Genel organizasyon desteği"
           ],
-          "text": "Gri Şehir Tiyatrosu ve Sisifos Sanat'ta kurucu üye olarak yürüttüğüm teknik ve prodüksiyon işleri. Işık ve ses uygulama ve operatörlüğü alanlarında freelance de çalışıyorum."
+          "text": "Gri Şehir Tiyatrosu ve Sisifos Sanat'taki prodüksiyon ve teknik çalışmalarımın yanında freelance yapımlarda ışık ve ses operatörlüğü, ışık realizasyonu, dekor kurulum ve sökümü ile genel organizasyon desteği sağlıyorum."
         }
       ]
     },
@@ -353,15 +426,46 @@
         {
           "id": "cosa-sahne-atolyesi",
           "date": "2026-07",
-          "title": "Cosa Sahne: Drama, Doğaçlama ve Tiyatro Atölyesi",
-          "meta": "Temmuz–Eylül 2026 · Cosa Sahne · Sekiz haftalık program · Oyunculuk teknikleri ve tiyatro",
+          "title": "Cosa Sahne: Oyunculuk Teknikleri ve Tiyatro Atölyesi",
+          "meta": "Temmuz–Eylül 2026 · Cosa Sahne · Sekiz haftalık program",
           "roles": [
             "Eğitmen",
             "Yürütücü",
             "Asistan",
             "Organizatör"
           ],
-          "text": "Grup tiyatrosu ve doğaçlama egzersizleri, oyunculuk ve sahne çalışması."
+          "text": "Ensemble ve çember çalışmalarıyla başlayan programda Lecoq temelli oyunculuk, Laban hareket analizi ve metin üzerine çalışmalar yürüttük. Atölye katılımcıların monolog sunumlarıyla tamamlandı."
+        },
+        {
+          "id": "isc-cappadocia-2026",
+          "date": "2026-04",
+          "title": "International Stage Camp (ISC) – Shakespeare’s Globe Cappadocia Edition",
+          "meta": "No Tiyatro · 23–26 Nisan 2026",
+          "roles": [
+            "Saha operasyon yetkilisi"
+          ],
+          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu."
+        },
+        {
+          "id": "isc-ephesus-2026",
+          "date": "2026-07",
+          "title": "International Stage Camp (ISC) – Ephesus Edition (II)",
+          "meta": "No Tiyatro · 23–26 Temmuz 2026",
+          "roles": [
+            "Saha operasyon yetkilisi"
+          ],
+          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu."
+        },
+        {
+          "id": "cosa-sahne-oyun-cikarma",
+          "date": "2026-10",
+          "ongoing": true,
+          "title": "Cosa Sahne: Oyun Çıkarma Atölyesi",
+          "meta": "Ekim 2026–Devam ediyor · Tahmini bitiş: Haziran 2027",
+          "roles": [
+            "Eğitmen"
+          ],
+          "text": "Yaz atölyesindeki ensemble, oyunculuk ve metin çalışmalarıyla başlayan programda Sam Bobrick’in Yolcular oyunu seçildi. Şu anda oyunun sahnelenmesi üzerine çalışıyoruz."
         }
       ]
     },
@@ -382,22 +486,22 @@
         },
         {
           "id": "meisner",
-          "date": "2025-05",
+          "date": "2025-04",
           "categories": [
             "acting"
           ],
           "title": "Meisner Temelli Oyunculuk",
-          "meta": "Aras Kösedağ, Mayıs ve Temmuz 2025",
+          "meta": "Aras Kösedağ, Nisan ve Temmuz 2025",
           "text": "Meisner'ın tekrar tekniğiyle dinleme, dürtüsel tepki, alt metin ve an'a bağlı varlık. Sisifos Sanat için devam atölyesinin organizasyonuna yardım ettim."
         },
         {
           "id": "laban",
-          "date": "2024-06",
+          "date": "2025-06",
           "categories": [
             "physical"
           ],
           "title": "Laban Hareket Analizi",
-          "meta": "Ümit Erlim, Haziran 2024",
+          "meta": "Ümit Erlim, Haziran 2025",
           "text": "Efor eylemleri, mekânsal yönelim, ağırlık–zaman–akış dinamikleri ve bedensel karakter çalışması."
         },
         {
@@ -476,7 +580,8 @@
             "improvisation"
           ],
           "title": "Spolin Temelli Doğaçlama",
-          "meta": "Jason Hale"
+          "meta": "Jason Hale, Kasım 2024",
+          "date": "2024-11"
         },
         {
           "id": "eskicioglu-mime",
@@ -484,7 +589,8 @@
             "physical"
           ],
           "title": "Jest, Mim ve Pantomim",
-          "meta": "Tuğba Eskicioğlu"
+          "meta": "Tuğba Eskicioğlu, Nisan 2025",
+          "date": "2025-04"
         },
         {
           "id": "sarikaya-viewpoints",
@@ -492,7 +598,8 @@
             "physical"
           ],
           "title": "Viewpoints",
-          "meta": "Pelin Sarıkaya"
+          "meta": "Pelin Sarıkaya, 18 Ekim 2025 · 3 saat",
+          "date": "2025-10"
         },
         {
           "id": "glass-physical-ensemble",
@@ -500,15 +607,8 @@
             "physical"
           ],
           "title": "Fiziksel Tiyatro ve Topluluk Çalışması",
-          "meta": "David Glass"
-        },
-        {
-          "id": "hunter-physical-performance",
-          "categories": [
-            "physical"
-          ],
-          "title": "Fiziksel Performans",
-          "meta": "Paul Hunter"
+          "meta": "David Glass, 5–7 Aralık 2025",
+          "date": "2025-12"
         },
         {
           "id": "meindl-self-tape",
@@ -516,7 +616,8 @@
             "acting"
           ],
           "title": "Kamera Önü Oyunculuk (Self-tape)",
-          "meta": "Anthony Meindl"
+          "meta": "Anthony Meindl, 20–21 Aralık 2025",
+          "date": "2025-12"
         },
         {
           "id": "letailleur-acting",
@@ -524,7 +625,8 @@
             "acting"
           ],
           "title": "Oyunculuk",
-          "meta": "Erica Letailleur"
+          "meta": "Erica Letailleur, Kasım 2024",
+          "date": "2024-11"
         },
         {
           "id": "tuncer-acting",
@@ -532,7 +634,42 @@
             "acting"
           ],
           "title": "Tiyatro / Oyunculuk",
-          "meta": "Kubilay QB Tunçer"
+          "meta": "Kubilay QB Tunçer, Ocak 2025",
+          "date": "2025-01"
+        },
+        {
+          "id": "school-theatre",
+          "date": "2014",
+          "categories": [
+            "acting"
+          ],
+          "title": "Lise tiyatro topluluğu",
+          "meta": "2014–2015"
+        },
+        {
+          "id": "baskent-theatre",
+          "date": "2016",
+          "categories": [
+            "acting",
+            "physical",
+            "improvisation",
+            "creation"
+          ],
+          "title": "Başkent Üniversitesi Tiyatro Topluluğu",
+          "meta": "2016–2019",
+          "text": "Eğitmen eşliğinde oyunculuk, beden, ses, nefes, doğaçlama, karakter analizi ve dramaturji çalışmaları. Yılda ortalama iki oyun üretildi."
+        },
+        {
+          "id": "isc-winter-2026",
+          "date": "2026-01",
+          "categories": [
+            "creation"
+          ],
+          "title": "International Stage Camp (ISC) – Winter Edition",
+          "meta": "No Tiyatro · 29 Ocak–1 Şubat 2026 · Eve Leigh, Simon Stephens",
+          "roles": [
+            "Katılımcı"
+          ]
         }
       ],
       "filters": [
@@ -558,7 +695,7 @@
         {
           "id": "skill-improvisation",
           "title": "Doğaçlama",
-          "practice": "Uzun ve kısa form doğaçlama pratiği; kısa form sahne performansları.",
+          "practice": "Uzun ve kısa form doğaçlama pratiği; kısa ve orta form sahne performansları ve tiyatro sporu.",
           "training": "Spolin temelli doğaçlama."
         },
         {
@@ -575,7 +712,7 @@
         {
           "id": "skill-technical",
           "title": "Teknik Tiyatro",
-          "practice": "Işık ve ses operatörlüğü, ışık uygulama, teknik ve sahne kurulumu, teknik rider hazırlama."
+          "practice": "Işık ve ses operatörlüğü, ışık realizasyonu, teknik kurulum, dekor kurulum ve sökümü, teknik rider hazırlama."
         },
         {
           "id": "skill-production",
@@ -586,12 +723,12 @@
         {
           "id": "skill-facilitation",
           "title": "Atölye Yürütme",
-          "practice": "Cosa Sahne atölyesinin organizasyonu ve yürütülmesi; Sisifos Sanat için devam atölyesinin organizasyonuna destek."
+          "practice": "Cosa Sahne’de oyunculuk teknikleri ve oyun çıkarma atölyelerinde eğitmenlik ve organizasyon; Sisifos Sanat için devam atölyesinin organizasyonuna destek."
         },
         {
           "id": "skill-languages",
           "title": "Diller",
-          "text": "Türkçe (ana dil), İngilizce (B2, çalışma düzeyi; TOEFL iBT 87)."
+          "text": "Türkçe (ana dil), İngilizce (B2, çalışma düzeyi; TOEFL iBT 87, 2021)."
         }
       ]
     },

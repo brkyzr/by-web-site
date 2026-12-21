@@ -5,7 +5,7 @@ import Timeline from './Timeline.astro';
 const { s, p, t, last } = Astro.props;
 const dated = s.items.filter((i) => i.date);
 const undated = s.items.filter((i) => !i.date);
-const timeline = dated.length >= 2;
+const timeline = s.layout !== 'list' && dated.length >= 2;
 const plain = timeline ? undated : s.items;
 const used = new Set(s.items.flatMap((i) => i.categories ?? []));
 const filters = (s.filters ?? []).filter((c) => used.has(c)); // a chip only exists if something carries it

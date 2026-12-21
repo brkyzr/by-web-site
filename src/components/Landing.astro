@@ -14,12 +14,20 @@ const { lang, mode = 'home' } = Astro.props;
 const t = ui[lang];
 const other = lang === 'tr' ? 'en' : 'tr';
 const data = lang === 'tr' ? { sanat: sanatTr, analist: analistTr } : { sanat: sanatEn, analist: analistEn };
+const works = data.sanat.sections.find((s) => s.id === 'works');
+const artSections = data.sanat.sections.flatMap((s) => s.id === 'works' ? [
+  { id: 'featured', title: works.title, nav: works.nav, layout: 'list', items: works.items.filter((i) => i.featured && !i.ongoing) },
+  { id: 'onstage', title: t.currentWorks, nav: t.currentWorksNav, layout: 'list', items: works.items.filter((i) => i.ongoing) },
+  { ...works, title: t.allWorks, nav: t.allWorksNav },
+] : [s]);
+const sections = { sanat: artSections, analist: data.analist.sections };
+
 const url = (l, m) => `/${l}/${m === 'home' ? '' : m + '/'}`;
 const abs = (path) => new URL(path, Astro.site).href;
 const sectionId = (p, id) => {
-  const n = data[p].sections.findIndex((s) => s.id === id);
+  const n = sections[p].findIndex((s) => s.id === id);
   if (n < 0) throw new Error(`no section "${id}" in ${p}`); // build fails if a tile points at a renamed section
-  const sec = data[p].sections[n];
+  const sec = sections[p][n];
   return { n, label: sec.nav ?? sec.title, href: `#${p}-${id}` };
 };
 const link = (p, id) => ({ kind: 'link', label: sectionId(p, id).label, href: sectionId(p, id).href });
@@ -32,16 +40,16 @@ const langTile = (m) => ({ kind: 'lang', label: other.toUpperCase(), href: url(o
 // ponytail: photo(icon, src): src stays empty until real photos land in public/photos/, the icon is the placeholder.
 const tiles = [
   { home: { kind: 'name' } },
-  { home: photo('mask'), sanat: link('sanat', 'works'), analist: link('analist', 'experience') },
+  { home: photo('mask'), sanat: link('sanat', 'featured'), analist: link('analist', 'experience') },
   { home: key('sanat'), sanat: key('sanat', true), analist: key('sanat', false, true) },
   { home: photo('star'), sanat: link('sanat', 'companies'), analist: link('analist', 'projects') },
   { home: langTile('home'), sanat: langTile('sanat'), analist: langTile('analist') },
-  { home: photo('clap') },
+  { home: photo('clap'), sanat: link('sanat', 'onstage') },
   { home: photo('bubble'), sanat: link('sanat', 'production') },
   { home: { kind: 'tagline', label: t.tagline }, sanat: down('sanat'), analist: down('analist') },
   { home: photo('flow'), sanat: link('sanat', 'facilitation'), analist: link('analist', 'education') },
   { home: photo('ticket'), sanat: link('sanat', 'training') },
-  { home: photo('flow') },
+  { home: photo('flow'), sanat: link('sanat', 'works') },
   { home: photo('star'), sanat: link('sanat', 'skills'), analist: link('analist', 'skills') },
   { home: key('analist'), sanat: key('analist', false, true), analist: key('analist', true) },
   { home: photo('mask'), sanat: link('sanat', 'contact'), analist: link('analist', 'contact') },
@@ -97,7 +105,7 @@ const jsonLd = {
       <nav class="bar" data-p={p} aria-label={data[p].title}>
         <a class="bar-name" href="#grid">Berkay Yazar</a>
         <ul>
-          {data[p].sections.map((s, n) => <li><a href={`#${p}-${s.id}`} data-s={`${p}-${s.id}`}>{s.nav ?? s.title}</a></li>)}
+          {sections[p].map((s, n) => <li><a href={`#${p}-${s.id}`} data-s={`${p}-${s.id}`}>{s.nav ?? s.title}</a></li>)}
         </ul>
         <a class="bar-top" href="#grid">{t.top} ↑</a>
       </nav>
@@ -122,8 +130,8 @@ const jsonLd = {
               {cv && <a class="cv-btn" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </div>
           </section>
-          {data[p].sections.map((s, n) => (
-            <Band s={s} p={p} t={t} last={n === data[p].sections.length - 1}>
+          {sections[p].map((s, n) => (
+            <Band s={s} p={p} t={t} last={n === sections[p].length - 1}>
               {cv && s.id === 'contact' && <a class="cv-btn light" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </Band>
           ))}

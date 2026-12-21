@@ -3,23 +3,45 @@
 Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da işaretleyin.
 
 ## Tiyatro & Performans
-- [ ] **Cosa Sahne atölyesi (Temmuz–Eylül 2026, 8 hafta, "Oyunculuk teknikleri ve tiyatro")**: içerik yazılacak (hafta hafta konular, katılımcı sayısı, çıktılar, kullanılan teknikler). Şu an yalnızca kısa bir özet var. Rol: eğitmen, yürütücü, asistan, organizatör (hepsi, kullanıcı onayladı).
-- [ ] **Tarihsiz 8 eğitim** (Jason Hale, Tuğba Eskicioğlu, Pelin Sarıkaya, David Glass, Paul Hunter, Anthony Meindl, Erica Letailleur, Kubilay QB Tunçer): tarih/yıl, resmi atölye başlığı, süre. Şimdilik "Diğer Eğitimler" altında tarihsiz yayında.
-- [ ] **Tek sayfa sanat CV içeriği:** PDF yalnızca seçilmiş çalışmalarla ilerliyor (Godot'yu Beklerken'i Beklerken, Kaktüslü Adam, Sanat, Leenane'in Güzellik Kraliçesi, Feryat, Dr. Jekyll ile Bay Hyde) + topluluklar, doğaçlama, freelance, atölye, diller. Hangi işlerin öne çıkacağı ve neyin çıkarılacağı onaylanacak (işlerde `featured: true` alanı). Eğitimler PDF'de yok.
-- [ ] **Freelance yapımlar** (Seçilmiş Çalışmalar'da "Freelance Teknik Tiyatro" filtresi): rol bazlı filtreler henüz yok. Her yapım için ışık uygulama / ışık operatörlüğü / ses operatörlüğü bilgisi gerekiyor. Şu an yalnızca Bedi Sanat'ın iki yapımı için "Reji direktörü" var. İngilizce karşılığı "Stage manager (reji direktörü)" olarak yazıldı, doğrulanmalı.
-- [ ] **Freelance yapımlar:** yönetmen, mekân, oyun sayıları isteniyorsa (şu an uydurulmadı). Yedi yapımın kesin başlangıç ayları.
-- [ ] **Sisifos Sanat dönemi:** "2021–2026" yazıldı (fiilen bitti). "Devam ediyor" olarak da bırakılabilir, karar sizin.
+- [x] **Cosa Sahne eğitmenliği:** Temmuz–Eylül 2026 Oyunculuk Teknikleri ve Tiyatro (ensemble, çember, Lecoq, Laban, metin, monolog sunumları); Ekim 2026'dan beri Oyun Çıkarma Atölyesi (Sam Bobrick'in Yolcular oyunu, tahmini bitiş Haziran 2027).
+- [ ] **Atölye ayrıntıları (isteğe bağlı):** katılımcı sayıları, hafta hafta program, görseller ve çıktılar.
+- [x] **Eğitim tarihleri:** Jason Hale ve Erica Letailleur Kasım 2024; Kubilay QB Tunçer Ocak 2025; Tuğba Eskicioğlu Nisan 2025 (eski PDTA tiyatro CV'si). Ümit Erlim Haziran 2025, David Glass 5–7 Aralık 2025, Anthony Meindl 20–21 Aralık 2025 (kullanıcı teyidi). Paul Hunter çıkarıldı.
+- [x] **Aras Kösedağ ve Pelin Sarıkaya:** Nisan ve Temmuz 2025 Meisner; Viewpoints 18 Ekim 2025, 3 saat.
+- [ ] **Eğitim envanteri:** diğer eğitimlerin resmi başlıkları, süreleri, varsa belgeleri ve henüz kayıtlı olmayan eğitimler.
+- [x] **Erken tiyatro geçmişi:** lise 2014–2015; Başkent Üniversitesi Tiyatro Topluluğu 2016–2019.
+- [x] **No Tiyatro kampları:** Winter Edition katılımcı, Cappadocia ve Ephesus (II) saha operasyon yetkilisi. Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcı desteği, organizasyon ekibiyle koordinasyon.
+- [ ] **Diğer kamp kayıtları:** varsa yeni edisyonlar, görseller ve etkinlik bağlantıları.
+- [ ] **PDF CV güncellemesi (sonraki aşama):** Son web revizyonu PDF’ye aktarılacak. **Tek sayfa sanat CV içeriği:** PDF yalnızca seçilmiş çalışmalarla ilerliyor (Godot'yu Beklerken'i Beklerken, Kaktüslü Adam, Sanat, Leenane'in Güzellik Kraliçesi, Feryat, Dr. Jekyll ile Bay Hyde) + topluluklar, doğaçlama, freelance, atölye, diller. Hangi işlerin öne çıkacağı ve neyin çıkarılacağı onaylanacak (işlerde `featured: true` alanı). Eğitimler PDF'de yok.
+- [x] **Freelance teknik tiyatro genel görevleri:** ışık ve ses operasyonu, ışık realizasyonu, dekor kurulumu/sökümü, genel organizasyon desteği.
+- [x] **Yapım bazında freelance görevler:** Yedi yapımın tamamında aynı görev kapsamı (ışık/ses operatörlüğü, ışık realizasyonu, dekor kurulum/sökümü, organizasyon desteği) kullanıcı tarafından teyit edildi. Kocasını Pişiren Kadınlar 3 ve 30 Haziran 2026, son temsil 30 Haziran.
+- [ ] **Freelance yapımlar:** yönetmen, mekân, oyun sayıları isteniyorsa (şu an uydurulmadı). Devam eden yapımların ve İspirtizma’nın kesin başlangıç tarihleri gerektiğinde teyit edilecek.
+- [x] **Gri Şehir, Cosa, Sisifos ve Godot kronolojisi:** Gri Şehir 2018–2023, fiilen faaliyet göstermiyor; Cosa'ya 2025'te katılım, yaklaşık Eylül 2025'te ekip üyeliği ve Temmuz 2026'dan beri oyunculuk eğitmenliği. Sisifos'la 2021'den beri bağ sürüyor, Godot Şubat 2026'da final yaptı.
+- [x] **Gri Şehir yapım dönemleri:** Ah'lar Ağacı Ocak–Haziran 2023, Leenane'in Güzellik Kraliçesi Mayıs 2022–Mayıs 2023.
+- [x] **Kaktüslü Adam ve Godot:** Kaktüslü Adam oyunculuk dönemi son temsil Ocak 2024; Godot'ta ortak yapımcı (co-producer).
+- [ ] **Ah'lar Ağacı:** varsa ışık tasarımı kredisi.
+- [x] **Teleport:** Sisifos Sanat, 2024, teknik destek; eski tiyatro CV'lerinden aktarıldı.
+- [x] **Ormanlardan Hemen Önceki Gece (2022):** Sisifos Sanat geçmiş oyunlar belgesinde yer alıyor; kullanıcı organizasyon ve teknik destek görevini teyit etti.
 - [ ] **Gri Şehir Tiyatrosu, Cosa Sahne:** ek rol ayrıntısı ya da resmi unvan varsa (şu an uydurulmadı).
-- [ ] **Kırık Pot Doğaçlama:** "Mayıs 2026–Devam ediyor" yazıldı. Sizin rolünüz (oyuncu?), oyun sayısı, ekip. Şu an yalnızca verilen özet var.
-- [ ] **DasDas Doğaçlama Festivali:** tarih (gün), festival bağlantısı.
+- [x] **Kırık Pot Doğaçlama:** Temmuz 2025 Cosa doğaçlama dersleri, Mayıs 2026 ilk Kırık Pot temsili; oyuncu ve organizasyon desteği, kısa form ve tiyatro sporu. Ders ve provalar Cosa Sahne bünyesinde sürüyor.
+- [ ] **Kırık Pot ayrıntıları (isteğe bağlı):** temsil sayısı, ekip ve yeni formatlar.
+- [x] **DasDas Doğaçlama Tiyatro Festivali:** festival 4–6 Eylül 2026; Cosa Sahne 5 Eylül'de bir saatlik kısa ve orta form gösteri.
+- [ ] **DasDas:** resmi festival bağlantısı ve kullanılabilir fotoğraf/video.
 - [ ] **Fotoğraflar:** headshot, yapım fotoğrafları, afişler. Yapım kayıtlarında `photo` ve `alt` alanları hazır; fotoğraf eklenince siyah-beyaz görünür, üzerine gelince renklenir. Fotoğraflarda başkalarının yüzü varsa yayın izni kullanıcı kararı.
 - [ ] **Paylaşım görseli (`og:image`):** iyi bir portre gelince eklenecek.
 - [ ] **Feryat:** YouTube bağlantısı eklendi. Başka showreel/video var mı?
-- [ ] **Kaktüslü Adam ödülü:** "En İyi Oyun Yazarı" metnin ödülü, oyuncuya ait değil; iki krediye de bu şekilde yazıldı.
+- [x] **Kaktüslü Adam ödülü:** "En İyi Oyun Yazarı" metnin ödülü, oyuncuya ait değil; iki krediye de bu şekilde yazıldı.
 
 ## İş analisti
 - [ ] LinkedIn PDF'inde Hacettepe yüksek lisans (Şubat 2021, bir dönem, kayıt yenilenmedi) var; siteye **eklenmedi**. Eklensin mi?
-- [ ] Analist CV'si 1 sayfaya sığıyor (kontrol edildi).
+- [x] Analist CV'si 1 sayfaya sığıyor (kontrol edildi).
+
+## Portfolyo
+- [ ] Seçilmiş işlerin ayrı proje adresleri, açık kişisel katkılar ve gerçek görseller. İlk örnek Godot; diğer adaylar Kaktüslü Adam, Feryat ve The Drawer Boy.
+- [ ] The Drawer Boy: 22 sayfalık NTS giriş projesinden konsept tasarım vaka çalışması.
+- [ ] COSA OPS ve Kırık Pot Gişe: ayrı dijital vaka çalışmaları; doğrulanmış kapsam ve demo veri.
+- [ ] Başvuruya özel, eğitimleri de içeren sanat CV varyantları.
+- [x] Seçilmiş çalışmalar ve güncel sahne çalışmaları ayrımı; tüm çalışma kredileri ayrıca erişilebilir.
+- [ ] Fotoğraflı 5×3 ızgaranın kutu içeriği, yazarlık alanı kararı ve DESIGN.md.
 
 ## Site
 - [ ] Cloudflare Git otomatik deploy'u çalışmıyor; yayın `wrangler deploy` ile (docs/STATUS.md).
@@ -28,7 +50,7 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 
 ## Dil denetimi (2026-10-14)
 - [ ] **Başlıklarda kalan uzun çizgiler (—):** Eğitimlerde "Maske ve Beden — Commedia dell'Arte"; analist başlıklarında "İş Analisti ve Scrum Master — Innovance Consultancy / Allianz Türkiye", "İş Analisti (Uzman) — Anadolu Sigorta", "Aday Mühendis — FNSS…", "Endüstri Mühendisliği Lisans — Başkent Üniversitesi" gibi. İsterseniz ":" veya virgülle değiştirilir. Tarih aralıklarındaki en tire (2025–2026) kalıyor.
-- [ ] **Rol adı (karakter) olmayan oyunlar:** Leenane'in Güzellik Kraliçesi, Dr. Jekyll ile Bay Hyde, Albay Kuş için karakter adı verisi yok. Eklenince başlığa (Ester gibi) yazılır. Kaktüslü Adam'da karakter adı oyunla aynı olduğu için başlıkta tekrar edilmedi (detayda "Oyuncu (Kaktüslü Adam)").
+- [x] **Karakter adları:** Pato, Dr. Lanyon / Hyde 2 ve Davud eski tiyatro CV'lerinden iki dile aktarıldı. Hyde 2'nin jenerikteki yazımı fırsat olduğunda kontrol edilecek.
 - [ ] **Eğitim açıklamaları** (CV'nizden gelen "hareket, sessizlik, ritim ve fiziksel oyun" gibi sıralamalar) ve **Beceriler'deki kalın "Uygulama / Eğitim" etiketleri:** isteğe bağlı sadeleştirme.
 - [ ] **"Aşağı kaydır" karosu:** fotoğraflar gelince "Çalışmalara git" gibi bir etikete dönüştürülecek.
-- [ ] İngilizce metinlerde İngiliz yazımı esas alındı (organisation, realisation). Kaggle kursu "Data Visualization" özel ad olarak kaldı.
+- [x] İngilizce metinlerde İngiliz yazımı esas alındı (organisation, realisation). Kaggle kursu "Data Visualization" özel ad olarak kaldı.
