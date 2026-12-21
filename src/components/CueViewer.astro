@@ -1,0 +1,87 @@
+---
+// Lighting cue viewer: renders of one camera stacked in a single frame; choosing a cue fades it in over the current one.
+// The fade is presentation only, not cue timing. Prev/next, cue list, arrow keys and an opt-in autoplay (off by default).
+// The line under the frame names the current cue and gives its note.
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/asset.js';
+const { cues, work, lang, t, quality } = Astro.props;
+const imgs = cues.map((c) => asset(work, c.src));
+const name = (c) => `${c.cue} · ${c.label[lang]}`;
+---
+<div class="cv" data-cv>
+  <div class="cv-stage" style={`aspect-ratio:${imgs[0].width} / ${imgs[0].height}`}>
+    {cues.map((c, i) => (
+      <div class:list={['cv-cue', { on: i === 0 }]} aria-hidden={String(i !== 0)}>
+        <Picture src={imgs[i]} alt={c.alt[lang]} widths={[640, 1280, 1920, 2560].filter((w) => w <= imgs[i].width)} sizes="(min-width: 1240px) 1180px, 100vw" formats={['avif', 'webp']} quality={quality} loading="lazy" />
+      </div>
+    ))}
+  </div>
+  <div class="cv-controls">
+    <button type="button" class="chip" data-prev aria-label={t.prev}>←</button>
+    <ol class="cv-list" aria-label={t.cueList}>
+      {cues.map((c, i) => (
+        <li><button type="button" class="chip" data-i={i} data-name={name(c)} data-note={c.note?.[lang] ?? ''} aria-pressed={String(i === 0)}><b>{c.cue}</b> {c.label[lang]}</button></li>
+      ))}
+    </ol>
+    <button type="button" class="chip" data-next aria-label={t.next}>→</button>
+  </div>
+  <div class="cv-status">
+    <p class="cv-now" aria-live="polite"><b>{name(cues[0])}</b> <span>{cues[0].note?.[lang]}</span></p>
+    <button type="button" class="chip" data-play aria-pressed="false">{t.autoplay}</button>
+  </div>
+</div>
+
+<script>
+  const HOLD = 4000; // ms per cue in autoplay
+
+  document.querySelectorAll('[data-cv]').forEach((root) => {
+    const cues = [...root.querySelectorAll('.cv-cue')];
+    const picks = [...root.querySelectorAll('[data-i]')];
+    const play = root.querySelector('[data-play]');
+    const now = root.querySelector('.cv-now');
+    let cur = 0;
+    let timer = 0;
+
+    const show = (n) => {
+      n = (n + cues.length) % cues.length;
+      if (n === cur) return;
+      // the old cue stays fully lit underneath while the new one fades in on top, so the stage never dips
+      cues.forEach((c) => c.classList.remove('under'));
+      cues[cur].classList.replace('on', 'under');
+      const c = cues[n];
+      c.classList.remove('under');
+      c.style.transition = 'none'; // restart from transparent even if this cue was just lit
+      c.offsetWidth;
+      c.style.transition = '';
+      c.classList.add('on');
+      cues.forEach((x, i) => x.setAttribute('aria-hidden', String(i !== n)));
+      picks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      now.querySelector('b').textContent = picks[n].dataset.name;
+      now.querySelector('span').textContent = picks[n].dataset.note;
+      cur = n;
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+      play.setAttribute('aria-pressed', 'false');
+      now.setAttribute('aria-live', 'polite');
+    };
+    const step = (d) => { stop(); show(cur + d); };
+
+    root.querySelector('[data-prev]').addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]').addEventListener('click', () => step(1));
+    picks.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i); }));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else return;
+      e.preventDefault();
+    });
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      play.setAttribute('aria-pressed', 'true');
+      now.setAttribute('aria-live', 'off'); // no announcement every few seconds while it runs
+      timer = setInterval(() => show(cur + 1), HOLD);
+    });
+  });
+</script>

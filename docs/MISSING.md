@@ -37,7 +37,10 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 
 ## Portfolyo
 - [ ] Seçilmiş işlerin ayrı proje adresleri, açık kişisel katkılar ve gerçek görseller. İlk örnek Godot; diğer adaylar Kaktüslü Adam, Feryat ve The Drawer Boy.
-- [ ] The Drawer Boy: 22 sayfalık NTS giriş projesinden konsept tasarım vaka çalışması.
+- [x] The Drawer Boy: NTS giriş projesinden konsept tasarım vaka çalışması (`/{tr,en}/sanat/drawer-boy/`).
+- [ ] **The Drawer Boy alt metinleri:** görsellerden ve çizimlerden yazıldı, sahibi doğrulamalı (seyirci koltukları sahibi tarafından doğrulandı).
+- [ ] **The Drawer Boy Design Documentation PDF'i:** kamuya açılmadan önce sahibi inceleyecek. Özgün belgede fark edilen yazım hataları olduğu gibi bırakıldı: envanterde "Islands (Fill) ve Night Blue", cue sheet'te "Yard ligts fades in".
+- [ ] **PDF CV:** Drawer Boy `featured: true`; bir sonraki `npm run cv` tek sayfalık sanat CV'sine onu da ekler, sayfaya sığması kontrol edilmeli.
 - [ ] COSA OPS ve Kırık Pot Gişe: ayrı dijital vaka çalışmaları; doğrulanmış kapsam ve demo veri.
 - [ ] Başvuruya özel, eğitimleri de içeren sanat CV varyantları.
 - [x] Seçilmiş çalışmalar ve güncel sahne çalışmaları ayrımı; tüm çalışma kredileri ayrıca erişilebilir.

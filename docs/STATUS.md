@@ -17,7 +17,7 @@
 - Kod: `src/components/{Landing,Face,Timeline}.astro`, `src/styles/landing.css`. Fontlar `public/fonts/` (Archivo).
 - Gerçek rotalar + Astro sayfa geçişi (ClientRouter): anahtar kutular bağlantı, Geri düğmesi/başlık/paylaşım düzgün, her rota yalnızca kendi profilini yükler. Meta: canonical, hreflang, OG, JSON-LD Person, sitemap.xml, robots.txt. Bölümlerin `id` alanı var (karolar slug ile bağlı, yanlışsa build düşer).
 - ATS PDF CV: `npm run cv` → `public/cv/berkay-yazar-cv-{sanat,analist}-{tr,en}.pdf` (yerelde Chrome ile üretilir, commit'lenir; içerik değişince yeniden çalıştır). Profil girişinde ve iletişim bölümünde "PDF CV indir" düğmesi.
-- Arama motoru indekslemesi KAPALI (robots.txt Disallow + meta noindex). Açmak için robots.txt içindeki yorumu uygula ve Landing.astro'da `noindex = false` yap.
+- Arama motoru indekslemesi KAPALI (robots.txt Disallow + meta noindex). Açmak için robots.txt içindeki yorumu uygula ve `src/components/Head.astro`'da `noindex = false` yap.
 - Sıradaki: gerçek fotoğraflar/showreel (`kaynak/foto/`), "Öne çıkan / Tam krediler" ayrımı, og:image, DESIGN.md + bağımsız yeniden inceleme.
 
 ## Yayın (2026-10-14)
@@ -48,3 +48,27 @@
 - Takip revizyonu: Kırık Pot ders ve ilk temsil ayı kesinleşti. Bedi Sanat'ın iki kredisinde ayrı reji direktörü unvanı yerine ışık/ses, realizasyon, dekor ve organizasyon görevleri yer aldı. PDF üretimi erteli.
 - Yedi freelance yapımda rol kapsamı eşitlendi; Kocasını Pişiren Kadınlar'ın 3 ve 30 Haziran 2026 tarihleri eklendi. Sisifos'un geçmiş oyunlar belgesinde Ormanlardan Hemen Önceki Gece (2022) saptandı; kişisel görev teyit bekliyor.
 - Ormanlardan Hemen Önceki Gece (2022), organizasyon ve teknik destek kullanıcı teyidiyle eklendi. İnceleme kopyasında seçilmiş, sahnede ve tüm çalışmalar görünümleri ayrıldı; 7 seçilmiş, 6 güncel, 20 toplam kredi. Fotoğraflı ızgara tercih edildi; gerçek görseller özel yerel denemede, nihai kutu seçimi açık.
+
+## Proje sayfaları ve medya, 1. aşama (2026-12-21)
+- Yeni: `/{tr,en}/sanat/<work-id>/` proje sayfası (`src/pages/[lang]/sanat/[work].astro`), `media.json`'da kaydı olan her çalışma için üretilir. İlk sayfa: The Drawer Boy (bağımsız kavramsal tasarım, sahnelenmedi; NTS giriş değerlendirmesi 2026). "Tasarım" filtresi (Tüm Krediler'de) ve "Proje sayfası" bağlantısı eklendi.
+- Galeri (ilk sürüm tek sütundu; v02'de sekmeli `TabViewer.astro`) ve ışık cue görüntüleyici (`CueViewer.astro`: crossfade, ileri/geri, cue listesi, ok tuşları, isteğe bağlı otomatik oynatma, varsayılan kapalı; hareketi azalt ayarında geçiş anlık).
+- Medya akışı: orijinaller `kaynak/medya/<work-id>/` (gitignore'da) → `npm run media` → web kopyaları `src/assets/works/<work-id>/` (2560 px JPEG) → build'de AVIF/WebP. Şema: `docs/CONTENT.md`.
+- `npm run check` medyayı da denetliyor (dosya var mı, TR/EN alt ve başlık, cue görselleri aynı boyutta mı). `<head>` etiketleri ortak `Head.astro`'da (çıktı öncekiyle aynı).
+- Doğrulanan: `npm run check` ve `npm run build` geçiyor (10 sayfa). Tarayıcıda (`npm run preview`, 1400 px ve 500 px) denendi: crossfade kararmadan geçiyor (geri dönüşte de), ok tuşları, otomatik oynatma ve elle seçimle durması, tek görselin ekran okuyucuya açık olması, TR/EN, Tasarım filtresi, ana sayfa ↔ proje sayfası geçişi; konsolda hata yok. **Denenmedi:** gerçek telefon, hareketi azalt ayarı, ekran okuyucu.
+- **Commit, push ve yayın yok.** Drawer Boy görselleri ve yeni kod yalnızca çalışma kopyasında; medya yayın onayı bekleniyor.
+- Sıradaki (onay sonrası): video (ffmpeg kurulumu onayı), YouTube, UW 2027 sayfası.
+
+## Drawer Boy vaka çalışması, v02 (2026-12-21)
+- Sayfa yedi bölümlü vaka çalışması oldu: Genel Bakış, Dramaturjik Yaklaşım, Sahne Tasarımı, Sahne Görünümleri, Işık Tasarımı, Işık Cue'ları, Teknik Dokümantasyon. Metin ve sıra maddenin `case` listesinde (şema: `docs/CONTENT.md`).
+- Sahne Görünümleri: sekmeli görüntüleyici (`TabViewer.astro`; sabit çerçeve, `contain`, tıklayınca tam boy, ok/Home/End ile sekme). Aynı bileşen teknik çizimleri gösterir; tıklayınca PDF'in ilgili sayfası açılır.
+- Cue'lar: seçilen cue'nun kısa açıklaması çerçevenin altında güncellenir. Tüm Krediler zaman çizelgesinde Drawer Boy'un görseli artık `01_Scenic_Overview` (yer tutucu kalktı). `featured: true` işaretlendi; PDF CV yeniden üretilmedi.
+- Görsel kalitesi: karanlık render'larda gölge detayı kayboluyordu (4 kat parlatılmış karşılaştırma). Master JPEG q95 4:4:4, sunulan AVIF/WebP kalitesi 85 (yalnızca Drawer Boy, `media.json` `quality`). Sunulan render dosyaları toplam 1,2 MB.
+- Teknik dokümantasyon: `public/docs/drawer-boy/drawer-boy-design-documentation.pdf` (7 sayfa, 2,6 MB), özgün NTS PDF'inden ayıklandı (özgün dosya değişmedi, sha1 aynı). Telefon, e-posta, SM prompt script, prop listesi ve prova belgeleri yok (PDF metninde arandı).
+- Doğrulanan: `npm run check` (yeni kurallar bozuk içerikle denendi), `npm run build`; tarayıcıda (1400 px ve 390 px iframe) TR/EN rotalar, sekmeler ve klavye, sabit çerçeve, cue açıklamaları, otomatik oynatma, PDF bağlantıları (200, application/pdf), kapak görseli. Reduced-motion: kuralın CSS'te olduğu ve uygulandığında geçişin anlık, oynatmanın çalışır olduğu doğrulandı (kural sayfaya enjekte edilerek; işletim sistemi ayarı değiştirilmedi).
+- **Commit, push, yayın yok.** Kamuya açık PDF sahibinin incelemesini bekliyor.
+
+## 16 Aralık içeriğiyle birleştirme (2026-12-21)
+- İnceleme kopyasındaki `by-web-site-content-update.patch` çalışma kopyasına uygulandı. TR/EN içerik ve tarih düzeltmeleri, freelance görevleri, Kırık Pot ve Godot güncellemeleri, Seçilmiş / Sahnede / Tüm Krediler ayrımı geldi. Çakışmalar (Band, Landing, ui.json, belgeler) iki tarafın da değişikliği korunarak elle çözüldü.
+- Seçilmiş Çalışmalar'da 8 iş (Drawer Boy dahil; nihai seçki sonra). Drawer Boy sayfasının geri bağlantısı `#sanat-featured`.
+- Bilerek yapılmayanlar: 5×3 fotoğraflı ızgara, PDF CV yeniden üretimi (inceleme kopyasındaki PDF'ler alınmadı), yayın izni olmayan görseller.
+- Commit, push, yayın yok.

@@ -1,0 +1,53 @@
+---
+// Tabbed image viewer (the Scenic Viewer; also shows the technical drawings): one image at a time in a fixed frame
+// shaped like the first image and held to the screen height; other shapes are contained, never cropped. Tabs sit below.
+// Each image links to its full-size WebP, or to item.href (e.g. a PDF page). No autoplay.
+import { Picture, getImage } from 'astro:assets';
+import { asset } from '../lib/asset.js';
+const { items, work, lang, id, label, quality } = Astro.props;
+const shown = await Promise.all(items.map(async (g) => {
+  const img = asset(work, g.src);
+  const href = g.href ?? (await getImage({ src: img, width: Math.min(img.width, 2400), format: 'webp', quality })).src;
+  return { img, href, alt: g.alt[lang], caption: g.caption[lang] };
+}));
+---
+<div class="tv" data-tv>
+  <div class="tv-stage" style={`aspect-ratio:${shown[0].img.width} / ${shown[0].img.height}`}>
+    {shown.map((g, i) => (
+      <div class="tv-panel" id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`} hidden={i !== 0}>
+        <a href={g.href}>
+          <Picture src={g.img} alt={g.alt} widths={[640, 1280, 1920, 2400].filter((w) => w <= g.img.width)} sizes="(min-width: 1240px) 1180px, 100vw" formats={['avif', 'webp']} quality={quality} loading="lazy" />
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="tv-tabs" role="tablist" aria-label={label}>
+    {shown.map((g, i) => (
+      <button type="button" role="tab" class="chip" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>{g.caption}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  // WAI-ARIA tabs: click, or arrow keys / Home / End on the focused tab (focus moves and selects)
+  document.querySelectorAll('[data-tv]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role=tab]')];
+    const panels = [...root.querySelectorAll('[role=tabpanel]')];
+    const pick = (n, focus) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+        panels[i].hidden = i !== n;
+      });
+      if (focus) tabs[n].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    root.querySelector('[role=tablist]').addEventListener('keydown', (e) => {
+      const n = tabs.indexOf(document.activeElement);
+      const to = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n < 0 || to === undefined) return;
+      e.preventDefault();
+      pick((to + tabs.length) % tabs.length, true);
+    });
+  });
+</script>

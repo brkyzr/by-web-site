@@ -1,0 +1,74 @@
+---
+// Case-study page for a theatre work that has an entry in media.json. Text and block order come from the item's
+// `case` list in sanat/{tr,en}.json; a block with `media` shows that part of media.json (gallery, cues, docs).
+// The block with `facts` (the overview) also carries the item's roles and the media note.
+import { statSync } from 'node:fs';
+import Head from '../../../components/Head.astro';
+import TabViewer from '../../../components/TabViewer.astro';
+import CueViewer from '../../../components/CueViewer.astro';
+import '../../../styles/landing.css';
+import '../../../styles/work.css';
+import ui from '../../../content/ui.json';
+import media from '../../../content/media.json';
+import tr from '../../../content/sanat/tr.json';
+import en from '../../../content/sanat/en.json';
+
+export const getStaticPaths = () => ['tr', 'en'].flatMap((lang) => Object.keys(media).map((work) => ({ params: { lang, work } })));
+const { lang, work } = Astro.params;
+const t = ui[lang];
+const other = lang === 'tr' ? 'en' : 'tr';
+const item = (lang === 'tr' ? tr : en).sections.find((s) => s.id === 'works').items.find((i) => i.id === work);
+const m = media[work];
+const pdf = m.docs && `/docs/${work}/${m.docs.pdf}`;
+const pdfMb = pdf && (statSync(`public${pdf}`).size / 1048576).toFixed(1);
+const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }));
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path={`sanat/${work}/`} title={`${item.title} · Berkay Yazar`} description={item.text} />
+  </head>
+  <body data-mode="sanat">
+    <a class="skip" href="#content">{t.skip}</a>
+    <nav class="work-nav wrap">
+      <a href={`/${lang}/sanat/#sanat-featured`}>← {t.sanat}</a>
+      <a href={`/${other}/sanat/${work}/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      <header class="work-intro wrap">
+        <h1>{item.title}</h1>
+        <p class="about">{item.text}</p>
+      </header>
+      {item.case.map((b) => (
+        <section class="case" id={b.id} aria-labelledby={`h-${b.id}`}>
+          <div class="wrap">
+            <h2 id={`h-${b.id}`}>{b.title}</h2>
+            {b.facts && (
+              <dl class="facts">
+                {b.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+                {item.roles && <div><dt>{t.roles}</dt><dd><ul class="roles">{item.roles.map((r) => <li>{r}</li>)}</ul></dd></div>}
+              </dl>
+            )}
+            {b.text?.map((p) => <p class="case-text">{p}</p>)}
+            {b.facts && m.note && <p class="work-note">{m.note[lang]}</p>}
+            {b.parts && (
+              <div class="parts">
+                {b.parts.map((x) => <div><h3>{x.title}</h3><p class="case-text">{x.text}</p></div>)}
+              </div>
+            )}
+            {b.media === 'gallery' && <TabViewer items={m.gallery} work={work} lang={lang} id="views" label={b.title} quality={m.quality} />}
+            {b.media === 'cues' && <CueViewer cues={m.cues} work={work} lang={lang} t={t} quality={m.quality} />}
+            {b.media === 'cues' && <p class="cv-note">{t.cuesNote}</p>}
+            {b.media === 'docs' && <TabViewer items={docs} work={work} lang={lang} id="docs" label={b.title} quality={m.quality} />}
+            {b.media === 'docs' && (
+              <p class="links doc-links">
+                <a href={pdf}>{t.pdfView}</a>
+                <a href={pdf} download>{t.pdfDownload} <small>PDF · {pdfMb} MB</small></a>
+              </p>
+            )}
+          </div>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>

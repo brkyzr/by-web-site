@@ -2,7 +2,7 @@
 import Timeline from './Timeline.astro';
 // One content section. Dated items form a timeline, undated ones a compact list below it.
 // Optional on the section: filters (category ids), undatedTitle.
-const { s, p, t, last } = Astro.props;
+const { s, p, t, lang, last } = Astro.props;
 const dated = s.items.filter((i) => i.date);
 const undated = s.items.filter((i) => !i.date);
 const timeline = s.layout !== 'list' && dated.length >= 2;
@@ -20,7 +20,7 @@ const cats = t.cats;
         {filters.map((c) => <button type="button" class="chip" data-f={c} aria-pressed="false">{cats[c]}</button>)}
       </div>
     )}
-    {timeline && <Timeline items={dated} id={`${p}-${s.id}`} cats={cats} />}
+    {timeline && <Timeline items={dated} id={`${p}-${s.id}`} cats={cats} lang={lang} />}
     {timeline && undated.length > 0 && s.undatedTitle && <h3 class="subh">{s.undatedTitle}</h3>}
     {plain.length > 0 && (
       <div class:list={['plain', { compact: timeline }]}>

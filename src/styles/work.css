@@ -1,0 +1,54 @@
+/* Case-study pages (src/pages/[lang]/sanat/[work].astro). Builds on landing.css: variables, .wrap, .about, .roles, .chip, .links. */
+
+.work-nav { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
+.work-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
+.work-nav a:hover { color: var(--accent); }
+
+.work-intro { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 4vw, 3rem); }
+.work-intro h1 { margin: 0; max-width: 18ch; font-size: clamp(2.2rem, 6vw, 5rem); letter-spacing: -0.045em; line-height: 0.98; font-weight: 700; text-wrap: balance; }
+.work-intro .about { margin-top: 1.5rem; }
+
+/* blocks: one quiet column, a hairline between them, no big band padding */
+.case { padding: clamp(2.5rem, 5vw, 4rem) 0; border-top: 1px solid var(--line); }
+.case h2 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.05; font-weight: 700; }
+.case h2::before { content: ''; display: block; width: 3rem; height: 3px; background: var(--accent); margin-bottom: 1rem; }
+.case h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+.case-text { margin: 0 0 1rem; max-width: 62ch; color: var(--mute); text-wrap: pretty; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem clamp(2rem, 5vw, 4rem); }
+.parts > div { border-top: 1px solid var(--line); padding-top: 1rem; }
+.parts .case-text { margin: 0.4rem 0 0; }
+
+.facts { display: grid; gap: 0.6rem; margin: 0 0 1.5rem; max-width: 62rem; }
+.facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: 1rem; }
+.facts dt { color: var(--mute); font-size: 0.9rem; padding-top: 0.1rem; }
+.facts dd { margin: 0; }
+.facts .roles { margin: 0; }
+@media (max-width: 559px) { .facts > div { grid-template-columns: 1fr; gap: 0; } }
+.work-note { margin: 1.5rem 0 0; max-width: 62ch; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--ink); font-size: 0.95rem; text-wrap: pretty; }
+
+/* tab viewer (scenic views, drawings): fixed frame, image contained, tabs below */
+.tv-stage { position: relative; max-height: 80svh; }
+.tv-panel { position: absolute; inset: 0; }
+.tv-panel[hidden] { display: none; }
+.tv-panel a, .tv-panel picture { display: block; width: 100%; height: 100%; }
+.tv-panel img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tv-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.chip[aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.doc-links { margin: 1rem 0 0; }
+.doc-links small { font-size: 0.8rem; color: var(--mute); margin-left: 0.4rem; }
+
+/* cue viewer: all cues share one frame; the new cue fades in over the old one */
+.cv-stage { position: relative; background: #000; overflow: hidden; }
+.cv-cue { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease-in-out; }
+.cv-cue.under { opacity: 1; z-index: 1; transition: none; }
+.cv-cue.on { opacity: 1; z-index: 2; }
+.cv-cue img { display: block; width: 100%; height: 100%; }
+.cv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.cv-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.cv-list b { font-variant-numeric: tabular-nums; margin-right: 0.3em; }
+.cv-status { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.75rem; }
+.cv-now { margin: 0; flex: 1 1 24rem; max-width: 62ch; }
+.cv-now b { display: block; font-weight: 500; }
+.cv-now span { display: block; margin-top: 0.2rem; color: var(--mute); text-wrap: pretty; }
+.cv-note { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--mute); max-width: 62ch; }
+@media (max-width: 759px) { .cv-list { order: -1; width: 100%; } } /* phones: cue list first, the two arrows together below it */

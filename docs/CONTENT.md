@@ -8,4 +8,12 @@
 
 Tarihsiz maddeler zaman çizelgesinin altında kompakt listede görünür. Rol alanı boş bırakılan kredide rol gösterilmez (uydurma yok).
 
+**Vaka çalışması sayfası:** `src/content/media.json`'da kaydı olan her çalışma için `/{tr,en}/sanat/<id>/` sayfası üretilir (sitemap'e de girer). Sayfanın metni ve bölüm sırası maddenin `case` listesinden gelir (`sanat/{tr,en}.json`, iki dilde aynı blok `id`'leri). Blok alanları: `id`, `title` ve isteğe bağlı `facts` (`label`/`value` listesi; bu blok genel bakıştır, maddenin `roles` alanını ve medya notunu da gösterir), `text` (paragraf listesi), `parts` (`title`/`text` alt başlıkları), `media` (`gallery`, `cues` veya `docs`: media.json'daki o bölümü gösterir). Sayfa başlığı maddenin `title`, giriş cümlesi `text` alanıdır. Maddeye sayfa bağlantısını `links` ile ekleyin.
+
+**media.json** (anahtar: çalışmanın `id`'si; metin alanları `{tr, en}`): `quality` (isteğe bağlı, AVIF/WebP kalitesi; Drawer Boy'da 85), `cover` (Seçilmiş Çalışmalar'daki görsel, `gallery`'den bir dosya), `note` (görsellerin nasıl üretildiği), `gallery` (`src`, `caption` = sekme adı, `alt`), `cues` (`cue` ör. "Q19", `src`, `label`, `alt`, `note` = cue seçilince görünen kısa açıklama), `docs` (`pdf`: `public/docs/<id>/` altındaki dosya adı; `items`: `src`, `page` = PDF'teki sayfa, `caption`, `alt`).
+
+Medya dosyaları: orijinali `kaynak/medya/<id>/` altına koyun (gitignore'da, değiştirilmez), `media.json`'a dosya adını yazın (`.jpg` render ve fotoğraf, `.png` teknik çizim), `npm run media` çalıştırın. Web kopyası `src/assets/works/<id>/` altına gelir (uzun kenar 2560 px; JPEG q95 4:4:4 ya da PNG; `docs` çizimlerinin beyaz kenarı kırpılır). Eşleştirme uzantısız dosya adıyla yapılır. Var olan kopya yeniden üretilmez; silip tekrar çalıştırın. Cue görselleri aynı kadraj ve boyutta olmalı (`npm run check` boyutları karşılaştırır).
+
+Drawer Boy belgeleri: `kaynak/medya/drawer-boy/docs/extract.swift`, özgün NTS PDF'inden (salt okunur) `public/docs/drawer-boy/drawer-boy-design-documentation.pdf` ve önizleme PNG'lerini üretir. Sayfa 14 (sahne planı), 19 (ışık planı), 7'nin üst yarısı (envanter ve kanal listesi; alttaki SM metni gerçekten silinsin diye rasterleştirilir), 15–18 (cue sheet).
+
 PDF CV: `npm run cv` (Chrome gerekir). Sanat CV'si `scripts/cv.mjs` içindeki `ONE_PAGE` ayarıyla tek sayfaya indirilir.

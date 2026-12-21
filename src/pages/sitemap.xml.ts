@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
+import media from '../content/media.json';
 
-// ponytail: hand-rolled sitemap for 6 fixed URLs instead of @astrojs/sitemap, add the integration if routes multiply.
-const modes = ['', 'sanat/', 'analist/'];
+// ponytail: hand-rolled sitemap (profiles + project pages) instead of @astrojs/sitemap, add the integration if routes multiply.
+const modes = ['', 'sanat/', 'analist/', ...Object.keys(media).map((w) => `sanat/${w}/`)];
 export const GET: APIRoute = ({ site }) => {
   const abs = (l: string, m: string) => new URL(`/${l}/${m}`, site).href;
   const urls = ['tr', 'en'].flatMap((l) =>

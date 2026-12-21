@@ -9,6 +9,120 @@
       "nav": "Seçilmiş Çalışmalar",
       "items": [
         {
+          "id": "drawer-boy",
+          "featured": true,
+          "date": "2026",
+          "categories": [
+            "design"
+          ],
+          "title": "The Drawer Boy (Sahne ve Işık Tasarımı)",
+          "meta": "Bağımsız kavramsal tasarım, sahnelenmedi · National Theatre School of Canada (NTS), Production Design and Technical Arts giriş projesi, 2026",
+          "roles": [
+            "Dramaturjik konsept",
+            "Sahne tasarımı",
+            "Işık tasarımı",
+            "Teknik planlama",
+            "2B çizim ve 3B modelleme"
+          ],
+          "text": "Michael Healey'nin The Drawer Boy oyunu için geliştirdiğim kavramsal sahne ve ışık tasarımı.",
+          "links": [
+            {
+              "label": "Proje sayfası",
+              "url": "/tr/sanat/drawer-boy/"
+            }
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Projeye Genel Bakış",
+              "facts": [
+                {
+                  "label": "Proje",
+                  "value": "The Drawer Boy"
+                },
+                {
+                  "label": "Oyun yazarı",
+                  "value": "Michael Healey"
+                },
+                {
+                  "label": "Yıl",
+                  "value": "2026"
+                },
+                {
+                  "label": "Bağlam",
+                  "value": "National Theatre School of Canada (NTS), Production Design and Technical Arts giriş projesi"
+                },
+                {
+                  "label": "Durum",
+                  "value": "Bağımsız kavramsal tasarım, sahnelenmedi. Sahnelenmiş bir prodüksiyon değildir."
+                }
+              ],
+              "text": [
+                "Tasarım, hafızanın parçalı yapısını mekân üzerinden araştırıyor. Mutfak, masa, bahçe ve Angus'un yatağı birbirinden bağımsız alanlar olarak kurgulanıyor. Bu alanları fiziksel duvarlar yerine ışık tanımlıyor. Oyunun sonunda bütün alanların aydınlanmasıyla parçalı mekân ilk kez bir bütün olarak ortaya çıkıyor."
+              ]
+            },
+            {
+              "id": "approach",
+              "title": "Dramaturjik Yaklaşım",
+              "text": [
+                "The Drawer Boy okumamın merkezinde hafıza, kimlik ve kefaret yer alıyor. Morgan ve Angus, suçluluk, koruma ve inkârın şekillendirdiği ortak bir gerçeklik içinde gündelik hayatlarını sürdürüyorlar. Genç bir oyuncu olan Miles'ın gelişi, bu gerçekliği yavaş yavaş sarsıyor.",
+                "Geçmişi silindiğinde insandan geriye ne kalır? Kurgusal bir hikâye, bir insanı gerçeklerden koruyabilir mi? Gündelik rutinler bir kefaret biçimine dönüşebilir mi?",
+                "Bu sorular sahne ve ışık tasarımımın başlangıç noktasını oluşturdu. Seyircinin çiftlik evini Angus'un parçalanmış gerçeklik algısı üzerinden deneyimlemesini istedim."
+              ]
+            },
+            {
+              "id": "scenic",
+              "title": "Sahne Tasarımı",
+              "parts": [
+                {
+                  "title": "Parçalı Mekân",
+                  "text": "Bütünlüklü bir çiftlik evi inşa etmek yerine sahneyi dört ayrı alana böldüm: mutfak, masa, bahçe ve Angus'un yatağı. Gündelik yaşamın birbirinden kopuk parçaları olarak var olan bu alanlar, Angus'un geçmişine ilişkin eksik algısını yansıtıyor."
+                },
+                {
+                  "title": "Gerçekçi Nesneler, Soyut Mekân",
+                  "text": "Mekânsal düzen soyut olsa da dekor nesneleri tarihsel gerçekçiliğe dayanıyor. Oyun 1972 yılında geçiyor ancak Morgan ve Angus 1940'lardan beri çiftlikte yaşıyorlar. Bu nedenle uzun yıllar kullanılmış, sade kırsal mobilyalar tercih ettim."
+                },
+                {
+                  "title": "Angus'un Özel Alanı",
+                  "text": "Angus'un yatak odası metinde açıkça tarif edilmiyor. Onun acısının görünür olabileceği özel bir alan yaratmak için yükseltilmiş bir platform tasarladım. Bu alanın diğer mekânlardan ayrılması, yalnızlık ve izolasyon duygusunu güçlendiriyor."
+                },
+                {
+                  "title": "Duvarların Yokluğu",
+                  "text": "Odaların sınırlarını belirleyen fiziksel duvarlar bulunmuyor. Bu sınırları ışık oluşturuyor. Kullanılmayan bir alan karanlığın içinde kaybolabiliyor."
+                }
+              ]
+            },
+            {
+              "id": "views",
+              "title": "Sahne Görünümleri",
+              "media": "gallery"
+            },
+            {
+              "id": "lighting",
+              "title": "Işık Tasarımı",
+              "text": [
+                "Işık, tasarımın temel mimari unsurudur. Çiftlik evinin hangi bölümlerinin seyirci için ne zaman var olacağını belirler.",
+                "Mutfak ve masa alanlarında derinlik oluşturmak ve karakterler arasındaki yakın ilişkileri desteklemek için üç noktalı aydınlatma yaklaşımı kullanıldı. Sıcak ışık gündüz iç mekân atmosferini, yumuşak mavi ışık ise gece durumlarını tanımlıyor.",
+                "Angus'un yatağı bir gaz lambası ve odaklanmış özel ışıkla izole ediliyor. Bahçe ise dikdörtgen bir ışık alanıyla tanımlanıyor.",
+                "Final tablosunda ayrı mekânlar birlikte aydınlanıyor. Seyirci çiftlik evini ilk kez bir bütün olarak görüyor. Bu dönüşüm, Angus'un parçalanmış hafızadan acı verici bir açıklığa doğru yolculuğunu yansıtıyor."
+              ]
+            },
+            {
+              "id": "cues",
+              "title": "Işık Cue'ları",
+              "media": "cues"
+            },
+            {
+              "id": "docs",
+              "title": "Teknik Dokümantasyon",
+              "text": [
+                "Özgün giriş projesi belgelerinden alıntılar: sahne planı, ışık planı, envanter ve kanal listesi ile ışık cue sheet'inin tamamı. Belgeler teslim edildiği haliyle gösteriliyor, yeniden çizilmedi. Bir önizlemeye tıklayınca PDF'te ilgili sayfa açılır."
+              ],
+              "media": "docs"
+            }
+          ]
+        },
+        {
           "id": "waiting-for-waiting-for-godot",
           "featured": true,
           "date": "2025-01",
@@ -343,7 +457,8 @@
         "improvisation",
         "production",
         "technical",
-        "freelance"
+        "freelance",
+        "design"
       ]
     },
     {

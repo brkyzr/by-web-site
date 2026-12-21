@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Face from './Face.astro';
 import Band from './Band.astro';
+import Head from './Head.astro';
 import '../styles/landing.css';
 import { statSync } from 'node:fs';
 import ui from '../content/ui.json';
@@ -59,7 +60,6 @@ const cv = mode === 'home' ? null : (() => {
   const href = `/cv/berkay-yazar-cv-${mode}-${lang}.pdf`;
   try { return { href, kb: Math.round(statSync(`public${href}`).size / 1024) }; } catch { return null; } // no PDF yet: no button
 })();
-const noindex = true; // ponytail: set false (and restore public/robots.txt) to open the site to search engines
 const profiles = mode === 'home' ? [] : [mode];
 const title = mode === 'home' ? 'Berkay Yazar' : `Berkay Yazar · ${data[mode].title}`;
 const description = mode === 'home' ? t.descHome : t['desc' + (mode === 'sanat' ? 'Sanat' : 'Analist')];
@@ -78,23 +78,7 @@ const jsonLd = {
 <!doctype html>
 <html lang={lang}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={abs(url(lang, mode))} />
-    <link rel="alternate" hreflang="tr" href={abs(url('tr', mode))} />
-    <link rel="alternate" hreflang="en" href={abs(url('en', mode))} />
-    <link rel="alternate" hreflang="x-default" href={abs(url('tr', mode))} />
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={abs(url(lang, mode))} />
-    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Head lang={lang} path={mode === 'home' ? '' : mode + '/'} title={title} description={description} jsonLd={jsonLd} />
     <ClientRouter />
   </head>
   <body data-mode={mode}>
@@ -131,7 +115,7 @@ const jsonLd = {
             </div>
           </section>
           {sections[p].map((s, n) => (
-            <Band s={s} p={p} t={t} last={n === sections[p].length - 1}>
+            <Band s={s} p={p} t={t} lang={lang} last={n === sections[p].length - 1}>
               {cv && s.id === 'contact' && <a class="cv-btn light" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </Band>
           ))}

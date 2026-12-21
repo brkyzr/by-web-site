@@ -9,6 +9,120 @@
       "nav": "Selected Works",
       "items": [
         {
+          "id": "drawer-boy",
+          "featured": true,
+          "date": "2026",
+          "categories": [
+            "design"
+          ],
+          "title": "The Drawer Boy (Scenic and Lighting Design)",
+          "meta": "Independent conceptual design, unrealised · National Theatre School of Canada (NTS), Production Design and Technical Arts Entrance Project, 2026",
+          "roles": [
+            "Dramaturgical concept",
+            "Scenic design",
+            "Lighting design",
+            "Technical planning",
+            "2D drafting and 3D modelling"
+          ],
+          "text": "An independent scenic and lighting design study for Michael Healey's The Drawer Boy.",
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/drawer-boy/"
+            }
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Project Overview",
+              "facts": [
+                {
+                  "label": "Project",
+                  "value": "The Drawer Boy"
+                },
+                {
+                  "label": "Playwright",
+                  "value": "Michael Healey"
+                },
+                {
+                  "label": "Year",
+                  "value": "2026"
+                },
+                {
+                  "label": "Context",
+                  "value": "National Theatre School of Canada (NTS), Production Design and Technical Arts Entrance Project"
+                },
+                {
+                  "label": "Status",
+                  "value": "Independent conceptual design, unrealised. This is not a staged production."
+                }
+              ],
+              "text": [
+                "The design explores the fragmented nature of memory through space. The kitchen, table, yard and Angus's bed exist as separate areas defined by light rather than physical walls. In the final tableau, the fragmented spaces emerge as a whole for the first time."
+              ]
+            },
+            {
+              "id": "approach",
+              "title": "Dramaturgical Approach",
+              "text": [
+                "My reading of The Drawer Boy centres on memory, identity and penance. Morgan and Angus continue their daily lives within a shared reality shaped by guilt, protection and denial. The arrival of Miles, a young actor, gradually unsettles that reality.",
+                "What remains of a person when their past is erased? Can a fictional story protect someone from the truth? Can ordinary daily routines become a form of penance?",
+                "These questions became the starting point for my scenic and lighting design. I wanted the audience to experience the farmhouse through Angus's fragmented perception of reality."
+              ]
+            },
+            {
+              "id": "scenic",
+              "title": "Scenic Design",
+              "parts": [
+                {
+                  "title": "Fragmented Space",
+                  "text": "Rather than constructing a complete farmhouse, I separated the stage into four distinct areas: the kitchen, the table, the yard and Angus's bed. These spaces exist as isolated fragments of everyday life, reflecting Angus's incomplete understanding of his past."
+                },
+                {
+                  "title": "Realistic Objects, Abstract Space",
+                  "text": "Although the spatial arrangement is abstract, the furniture is grounded in historical realism. The play takes place in 1972, but Morgan and Angus have lived on the farm since the 1940s. I chose modest rural furniture that suggests decades of use."
+                },
+                {
+                  "title": "Angus's Private Space",
+                  "text": "Angus's bedroom is not explicitly described in the play. I introduced a raised platform to create a private space where his suffering becomes visible. Its separation from the other areas creates a sense of isolation."
+                },
+                {
+                  "title": "The Absence of Walls",
+                  "text": "There are no physical walls defining the rooms. Light establishes their boundaries. When an area is no longer needed, it can disappear into darkness."
+                }
+              ]
+            },
+            {
+              "id": "views",
+              "title": "Scenic Views",
+              "media": "gallery"
+            },
+            {
+              "id": "lighting",
+              "title": "Lighting Design",
+              "text": [
+                "Lighting is the primary architectural element of the design. It determines which parts of the farmhouse exist for the audience at any given moment.",
+                "The kitchen and table use a three-point lighting approach to create depth and support intimate character interactions. Warm light establishes the daytime interior, while soft blue light defines the night states.",
+                "Angus's bed is isolated through a practical gas lamp and a focused special. The yard is defined through a rectangular field of light.",
+                "In the final tableau, the separate areas are illuminated together. The audience sees the farmhouse as a whole for the first time, reflecting Angus's journey from fragmented memory towards painful clarity."
+              ]
+            },
+            {
+              "id": "cues",
+              "title": "Lighting Cues",
+              "media": "cues"
+            },
+            {
+              "id": "docs",
+              "title": "Technical Documentation",
+              "text": [
+                "Excerpts from the original entrance project documents: the ground plan, lighting plot, inventory and channel schedule, and the full lighting cue sheet. They are shown as submitted, not redrawn. Select a preview to open its page in the PDF."
+              ],
+              "media": "docs"
+            }
+          ]
+        },
+        {
           "id": "waiting-for-waiting-for-godot",
           "featured": true,
           "date": "2025-01",
@@ -343,7 +457,8 @@
         "improvisation",
         "production",
         "technical",
-        "freelance"
+        "freelance",
+        "design"
       ]
     },
     {

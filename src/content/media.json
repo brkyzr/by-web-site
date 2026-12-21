@@ -1,0 +1,191 @@
+{
+  "drawer-boy": {
+    "quality": 85,
+    "cover": "01_Scenic_Overview.jpg",
+    "note": {
+      "tr": "Özgün konsept, dramaturjik araştırma, sahne tasarımı, sahne planı, ışık planı ve cue sheet bana aittir. v02 görselleştirmeler, özgün tasarımımdan yola çıkarak yapay zekâ destekli Blender betikleri ve render ile geliştirildi. Bu görselleştirmelerde bazı teknik varsayımlar ve ışık yerleşimleri özgün modelden farklı olabilir; teknik referans, aşağıdaki Teknik Dokümantasyon'dur.",
+      "en": "The original concept, dramaturgical research, scenic design, ground plan, lighting plot and cue sheet are my own work. The v02 visualisations were developed from my original design using AI-assisted Blender scripting and rendering. Some technical assumptions and lighting positions in these visualisations may differ from the original model; the Technical Documentation below is the technical reference."
+    },
+    "gallery": [
+      {
+        "src": "01_Scenic_Overview.jpg",
+        "caption": {
+          "tr": "Genel Sahne Görünümü",
+          "en": "Scenic Overview"
+        },
+        "alt": {
+          "tr": "Sıcak alan ışıkları altında dekorun tamamı: solda masa, sandalyeler ve soba; ortada buzdolabı ve mutfak tezgâhı; sağda merdivenli yükseltinin üstünde Angus'un yatağı; önde alçak çitli bahçe zemini.",
+          "en": "The whole set under warm area light: a table, chairs and stove on the left, a refrigerator and kitchen counter in the centre, Angus's bed on a raised platform with stairs on the right, and a yard floor with a low fence downstage."
+        }
+      },
+      {
+        "src": "02_Axonometric_Theatrical.jpg",
+        "caption": {
+          "tr": "Teatral Aksonometrik",
+          "en": "Theatrical Axonometric"
+        },
+        "alt": {
+          "tr": "Dekora yukarıdan açılı bakış: sıcak ışık havuzları masayı, mutfağı, bahçeyi ve yükseltideki yatağı karanlığın içinde birbirinden ayırıyor.",
+          "en": "The set seen from a high angle: pools of warm light separate the table, the kitchen, the yard and the raised bed within the darkness."
+        }
+      },
+      {
+        "src": "03_Axonometric_Neutral_Model.jpg",
+        "caption": {
+          "tr": "Nötr Aksonometrik",
+          "en": "Neutral Axonometric"
+        },
+        "alt": {
+          "tr": "Dekorun ışıksız gri modeli: masa, soba, buzdolabı ve tezgâh, merdivenli yükseltide yatak, kısa bir çit ve arkada iki yüksek duvar.",
+          "en": "Untextured grey model of the set: table, stove, refrigerator and counter, the bed on a raised platform with stairs, a short fence and two tall back walls."
+        }
+      },
+      {
+        "src": "04_Top_View_Neutral_Ortho.jpg",
+        "caption": {
+          "tr": "Üst Görünüş",
+          "en": "Top View"
+        },
+        "alt": {
+          "tr": "Sahnenin tam üstten planı: masa, mutfak ve yatak yükseltisi; alt kenarda iki sıra seyirci koltuğu.",
+          "en": "Plan view of the stage from directly above: the table, the kitchen and the bed platform, with two rows of audience seating along the bottom edge."
+        }
+      }
+    ],
+    "cues": [
+      {
+        "cue": "Q01",
+        "src": "05_Q01_Preshow.jpg",
+        "label": {
+          "tr": "Oyun öncesi – Mutfak",
+          "en": "Preshow – Kitchen"
+        },
+        "alt": {
+          "tr": "Yalnızca mutfak aydınlık: buzdolabı ve tezgâhın üstünde sıcak bir ışık havuzu, sahnenin geri kalanı karanlık.",
+          "en": "Only the kitchen is lit: a warm pool of light on the refrigerator and counter, the rest of the stage in darkness."
+        },
+        "note": {
+          "tr": "Mutfak, çiftlik evinin seyirciye gösterilen ilk parçasıdır.",
+          "en": "The kitchen is the first fragment of the farmhouse revealed to the audience."
+        }
+      },
+      {
+        "cue": "Q19",
+        "src": "06_Q19_GasLamp_Kitchen_Yard.jpg",
+        "label": {
+          "tr": "Gaz lambası, mutfak ve bahçe",
+          "en": "Gas Lamp, Kitchen and Yard"
+        },
+        "alt": {
+          "tr": "Mutfak ve bahçe zemini sıcak ışıkta; arkadaki yükseltide küçük bir gaz lambası parıltısı.",
+          "en": "The kitchen and the yard floor in warm light, with the small glow of a gas lamp on the raised platform at the back."
+        },
+        "note": {
+          "tr": "Angus'un özel alanı, gündelik yaşamın diğer alanlarıyla eş zamanlı olarak görünür hale gelir.",
+          "en": "Angus's private space becomes visible alongside other areas of everyday life."
+        }
+      },
+      {
+        "cue": "Q34",
+        "src": "07_Q34_Night_Kitchen_A1S6.jpg",
+        "label": {
+          "tr": "Gece – Mutfak",
+          "en": "Night – Kitchen"
+        },
+        "alt": {
+          "tr": "Mutfak soğuk mavi gece ışığında; buzdolabı ve tezgâh koyu siluetler halinde.",
+          "en": "The kitchen in cold blue night light, the refrigerator and counter reduced to dark silhouettes."
+        },
+        "note": {
+          "tr": "Mutfak yumuşak mavi gece ışığıyla izole edilir.",
+          "en": "The kitchen is isolated in a soft blue night state."
+        }
+      },
+      {
+        "cue": "Q36",
+        "src": "08_Q36_Night_Yard_A1S6.jpg",
+        "label": {
+          "tr": "Gece – Bahçe",
+          "en": "Night – Yard"
+        },
+        "alt": {
+          "tr": "Bahçe ve çitin üstünde soğuk mavi bir gece ışığı havuzu; sahnenin geri kalanı karanlık.",
+          "en": "A cold blue pool of night light on the yard and its fence, the rest of the stage in darkness."
+        },
+        "note": {
+          "tr": "Gece sahnesinin odağı iç mekândan bahçeye kayar.",
+          "en": "The focus shifts from the interior to the yard."
+        }
+      },
+      {
+        "cue": "Q65",
+        "src": "09_Q65_Final_Tableau.jpg",
+        "label": {
+          "tr": "Final tablosu",
+          "en": "Final Tableau"
+        },
+        "alt": {
+          "tr": "Bütün alanlar aynı anda aydınlık: masa ve soba, mutfak, bahçe ve yükseltideki yatak ilk kez tek bir mekân olarak görünüyor.",
+          "en": "Every area lit at once: the table and stove, the kitchen, the yard and the raised bed appear together as one space for the first time."
+        },
+        "note": {
+          "tr": "Birbirinden kopuk parçalar birlikte görünür hale gelir ve çiftlik evi bir bütün olarak ortaya çıkar.",
+          "en": "The separate fragments become visible together, revealing the farmhouse as a whole."
+        }
+      }
+    ],
+    "docs": {
+      "pdf": "drawer-boy-design-documentation.pdf",
+      "items": [
+        {
+          "src": "doc_ground_plan.png",
+          "page": 1,
+          "caption": {
+            "tr": "Sahne planı",
+            "en": "Ground Plan"
+          },
+          "alt": {
+            "tr": "Ölçülü sahne planı, ölçek 1:50, ölçüler cm: siyah kadife maskeler, mutfak tezgâhı ve buzdolabı, yemek masası, sandalyeler ve soba, merdivenli yatak platformu ve çit.",
+            "en": "Dimensioned ground plan, scale 1:50, dimensions in cm: black velour masking, kitchen counter and fridge, dinner table, chairs and stove, the bed platform with stairs, and the fence."
+          }
+        },
+        {
+          "src": "doc_lighting_plot.png",
+          "page": 2,
+          "caption": {
+            "tr": "Işık planı",
+            "en": "Lighting Plot"
+          },
+          "alt": {
+            "tr": "11x17 ışık planı, ölçek 3/16 inç = 1 fit: tiyatro planı üzerinde Source Four, Source Four Zoom ve Fresnel aygıtlarının konumları, gece mavisi jelatinler ve aygıt açıklamaları.",
+            "en": "11x17 lighting plot, scale 3/16 in = 1 ft: positions of Source Four, Source Four Zoom and Fresnel units over the theatre plan, with night blue gels and a fixture legend."
+          }
+        },
+        {
+          "src": "doc_channel_schedule.png",
+          "page": 3,
+          "caption": {
+            "tr": "Envanter ve kanal listesi",
+            "en": "Inventory and Channel Schedule"
+          },
+          "alt": {
+            "tr": "İki tablo: aygıt envanteri (model, adet, amaç, aksesuar) ve kanal listesi (kanal, amaç, aygıt ve güç, konum, renk, aksesuar).",
+            "en": "Two tables: the instrument inventory (model, quantity, purpose, accessories) and the channel schedule (channel, purpose, instrument type and wattage, position, colour, accessories)."
+          }
+        },
+        {
+          "src": "doc_cue_sheet.png",
+          "page": 4,
+          "caption": {
+            "tr": "Işık cue sheet'i (4 sayfanın ilki)",
+            "en": "Lighting Cue Sheet (page 1 of 4)"
+          },
+          "alt": {
+            "tr": "Işık cue sheet'inin ilk sayfası: Q1–Q20 için cue numarası, açıklama, çağrı noktası ve notlar.",
+            "en": "First page of the lighting cue sheet: cue number, description, call point and notes for Q1 to Q20."
+          }
+        }
+      ]
+    }
+  }
+}
