@@ -24,3 +24,4 @@
 - 2026-12-23: Sanat CV'leri artık siteden üretilmez; elle hazırlanan İngilizce PDF'ler yayınlanır (Editorial varsayılan). `npm run cv` yalnızca analist CV'lerini üretir. Eski sanat CV adresleri `public/_redirects` ile Editorial CV'ye gider.
 - 2026-12-23: CV'lerdeki telefon numarası ve Dijital Portfolyo'nun 11 sayfasının tamamı (öğrenci adları ve fotoğraflar dahil) sahibinin açık onayıyla yayınlandı.
 - 2026-12-23: Sanatçı Beyanı sahibinin İngilizce metniyle, değiştirilmeden yayınlanır; TR sayfası metnin İngilizce olduğunu belirtir.
+- 2026-12-23: Yayın `main`'e push ile yapılır; elle `wrangler deploy` kullanılmaz (2026-10-14 kararının yerine).

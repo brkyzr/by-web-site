@@ -49,8 +49,8 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [ ] Fotoğraflı 5×3 ızgaranın kutu içeriği, yazarlık alanı kararı ve DESIGN.md.
 
 ## Site
-- [ ] **Yayın adresi:** eski adres mi (doğru Cloudflare hesabına giriş gerekir), by-dev adresi mi kalıcı olacak (docs/STATUS.md, 2026-12-23).
-- [ ] Cloudflare Git otomatik deploy'u çalışmıyor; yayın `wrangler deploy` ile (docs/STATUS.md).
+- [ ] BY DEV Cloudflare hesabındaki fazladan `byazar` Worker'ı silinsin mi (docs/STATUS.md, 2026-12-23).
+- [x] Cloudflare Git otomatik deploy'u çalışıyor (2026-12-23).
 - [ ] Arama motoru indekslemesi kapalı; açılacak.
 - [ ] Alan adı (isteğe bağlı).
 

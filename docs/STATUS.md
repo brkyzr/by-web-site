@@ -21,7 +21,7 @@
 - Sıradaki: gerçek fotoğraflar/showreel (`kaynak/foto/`), "Öne çıkan / Tam krediler" ayrımı, og:image, DESIGN.md + bağımsız yeniden inceleme.
 
 ## Yayın (2026-10-14)
-- Canlı: https://byazar.mr-brkyzr.workers.dev/tr/ . Cloudflare Git otomatik deploy'u push'lara yanıt vermedi; yayın elle: `npm run build && npx wrangler deploy` (wrangler bu makinede mr.brkyzr hesabıyla girişli, `wrangler.jsonc` repoda: assets ./dist, 404-page).
+- Canlı: https://byazar.mr-brkyzr.workers.dev/tr/ . Yayın `main`'e push ile (güncel bilgi: Ara yayın sürümü, 2026-12-23). `wrangler.jsonc` repoda: assets ./dist, 404-page.
 - Git entegrasyonunu düzeltmek için panelde Settings → Builds: build command `npm run build`, deploy command `npx wrangler deploy`, branch main.
 
 ## Tiyatro & Performans içerik revizyonu (2026-10-14)
@@ -74,5 +74,5 @@
 ## Ara yayın sürümü (2026-12-23)
 - Eklendi: Belgeler bölümü (Editorial ve Creative Practitioner CV v02, Dijital Portfolyo, Sanatçı Beyanı), `/{tr,en}/sanat/artist-statement/`, Feryat sayfası (`/{tr,en}/sanat/feryat/`: afiş, film karesi, YouTube). Sanat profilindeki CV düğmesi Editorial CV'yi indirir.
 - `main` GitHub'a push edildi (`9449c08`).
-- **Yayın adresi sorunu:** bu makinedeki wrangler girişi "BY DEV" adlı farklı bir Cloudflare hesabına bağlı (yalnızca o hesap görünüyor). `wrangler deploy` orada yeni bir `byazar` Worker'ı oluşturdu: https://byazar.by-dev.workers.dev (güncel sürüm). Eski adres https://byazar.mr-brkyzr.workers.dev kontrol edildiğinde hâlâ eski sürümü veriyordu; push otomatik deploy'u tetiklemedi. Kalıcı adres kararı bekliyor; canonical/hreflang/sitemap (`astro.config.mjs` `site`) hâlâ eski adresi gösteriyor.
-- Doğrulanan (by-dev adresinde): 214 dosyanın tümü yerel build ile aynı, 5 cue, 4 sahne görünümü ve 4 çizim, dil geçişi, PDF'ler (`application/pdf`), eski sanat CV adreslerinin yönlendirmesi, 404 sayfası, 390 px'te taşma yok. Analist ve ana sayfa HTML'i önceki sürümle aynı. **Denenmedi:** gerçek telefon, ekran okuyucu, Safari/Firefox.
+- **Yayın yolu:** `main`'e push, Cloudflare Git deploy'unu (Workers Builds) tetikliyor; site birkaç dakika içinde https://byazar.mr-brkyzr.workers.dev adresinde güncelleniyor. `wrangler deploy` gerekmiyor ve **kullanılmamalı**: bu makinedeki wrangler girişi "BY DEV" adlı başka bir Cloudflare hesabına ait. 2026-12-23'te yanlışlıkla orada ikinci bir kopya oluştu: https://byazar.by-dev.workers.dev (silinmesi sahibinin kararı).
+- Doğrulanan (canlı adreste): HTML, CSS, JS ve PDF'ler yerel build ile aynı; 171 görselin tümü açılıyor (Cloudflare kendi sıkıştırıyor), 5 cue, dil bağlantıları, PDF'ler (`application/pdf`), eski sanat CV adreslerinin yönlendirmesi, 404 sayfası, 390 px'te taşma yok. Analist ve ana sayfa HTML'i önceki sürümle aynı. **Denenmedi:** gerçek telefon, ekran okuyucu, Safari/Firefox.
