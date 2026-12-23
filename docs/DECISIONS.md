@@ -21,3 +21,6 @@
 - 2026-12-21: Teknik belgeler yeniden çizilmez; özgün PDF'ten sayfa ayıklanır. Sayfa 7'nin yalnızca üst yarısı (envanter ve kanal listesi) rasterleştirilerek alınır, çünkü kırpılmış PDF sayfası alttaki SM metnini dosyada tutar.
 - 2026-12-21: Drawer Boy görselleri için yüksek kalite (master JPEG q95 4:4:4, AVIF/WebP 85): karanlık render'larda gölge detayı korunur, maliyeti birkaç KB.
 - 2026-12-21: 16 Aralık içerik yaması (inceleme kopyası) Drawer Boy çalışmasıyla birleştirildi. Drawer Boy featured olarak Seçilmiş Çalışmalar'da (şimdilik 8 iş); nihai seçki diğer proje sayfalarından sonra. Proje sayfasının geri bağlantısı Seçilmiş Çalışmalar'a gider. Commit'te iki çalışma ayrı commit olur.
+- 2026-12-23: Sanat CV'leri artık siteden üretilmez; elle hazırlanan İngilizce PDF'ler yayınlanır (Editorial varsayılan). `npm run cv` yalnızca analist CV'lerini üretir. Eski sanat CV adresleri `public/_redirects` ile Editorial CV'ye gider.
+- 2026-12-23: CV'lerdeki telefon numarası ve Dijital Portfolyo'nun 11 sayfasının tamamı (öğrenci adları ve fotoğraflar dahil) sahibinin açık onayıyla yayınlandı.
+- 2026-12-23: Sanatçı Beyanı sahibinin İngilizce metniyle, değiştirilmeden yayınlanır; TR sayfası metnin İngilizce olduğunu belirtir.

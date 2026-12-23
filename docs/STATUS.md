@@ -16,7 +16,7 @@
 - Zaman çizelgesi: ≥2 tarihli maddesi olan bölümlerde ince çizgi + düğümler, düğüme gelince yanda detay (telefonda altta). Maddelerde `date` alanı (YYYY veya YYYY-MM), yeni → eski sıralanır. Madde `photo` alanı ile fotoğraf alır.
 - Kod: `src/components/{Landing,Face,Timeline}.astro`, `src/styles/landing.css`. Fontlar `public/fonts/` (Archivo).
 - Gerçek rotalar + Astro sayfa geçişi (ClientRouter): anahtar kutular bağlantı, Geri düğmesi/başlık/paylaşım düzgün, her rota yalnızca kendi profilini yükler. Meta: canonical, hreflang, OG, JSON-LD Person, sitemap.xml, robots.txt. Bölümlerin `id` alanı var (karolar slug ile bağlı, yanlışsa build düşer).
-- ATS PDF CV: `npm run cv` → `public/cv/berkay-yazar-cv-{sanat,analist}-{tr,en}.pdf` (yerelde Chrome ile üretilir, commit'lenir; içerik değişince yeniden çalıştır). Profil girişinde ve iletişim bölümünde "PDF CV indir" düğmesi.
+- ATS PDF CV: `npm run cv` → `public/cv/berkay-yazar-cv-analist-{tr,en}.pdf` (yerelde Chrome ile üretilir, commit'lenir; içerik değişince yeniden çalıştır). Profil girişinde ve iletişim bölümünde "PDF CV indir" düğmesi.
 - Arama motoru indekslemesi KAPALI (robots.txt Disallow + meta noindex). Açmak için robots.txt içindeki yorumu uygula ve `src/components/Head.astro`'da `noindex = false` yap.
 - Sıradaki: gerçek fotoğraflar/showreel (`kaynak/foto/`), "Öne çıkan / Tam krediler" ayrımı, og:image, DESIGN.md + bağımsız yeniden inceleme.
 
@@ -29,7 +29,6 @@
 - Seçilmiş Çalışmalar ve Eğitimler kategori filtreli; yalnızca kullanılan kategoriler görünür. Tarihsiz eğitimler "Diğer Eğitimler" listesinde.
 - `npm run check` (JSON eşliği, kimlik, tarih, kategori) eklendi: geçiyor. `docs/CONTENT.md` şemayı anlatır. Eksikler `docs/MISSING.md`.
 - PDF CV'ler yeniden üretildi, dördü de 1 sayfa. Sanat CV'si yalnızca seçilmiş çalışmalar + topluluklar, doğaçlama, freelance, atölye, diller (`featured: true` işaretli çalışmalar). İçerik seçimi MISSING'de.
-- Henüz push/yayın yapılmadı.
 
 ## Sanat profili içerik revizyonu (2026-12-16, inceleme kopyası)
 
@@ -55,7 +54,6 @@
 - Medya akışı: orijinaller `kaynak/medya/<work-id>/` (gitignore'da) → `npm run media` → web kopyaları `src/assets/works/<work-id>/` (2560 px JPEG) → build'de AVIF/WebP. Şema: `docs/CONTENT.md`.
 - `npm run check` medyayı da denetliyor (dosya var mı, TR/EN alt ve başlık, cue görselleri aynı boyutta mı). `<head>` etiketleri ortak `Head.astro`'da (çıktı öncekiyle aynı).
 - Doğrulanan: `npm run check` ve `npm run build` geçiyor (10 sayfa). Tarayıcıda (`npm run preview`, 1400 px ve 500 px) denendi: crossfade kararmadan geçiyor (geri dönüşte de), ok tuşları, otomatik oynatma ve elle seçimle durması, tek görselin ekran okuyucuya açık olması, TR/EN, Tasarım filtresi, ana sayfa ↔ proje sayfası geçişi; konsolda hata yok. **Denenmedi:** gerçek telefon, hareketi azalt ayarı, ekran okuyucu.
-- **Commit, push ve yayın yok.** Drawer Boy görselleri ve yeni kod yalnızca çalışma kopyasında; medya yayın onayı bekleniyor.
 - Sıradaki (onay sonrası): video (ffmpeg kurulumu onayı), YouTube, UW 2027 sayfası.
 
 ## Drawer Boy vaka çalışması, v02 (2026-12-21)
@@ -65,10 +63,16 @@
 - Görsel kalitesi: karanlık render'larda gölge detayı kayboluyordu (4 kat parlatılmış karşılaştırma). Master JPEG q95 4:4:4, sunulan AVIF/WebP kalitesi 85 (yalnızca Drawer Boy, `media.json` `quality`). Sunulan render dosyaları toplam 1,2 MB.
 - Teknik dokümantasyon: `public/docs/drawer-boy/drawer-boy-design-documentation.pdf` (7 sayfa, 2,6 MB), özgün NTS PDF'inden ayıklandı (özgün dosya değişmedi, sha1 aynı). Telefon, e-posta, SM prompt script, prop listesi ve prova belgeleri yok (PDF metninde arandı).
 - Doğrulanan: `npm run check` (yeni kurallar bozuk içerikle denendi), `npm run build`; tarayıcıda (1400 px ve 390 px iframe) TR/EN rotalar, sekmeler ve klavye, sabit çerçeve, cue açıklamaları, otomatik oynatma, PDF bağlantıları (200, application/pdf), kapak görseli. Reduced-motion: kuralın CSS'te olduğu ve uygulandığında geçişin anlık, oynatmanın çalışır olduğu doğrulandı (kural sayfaya enjekte edilerek; işletim sistemi ayarı değiştirilmedi).
-- **Commit, push, yayın yok.** Kamuya açık PDF sahibinin incelemesini bekliyor.
+- Kamuya açık PDF sahibi tarafından onaylandı (2026-12-21).
 
 ## 16 Aralık içeriğiyle birleştirme (2026-12-21)
 - İnceleme kopyasındaki `by-web-site-content-update.patch` çalışma kopyasına uygulandı. TR/EN içerik ve tarih düzeltmeleri, freelance görevleri, Kırık Pot ve Godot güncellemeleri, Seçilmiş / Sahnede / Tüm Krediler ayrımı geldi. Çakışmalar (Band, Landing, ui.json, belgeler) iki tarafın da değişikliği korunarak elle çözüldü.
 - Seçilmiş Çalışmalar'da 8 iş (Drawer Boy dahil; nihai seçki sonra). Drawer Boy sayfasının geri bağlantısı `#sanat-featured`.
 - Bilerek yapılmayanlar: 5×3 fotoğraflı ızgara, PDF CV yeniden üretimi (inceleme kopyasındaki PDF'ler alınmadı), yayın izni olmayan görseller.
-- Commit, push, yayın yok.
+- Commit'ler: `9b6e2fd` (içerik), `9628cef` (Drawer Boy).
+
+## Ara yayın sürümü (2026-12-23)
+- Eklendi: Belgeler bölümü (Editorial ve Creative Practitioner CV v02, Dijital Portfolyo, Sanatçı Beyanı), `/{tr,en}/sanat/artist-statement/`, Feryat sayfası (`/{tr,en}/sanat/feryat/`: afiş, film karesi, YouTube). Sanat profilindeki CV düğmesi Editorial CV'yi indirir.
+- `main` GitHub'a push edildi (`9449c08`).
+- **Yayın adresi sorunu:** bu makinedeki wrangler girişi "BY DEV" adlı farklı bir Cloudflare hesabına bağlı (yalnızca o hesap görünüyor). `wrangler deploy` orada yeni bir `byazar` Worker'ı oluşturdu: https://byazar.by-dev.workers.dev (güncel sürüm). Eski adres https://byazar.mr-brkyzr.workers.dev kontrol edildiğinde hâlâ eski sürümü veriyordu; push otomatik deploy'u tetiklemedi. Kalıcı adres kararı bekliyor; canonical/hreflang/sitemap (`astro.config.mjs` `site`) hâlâ eski adresi gösteriyor.
+- Doğrulanan (by-dev adresinde): 214 dosyanın tümü yerel build ile aynı, 5 cue, 4 sahne görünümü ve 4 çizim, dil geçişi, PDF'ler (`application/pdf`), eski sanat CV adreslerinin yönlendirmesi, 404 sayfası, 390 px'te taşma yok. Analist ve ana sayfa HTML'i önceki sürümle aynı. **Denenmedi:** gerçek telefon, ekran okuyucu, Safari/Firefox.

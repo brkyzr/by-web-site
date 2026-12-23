@@ -39,14 +39,17 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [ ] Seçilmiş işlerin ayrı proje adresleri, açık kişisel katkılar ve gerçek görseller. İlk örnek Godot; diğer adaylar Kaktüslü Adam, Feryat ve The Drawer Boy.
 - [x] The Drawer Boy: NTS giriş projesinden konsept tasarım vaka çalışması (`/{tr,en}/sanat/drawer-boy/`).
 - [ ] **The Drawer Boy alt metinleri:** görsellerden ve çizimlerden yazıldı, sahibi doğrulamalı (seyirci koltukları sahibi tarafından doğrulandı).
-- [ ] **The Drawer Boy Design Documentation PDF'i:** kamuya açılmadan önce sahibi inceleyecek. Özgün belgede fark edilen yazım hataları olduğu gibi bırakıldı: envanterde "Islands (Fill) ve Night Blue", cue sheet'te "Yard ligts fades in".
-- [ ] **PDF CV:** Drawer Boy `featured: true`; bir sonraki `npm run cv` tek sayfalık sanat CV'sine onu da ekler, sayfaya sığması kontrol edilmeli.
+- [x] **The Drawer Boy Design Documentation PDF'i:** sahibi onayladı. Özgün belgede fark edilen yazım hataları olduğu gibi bırakıldı: envanterde "Islands (Fill) ve Night Blue", cue sheet'te "Yard ligts fades in".
+- [ ] **CV, Sanatçı Beyanı ve portfolyo için toplu geri bildirim** bekleniyor. Portfolyo dosyası v01 taslağı: kapakta "UW MFA in Drama · Autumn 2027", Drawer Boy sayfalarında v01 render'lar var. Beyan metninde UW'ye özel bir paragraf var. Türkçe CV ve beyan yok.
+- [ ] **CV v02 ile site arasındaki farklar** (hangisi doğruysa diğeri düzeltilecek): Sisifos Sanat 2021–2026 / sitede devam ediyor; Feryat'ta ortak kurgu ve 2023 gala (kurgu afişte de var) / sitede yalnızca başrol; Ah'lar Ağacı'nda ışık tasarımı / sitede ışık operasyonu; beş freelance işte ışık tasarımı / sitede realizasyon; Rumuz Goncagül'de Sıtkı rolü (9 Ocak 2027) sitede yok; Dr. Jekyll 2019–2020 / 2018–2020; Albay Kuş 2019 / 2018–2019; Kaktüslü Adam ilk sahneleme 2021–2022 / 2021; Faysal Dakni Eylül / Ağustos 2025; ISC Winter 24 saat, 2026 yaz eğitimleri ve ISC Winter II sitede yok.
+- [ ] **Feryat film karesi** portfolyo PDF'inden alındı (1280×720, renk düzenlemesi yapılmamış, arkada mikrofon görünüyor). Daha iyi bir kare varsa değiştirilecek.
 - [ ] COSA OPS ve Kırık Pot Gişe: ayrı dijital vaka çalışmaları; doğrulanmış kapsam ve demo veri.
 - [ ] Başvuruya özel, eğitimleri de içeren sanat CV varyantları.
 - [x] Seçilmiş çalışmalar ve güncel sahne çalışmaları ayrımı; tüm çalışma kredileri ayrıca erişilebilir.
 - [ ] Fotoğraflı 5×3 ızgaranın kutu içeriği, yazarlık alanı kararı ve DESIGN.md.
 
 ## Site
+- [ ] **Yayın adresi:** eski adres mi (doğru Cloudflare hesabına giriş gerekir), by-dev adresi mi kalıcı olacak (docs/STATUS.md, 2026-12-23).
 - [ ] Cloudflare Git otomatik deploy'u çalışmıyor; yayın `wrangler deploy` ile (docs/STATUS.md).
 - [ ] Arama motoru indekslemesi kapalı; açılacak.
 - [ ] Alan adı (isteğe bağlı).
