@@ -2,6 +2,6 @@
 #   User-agent: *
 #   Allow: /
 #   Sitemap: https://byazar.mr-brkyzr.workers.dev/sitemap.xml
-# and set noindex = false in src/components/Landing.astro.
+# and set noindex = false in src/components/Head.astro.
 User-agent: *
 Disallow: /

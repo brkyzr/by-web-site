@@ -32,7 +32,7 @@ const cats = t.cats;
             {i.text && <p>{i.text}</p>}
             {i.practice && <p><strong>{t.practice}:</strong> {i.practice}</p>}
             {i.training && <p><strong>{t.trainingLabel}:</strong> {i.training}</p>}
-            {i.links && <p class="links">{i.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+            {i.links && <p class="links">{i.links.map((l) => <a href={l.url} rel="noopener" download={l.download}>{l.label}</a>)}</p>}
           </div>
         ))}
       </div>

@@ -881,6 +881,72 @@
       ]
     },
     {
+      "title": "CV, Portfolyo ve Sanatçı Beyanı",
+      "items": [
+        {
+          "id": "doc-cv-editorial",
+          "title": "CV: Editorial",
+          "meta": "İngilizce · PDF, 2 sayfa",
+          "links": [
+            {
+              "label": "PDF'i görüntüle",
+              "url": "/cv/berkay-yazar-cv-editorial.pdf"
+            },
+            {
+              "label": "PDF'i indir",
+              "url": "/cv/berkay-yazar-cv-editorial.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-cv-creative-practitioner",
+          "title": "CV: Creative Practitioner",
+          "meta": "İngilizce · PDF, 2 sayfa",
+          "links": [
+            {
+              "label": "PDF'i görüntüle",
+              "url": "/cv/berkay-yazar-cv-creative-practitioner.pdf"
+            },
+            {
+              "label": "PDF'i indir",
+              "url": "/cv/berkay-yazar-cv-creative-practitioner.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-portfolio",
+          "title": "Dijital Portfolyo",
+          "meta": "İngilizce · PDF, 11 sayfa",
+          "links": [
+            {
+              "label": "PDF'i görüntüle",
+              "url": "/docs/berkay-yazar-digital-portfolio.pdf"
+            },
+            {
+              "label": "PDF'i indir",
+              "url": "/docs/berkay-yazar-digital-portfolio.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-artist-statement",
+          "title": "Sanatçı Beyanı",
+          "meta": "İngilizce",
+          "links": [
+            {
+              "label": "Metni oku",
+              "url": "/tr/sanat/artist-statement/"
+            }
+          ]
+        }
+      ],
+      "id": "documents",
+      "nav": "Belgeler"
+    },
+    {
       "title": "İletişim",
       "items": [
         {

@@ -54,10 +54,10 @@ const tiles = [
   { home: photo('star'), sanat: link('sanat', 'skills'), analist: link('analist', 'skills') },
   { home: key('analist'), sanat: key('analist', false, true), analist: key('analist', true) },
   { home: photo('mask'), sanat: link('sanat', 'contact'), analist: link('analist', 'contact') },
-  { home: photo('clap') },
+  { home: photo('clap'), sanat: link('sanat', 'documents') },
 ];
 const cv = mode === 'home' ? null : (() => {
-  const href = `/cv/berkay-yazar-cv-${mode}-${lang}.pdf`;
+  const href = mode === 'sanat' ? '/cv/berkay-yazar-cv-editorial.pdf' : `/cv/berkay-yazar-cv-${mode}-${lang}.pdf`; // the theatre CV is one English PDF, not generated
   try { return { href, kb: Math.round(statSync(`public${href}`).size / 1024) }; } catch { return null; } // no PDF yet: no button
 })();
 const profiles = mode === 'home' ? [] : [mode];

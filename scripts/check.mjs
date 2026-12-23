@@ -22,6 +22,7 @@ for (const p of ['sanat', 'analist']) {
           if (seen.has(i.id)) errors.push(`${where}: duplicate id ${i.id}`);
           seen.add(i.id);
         }
+        for (const u of (i.links ?? []).map((x) => x.url)) if (/^\/.*\.pdf$/.test(u) && !existsSync(`public${u}`)) errors.push(`${where}: no file public${u}`);
         if (i.date && !dateRe.test(i.date)) errors.push(`${where}: bad date ${i.date}`);
         for (const c of i.categories ?? []) if (s.filters && c !== 'film' && !s.filters.includes(c)) errors.push(`${where}: category ${c} not in section filters`);
         if (i.ongoing && !/Present|Devam/.test(i.meta ?? '')) errors.push(`${where}: ongoing but period lacks Present/Devam ediyor`);

@@ -1,0 +1,36 @@
+---
+// The artist statement as written, in English; the TR page keeps the same text and says so.
+import Head from '../../../components/Head.astro';
+import '../../../styles/landing.css';
+import '../../../styles/work.css';
+import ui from '../../../content/ui.json';
+import statement from '../../../content/artist-statement.json';
+
+export const getStaticPaths = () => ['tr', 'en'].map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const t = ui[lang];
+const other = lang === 'tr' ? 'en' : 'tr';
+const title = statement.title[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path="sanat/artist-statement/" title={`${title} · Berkay Yazar`} description={`Berkay Yazar: ${title}`} />
+  </head>
+  <body data-mode="sanat">
+    <a class="skip" href="#content">{t.skip}</a>
+    <nav class="work-nav wrap">
+      <a href={`/${lang}/sanat/#sanat-documents`}>← {t.sanat}</a>
+      <a href={`/${other}/sanat/artist-statement/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      <header class="work-intro wrap">
+        <h1>{title}</h1>
+        {statement.note[lang] && <p class="about">{statement.note[lang]}</p>}
+      </header>
+      <section class="case">
+        <div class="wrap" lang="en">{statement.text.map((p) => <p class="case-text">{p}</p>)}</div>
+      </section>
+    </main>
+  </body>
+</html>

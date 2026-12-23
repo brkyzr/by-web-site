@@ -27,7 +27,7 @@ h2 { font-size: 10.5pt; margin: 8pt 0 3pt; padding-bottom: 2pt; border-bottom: 1
 // Sections not listed are left out. Analist keeps the full CV.
 const ONE_PAGE = { sanat: { works: 'featured', companies: 'compact', facilitation: 'compact', skills: 'languages' } };
 
-for (const profile of ['sanat', 'analist']) {
+for (const profile of ['analist']) { // the theatre CVs are hand-made PDFs in public/cv/ (editorial, creative-practitioner)
   for (const lang of ['tr', 'en']) {
     const d = JSON.parse(readFileSync(`src/content/${profile}/${lang}.json`, 'utf8'));
     const contact = d.sections.find((s) => s.id === 'contact').items[0];

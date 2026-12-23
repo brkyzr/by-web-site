@@ -881,6 +881,72 @@
       ]
     },
     {
+      "title": "CV, Portfolio & Artist Statement",
+      "items": [
+        {
+          "id": "doc-cv-editorial",
+          "title": "CV: Editorial",
+          "meta": "English · PDF, 2 pages",
+          "links": [
+            {
+              "label": "View PDF",
+              "url": "/cv/berkay-yazar-cv-editorial.pdf"
+            },
+            {
+              "label": "Download PDF",
+              "url": "/cv/berkay-yazar-cv-editorial.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-cv-creative-practitioner",
+          "title": "CV: Creative Practitioner",
+          "meta": "English · PDF, 2 pages",
+          "links": [
+            {
+              "label": "View PDF",
+              "url": "/cv/berkay-yazar-cv-creative-practitioner.pdf"
+            },
+            {
+              "label": "Download PDF",
+              "url": "/cv/berkay-yazar-cv-creative-practitioner.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-portfolio",
+          "title": "Digital Portfolio",
+          "meta": "English · PDF, 11 pages",
+          "links": [
+            {
+              "label": "View PDF",
+              "url": "/docs/berkay-yazar-digital-portfolio.pdf"
+            },
+            {
+              "label": "Download PDF",
+              "url": "/docs/berkay-yazar-digital-portfolio.pdf",
+              "download": true
+            }
+          ]
+        },
+        {
+          "id": "doc-artist-statement",
+          "title": "Artist Statement",
+          "meta": "English",
+          "links": [
+            {
+              "label": "Read the statement",
+              "url": "/en/sanat/artist-statement/"
+            }
+          ]
+        }
+      ],
+      "id": "documents",
+      "nav": "Documents"
+    },
+    {
       "title": "Contact",
       "items": [
         {
