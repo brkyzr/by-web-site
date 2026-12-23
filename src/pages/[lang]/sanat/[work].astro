@@ -19,6 +19,7 @@ const t = ui[lang];
 const other = lang === 'tr' ? 'en' : 'tr';
 const item = (lang === 'tr' ? tr : en).sections.find((s) => s.id === 'works').items.find((i) => i.id === work);
 const m = media[work];
+const links = item.links?.filter((l) => l.url !== `/${lang}/sanat/${work}/`) ?? []; // all but the link to this page
 const pdf = m.docs && `/docs/${work}/${m.docs.pdf}`;
 const pdfMb = pdf && (statSync(`public${pdf}`).size / 1048576).toFixed(1);
 const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }));
@@ -51,6 +52,7 @@ const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }))
             )}
             {b.text?.map((p) => <p class="case-text">{p}</p>)}
             {b.facts && m.note && <p class="work-note">{m.note[lang]}</p>}
+            {b.facts && links.length > 0 && <p class="links">{links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
             {b.parts && (
               <div class="parts">
                 {b.parts.map((x) => <div><h3>{x.title}</h3><p class="case-text">{x.text}</p></div>)}

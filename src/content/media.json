@@ -187,5 +187,32 @@
         }
       ]
     }
+  },
+  "feryat": {
+    "cover": "feryat_film_karesi.jpg",
+    "gallery": [
+      {
+        "src": "feryat_film_karesi.jpg",
+        "caption": {
+          "tr": "Film Karesi",
+          "en": "Film Still"
+        },
+        "alt": {
+          "tr": "Ceyhun rolünde Berkay Yazar: deri ceketli, elinde karton bir kutuyla taş duvarlı bir avluda durmuş kameraya bakıyor.",
+          "en": "Berkay Yazar as Ceyhun: in a leather jacket, holding a cardboard box in a stone-walled courtyard and looking towards the camera."
+        }
+      },
+      {
+        "src": "feryat_afis.jpg",
+        "caption": {
+          "tr": "Afiş",
+          "en": "Poster"
+        },
+        "alt": {
+          "tr": "Feryat film afişi: turuncu, yeşil ve lacivert boya dokusunun önünde arkası dönük koyu bir insan silueti; üstte Burak Efe Meyilli'nin, altta ekibin adları.",
+          "en": "Feryat film poster: a dark human silhouette against a painterly texture of orange, green and navy, with Burak Efe Meyilli's name at the top and the crew credits below."
+        }
+      }
+    ]
   }
 }

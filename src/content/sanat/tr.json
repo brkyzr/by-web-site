@@ -184,8 +184,41 @@
           "text": "Bir adamın sevgisini kaybettiği ilk günü ve yasını kabullenişini anlatan bağımsız kısa film; ham kayıp duygusunu altta yatan bir absürtlükle dengeler.",
           "links": [
             {
+              "label": "Proje sayfası",
+              "url": "/tr/sanat/feryat/"
+            },
+            {
               "label": "YouTube'da izle",
               "url": "https://www.youtube.com/watch?v=vgVGYs7sKK4&t=55s"
+            }
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Filme Genel Bakış",
+              "facts": [
+                {
+                  "label": "Film",
+                  "value": "Feryat"
+                },
+                {
+                  "label": "Yazan ve yöneten",
+                  "value": "Burak Efe Meyilli"
+                },
+                {
+                  "label": "Yıl",
+                  "value": "2021"
+                },
+                {
+                  "label": "Tür",
+                  "value": "Bağımsız kısa film"
+                }
+              ]
+            },
+            {
+              "id": "images",
+              "title": "Afiş ve Film Karesi",
+              "media": "gallery"
             }
           ]
         },

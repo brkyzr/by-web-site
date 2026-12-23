@@ -184,8 +184,41 @@
           "text": "An independent short film about a man's first day of losing his love and accepting his grief, balancing raw loss with an underlying absurdity.",
           "links": [
             {
+              "label": "Project page",
+              "url": "/en/sanat/feryat/"
+            },
+            {
               "label": "Watch on YouTube",
               "url": "https://www.youtube.com/watch?v=vgVGYs7sKK4&t=55s"
+            }
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Film Overview",
+              "facts": [
+                {
+                  "label": "Film",
+                  "value": "Feryat (Bellow)"
+                },
+                {
+                  "label": "Written and directed by",
+                  "value": "Burak Efe Meyilli"
+                },
+                {
+                  "label": "Year",
+                  "value": "2021"
+                },
+                {
+                  "label": "Type",
+                  "value": "Independent short film"
+                }
+              ]
+            },
+            {
+              "id": "images",
+              "title": "Poster and Film Still",
+              "media": "gallery"
             }
           ]
         },
