@@ -1,0 +1,23 @@
+---
+// Photos inside a case-study block (media.json `figures`): rows of one or more; a row shares one height, nothing is cropped.
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/asset.js';
+const { rows, work, lang, quality } = Astro.props;
+const shown = rows.map((row) => {
+  const figs = row.map((f) => ({ ...f, img: asset(work, f.src) }));
+  const total = figs.reduce((n, f) => n + f.img.width / f.img.height, 0);
+  return figs.map((f) => ({ ...f, ratio: f.img.width / f.img.height, share: f.img.width / f.img.height / total }));
+});
+---
+<div class="figs">
+  {shown.map((row) => (
+    <div class:list={['fig-row', { portraits: row.length > 1 && row.every((f) => f.ratio < 1) }]}>
+      {row.map((f) => (
+        <figure style={`flex:${f.share.toFixed(4)} 1 0`}>
+          <Picture src={f.img} alt={f.alt[lang]} formats={['avif', 'webp']} widths={[400, 800, 1200, 2000].filter((w) => w <= f.img.width)} sizes={`(min-width: 700px) ${Math.round(Math.min(1, f.share) * 1180)}px, 92vw`} quality={quality} loading="lazy" />
+          <figcaption>{f.caption[lang]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  ))}
+</div>

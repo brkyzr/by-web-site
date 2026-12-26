@@ -7,28 +7,32 @@
       "title": "Deneyim",
       "items": [
         {
-          "title": "İş Analisti ve Scrum Master — Innovance Consultancy / Allianz Türkiye (dış kaynak)",
+          "title": "İş Analisti ve Scrum Master, Innovance Consultancy / Allianz Türkiye (dış kaynak)",
           "meta": "Nisan 2024–Devam ediyor",
           "text": "İş Geliştirme ve Dönüşüm ekibinin üyesi. Teslimatın sorunsuz ilerlemesi için paydaşlar, geliştiriciler ve QA ekipleri arasında koordinasyon; Scrum seremonilerini yönetme ve Agile ilkelerinin etkin uygulanmasını sağlama.",
-          "date": "2024-04"
+          "date": "2024-04",
+          "ongoing": true
         },
         {
-          "title": "İş Analisti (Uzman) — Anadolu Sigorta",
+          "title": "İş Analisti (Uzman), Anadolu Sigorta",
           "meta": "Ağustos 2021–Mart 2024",
           "text": "Motorlu taşıt sigorta ürünlerinin (ağırlıklı olarak Trafik ve Kasko) BT tarafında iş analisti ve uygulama mühendisi olarak çalıştım: yeni gereksinimlerin analizi ve uygulanması, canlı ortam hatalarının çözümü, müşteri, geliştirici ve test ekipleriyle koordinasyon. Araçlar: Jira, Confluence, Sourcetree, SQL (Oracle), IDIT, MS Excel.",
-          "date": "2021-08"
+          "date": "2021-08",
+          "end": "2024-03"
         },
         {
-          "title": "Aday Mühendis — FNSS Savunma Sistemleri A.Ş.",
+          "title": "Aday Mühendis, FNSS Savunma Sistemleri A.Ş.",
           "meta": "Ekim 2019–Haziran 2020",
           "text": "Kalite Güvencesi ve İş Mükemmelliği Departmanı. Risk yönetimi ve süreç yönetimi üzerine araştırma; geliştirilmekte olan çeşitli sistemlerin geliştirme ve testlerinde görev aldım.",
-          "date": "2019-10"
+          "date": "2019-10",
+          "end": "2020-06"
         },
         {
-          "title": "Stajlar — FNSS Savunma Sistemleri A.Ş.; Nurol Makina A.Ş.",
+          "title": "Stajlar, FNSS Savunma Sistemleri A.Ş.; Nurol Makina A.Ş.",
           "meta": "2018–2019",
           "text": "",
-          "date": "2019-06"
+          "date": "2018",
+          "end": "2019"
         }
       ],
       "id": "experience"
@@ -37,10 +41,36 @@
       "title": "Projeler",
       "items": [
         {
-          "title": "Çok Ekipli, Zaman Pencereli Ekip Rotalama — Bitirme Projesi, Güven Hastanesi",
+          "title": "COSA OPS: Tiyatro Yönetim Yazılımı",
+          "meta": "2026–Devam ediyor · Cosa Sahne",
+          "text": "Bağımsız bir tiyatronun atölye, aidat, finans, salon ve etkinlik süreçlerini tek sistemde topladım. İhtiyaç analizi, iş kuralları, önceliklendirme, test ve yapay zekâ destekli geliştirme.",
+          "date": "2026",
+          "ongoing": true,
+          "links": [
+            {
+              "label": "Proje sayfası",
+              "url": "/tr/sanat/cosa-ops/"
+            }
+          ]
+        },
+        {
+          "title": "Kırık Pot Gişe",
+          "meta": "Aralık 2026 · Kırık Pot / Cosa Sahne",
+          "text": "Tek bir gösterinin rezervasyon, ödeme ve giriş akışını tanımlayıp yapay zekâ destekli araçlarla mobil öncelikli bir gişe uygulaması geliştirdim. 6 Aralık 2026'daki gösteride kullanıldı.",
+          "date": "2026-12",
+          "links": [
+            {
+              "label": "Proje sayfası",
+              "url": "/tr/sanat/kirik-pot-gise/"
+            }
+          ]
+        },
+        {
+          "title": "Çok Ekipli, Zaman Pencereli Ekip Rotalama, Bitirme Projesi, Güven Hastanesi",
           "meta": "Ekim 2019–Haziran 2020",
           "text": "Güven Hastanesi Evde Sağlık Birimi'nde, akademik danışmanlık altında proje grubuyla yürütüldü. Belirli kısıtlar altında özel bir karma tamsayılı programlama (MIP) modeli ve çözücü, CBS kütüphaneleri ve açık kaynak API'lerle Python'da bir karar destek sistemi geliştirdim.",
-          "date": "2019-10"
+          "date": "2019-10",
+          "end": "2020-06"
         }
       ],
       "id": "projects"
@@ -49,16 +79,18 @@
       "title": "Eğitim",
       "items": [
         {
-          "title": "Endüstri Mühendisliği Lisans — Başkent Üniversitesi",
+          "title": "Endüstri Mühendisliği Lisans, Başkent Üniversitesi",
           "meta": "2016–2020",
           "text": "Not ortalaması 3.01/4. Tiyatro Topluluğu (başkan yardımcısı, oyuncu, yönetmen yardımcısı); 104.2 RadyoBaşkent (spiker, yapımcı); Bilim Kurgu, Fantezi ve RPG Topluluğu (başkan).",
-          "date": "2016"
+          "date": "2016",
+          "end": "2020"
         },
         {
-          "title": "İşletme Lisans — Anadolu Üniversitesi",
+          "title": "İşletme Lisans, Anadolu Üniversitesi",
           "meta": "2017–2022",
           "text": "",
-          "date": "2017"
+          "date": "2017",
+          "end": "2022"
         }
       ],
       "id": "education"

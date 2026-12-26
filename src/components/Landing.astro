@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Face from './Face.astro';
 import Band from './Band.astro';
+import Selected from './Selected.astro';
 import Head from './Head.astro';
 import '../styles/landing.css';
 import { statSync } from 'node:fs';
@@ -10,15 +11,19 @@ import sanatTr from '../content/sanat/tr.json';
 import sanatEn from '../content/sanat/en.json';
 import analistTr from '../content/analist/tr.json';
 import analistEn from '../content/analist/en.json';
+import curation from '../content/curation.json';
 
 const { lang, mode = 'home' } = Astro.props;
 const t = ui[lang];
 const other = lang === 'tr' ? 'en' : 'tr';
 const data = lang === 'tr' ? { sanat: sanatTr, analist: analistTr } : { sanat: sanatEn, analist: analistEn };
 const works = data.sanat.sections.find((s) => s.id === 'works');
+const art = data.sanat.sections.flatMap((s) => s.items);
+const upcoming = art.filter((i) => i.upcoming); // stage work and camps alike
 const artSections = data.sanat.sections.flatMap((s) => s.id === 'works' ? [
-  { id: 'featured', title: works.title, nav: works.nav, layout: 'list', items: works.items.filter((i) => i.featured && !i.ongoing) },
+  { id: 'featured', title: works.title, nav: works.nav, layout: 'cards', items: curation.selected.map((c) => ({ ...art.find((i) => i.id === c.id), tags: c.tags })) },
   { id: 'onstage', title: t.currentWorks, nav: t.currentWorksNav, layout: 'list', items: works.items.filter((i) => i.ongoing) },
+  ...(upcoming.length ? [{ id: 'upcoming', title: t.upcomingTitle, nav: t.upcoming, layout: 'list', items: upcoming }] : []),
   { ...works, title: t.allWorks, nav: t.allWorksNav },
 ] : [s]);
 const sections = { sanat: artSections, analist: data.analist.sections };
@@ -47,7 +52,7 @@ const tiles = [
   { home: langTile('home'), sanat: langTile('sanat'), analist: langTile('analist') },
   { home: photo('clap'), sanat: link('sanat', 'onstage') },
   { home: photo('bubble'), sanat: link('sanat', 'production') },
-  { home: { kind: 'tagline', label: t.tagline }, sanat: down('sanat'), analist: down('analist') },
+  { home: { kind: 'tagline', label: t.tagline }, sanat: upcoming.length ? link('sanat', 'upcoming') : down('sanat'), analist: down('analist') },
   { home: photo('flow'), sanat: link('sanat', 'facilitation'), analist: link('analist', 'education') },
   { home: photo('ticket'), sanat: link('sanat', 'training') },
   { home: photo('flow'), sanat: link('sanat', 'works') },
@@ -114,7 +119,7 @@ const jsonLd = {
               {cv && <a class="cv-btn" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </div>
           </section>
-          {sections[p].map((s, n) => (
+          {sections[p].map((s, n) => s.layout === 'cards' ? <Selected s={s} p={p} t={t} lang={lang} /> : (
             <Band s={s} p={p} t={t} lang={lang} last={n === sections[p].length - 1}>
               {cv && s.id === 'contact' && <a class="cv-btn light" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </Band>
@@ -130,6 +135,7 @@ const jsonLd = {
       function init() {
         const body = document.body;
         const grid = document.getElementById('grid');
+        if (!grid) { window.__esc = null; return; } // the home page (Home.astro) has no section grid
         const lang = document.documentElement.lang;
 
         // timeline: hover (mouse), focus or click selects the node whose detail is shown
@@ -148,16 +154,31 @@ const jsonLd = {
           pick(nodes[0]);
         });
 
-        // category filter chips: hide items outside the chosen category, keep the timeline selection on a visible node
-        document.querySelectorAll('.band .filters').forEach((bar) => {
-          const band = bar.closest('.band');
-          bar.addEventListener('click', (e) => {
+        // filter chips: an item shows when it matches the pressed chip of every group; the timeline keeps a visible node selected
+        document.querySelectorAll('.filterbox').forEach((box) => {
+          const band = box.closest('.band');
+          const groups = [...box.querySelectorAll('.filters')];
+          const press = (g, f) => g.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+          const apply = () => {
+            const on = groups.map((g) => [g.dataset.key, g.querySelector('[aria-pressed="true"]').dataset.f]);
+            let n = 0;
+            band.querySelectorAll('[data-cat]').forEach((el) => {
+              el.hidden = !on.every(([k, f]) => f === 'all' || el.dataset[k].split(' ').includes(f));
+              n += !el.hidden;
+            });
+            box.querySelector('.filter-status span').textContent = n;
+            box.querySelector('.filter-none').hidden = n > 0;
+            band.querySelector('.tl')?.toggleAttribute('hidden', !band.querySelector('.tl li:not([hidden])'));
+            band.querySelector('.tl li:not([hidden]) .node')?.click();
+          };
+          box.addEventListener('click', (e) => {
             const chip = e.target.closest('.chip');
             if (!chip) return;
-            const f = chip.dataset.f;
-            bar.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-            band.querySelectorAll('[data-cat]').forEach((el) => (el.hidden = f !== 'all' && !el.dataset.cat.split(' ').includes(f)));
-            band.querySelector('.tl li:not([hidden]) .node')?.click();
+            if ('clear' in chip.dataset) {
+              groups.forEach((g) => press(g, 'all'));
+              groups[0].querySelector('.chip').focus(); // the clear button is about to disappear
+            } else press(chip.closest('.filters'), chip.dataset.f);
+            apply();
           });
         });
 

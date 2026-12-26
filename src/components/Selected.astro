@@ -1,0 +1,28 @@
+---
+// Selected Works: editorial cards in the order of curation.json. A card is plain; only its underlined links are clickable.
+// A work without a picture gets a text card (no placeholder art).
+import { Picture } from 'astro:assets';
+import { cover } from '../lib/asset.js';
+const { s, p, t, lang } = Astro.props;
+const cards = s.items.map((i) => ({ i, c: cover(i.id, lang) }));
+---
+<section class="band" id={`${p}-${s.id}`}>
+  <div class="wrap">
+    <h2>{s.title}</h2>
+    <div class="cards">
+      {cards.map(({ i, c }) => (
+        <article class:list={['card', { text: !c }]}>
+          {c && <Picture src={c.img} alt={c.alt} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(max-width: 699px) 92vw, (max-width: 1099px) 46vw, 660px" quality={c.quality} style={c.pos && `object-position:${c.pos}`} pictureAttributes={{ class: 'card-pic' }} />}
+          <div class="card-body">
+            <p class="card-tag">{i.tags.map((x) => t.cats[x]).join(' · ')}</p>
+            <h3>{i.title}</h3>
+            <p class="when">{i.meta}</p>
+            {!c && i.text && <p class="card-text">{i.text}</p>}
+            {i.roles && <ul class="roles">{i.roles.map((r) => <li>{r}</li>)}</ul>}
+            {i.links && <p class="links">{i.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

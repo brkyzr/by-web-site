@@ -1,7 +1,7 @@
 ---
-import Landing from '../../components/Landing.astro';
+import Home from '../../components/Home.astro';
 
 export const getStaticPaths = () => [{ params: { lang: 'tr' } }, { params: { lang: 'en' } }];
 const { lang } = Astro.params;
 ---
-<Landing lang={lang} />
+<Home lang={lang} />

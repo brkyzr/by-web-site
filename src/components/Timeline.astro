@@ -1,32 +1,28 @@
 ---
 // Vertical hairline with nodes; the active node's detail panel sits beside it (stacked inline on phones).
-// Items must be dated. Optional per item: categories (filterable), roles, links, photo.
-// A work with a media.json cover shows that image (optimised by Astro) instead of the placeholder.
+// Items must be dated. Optional per item: categories and orgs (filterable), roles, links, photo. No picture: no frame.
 import { getImage } from 'astro:assets';
-import { asset } from '../lib/asset.js';
-import media from '../content/media.json';
-const { items, id, cats = {}, lang } = Astro.props;
-const covers = Object.fromEntries(await Promise.all(items.filter((it) => !it.photo && media[it.id]?.cover).map(async (it) => {
-  const m = media[it.id];
-  const img = await getImage({ src: asset(it.id, m.cover), width: 1200, format: 'webp', quality: m.quality });
-  return [it.id, { src: img.src, alt: m.gallery?.find((g) => g.src === m.cover)?.alt[lang] ?? '' }];
+import { cover } from '../lib/asset.js';
+import { sortItems, years } from '../lib/sort.js';
+const { items, id, t, lang } = Astro.props;
+const cats = t.cats;
+const covers = Object.fromEntries(await Promise.all(items.filter((it) => !it.photo && cover(it.id, lang)).map(async (it) => {
+  const c = cover(it.id, lang);
+  const img = await getImage({ src: c.img, width: 1200, format: 'webp', quality: c.quality });
+  return [it.id, { src: img.src, alt: c.alt, pos: c.pos }];
 })));
-const key = (d) => (d.length === 4 ? d + '-00' : d);
-// ongoing first, then newest; stable, so ties keep file order
-const sorted = [...items].sort((a, b) => Number(!!b.ongoing) - Number(!!a.ongoing) || key(b.date).localeCompare(key(a.date)));
+const sorted = sortItems(items);
 ---
 <div class="tl" style={`--n:${sorted.length};--n1:${sorted.length + 1}`}>
   <ol>
     {sorted.map((it, i) => (
-      <li data-cat={(it.categories ?? []).join(' ')}>
+      <li data-cat={(it.categories ?? []).join(' ')} data-org={(it.orgs ?? []).join(' ')}>
         <button type="button" class="node" aria-expanded="false" aria-controls={`d-${id}-${i}`}>
-          <span class="yr">{it.date.slice(0, 4)}</span>
+          <span class="yr">{years(it)}{(it.upcoming || it.ongoing) && <span class="state">{it.upcoming ? t.upcoming : t.ongoing}</span>}</span>
           <span class="tt">{it.title}</span>
         </button>
         <div class="detail" id={`d-${id}-${i}`}>
-          <div class="shot">
-            {it.photo ? <img src={it.photo} alt={it.alt ?? ''} loading="lazy" /> : covers[it.id] ? <img src={covers[it.id].src} alt={covers[it.id].alt} loading="lazy" /> : <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 78l24-30 18 22 14-16 24 24M10 20h80v60H10z" /></svg>}
-          </div>
+          {it.photo ? <div class="shot"><img src={it.photo} alt={it.alt ?? ''} loading="lazy" /></div> : covers[it.id] && <div class="shot"><img src={covers[it.id].src} alt={covers[it.id].alt} style={covers[it.id].pos && `object-position:${covers[it.id].pos}`} loading="lazy" /></div>}
           <h3>{it.title}</h3>
           {it.meta && <p class="when">{it.meta}</p>}
           {it.categories?.some((c) => cats[c]) && <p class="tags">{it.categories.filter((c) => cats[c]).map((c) => cats[c]).join(' · ')}</p>}

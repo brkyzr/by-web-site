@@ -1,0 +1,93 @@
+---
+// Home page: who, two equal profile entrances, one work from each side, contact.
+// Links are solid tiles or underlined text with an arrow; everything else is plain and has no hover.
+import { ClientRouter } from 'astro:transitions';
+import { Picture } from 'astro:assets';
+import Head from './Head.astro';
+import '../styles/landing.css';
+import '../styles/home.css';
+import { page } from '../lib/asset.js';
+import ui from '../content/ui.json';
+import analistTr from '../content/analist/tr.json';
+import portrait from '../assets/home/headshot.jpg';
+import ester from '../assets/home/godot-ester.jpg';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const h = t.homePage;
+const linkedin = analistTr.sections.at(-1).items[0].links?.find((l) => l.url.includes('linkedin.com'))?.url;
+const godot = page('waiting-for-waiting-for-godot', lang); // null until the case study is in media.json
+const ops = page('cosa-ops', lang);
+const contact = [
+  { label: h.email, url: 'mailto:yazar.berkay98@gmail.com' },
+  { label: 'Instagram', url: 'https://www.instagram.com/brkyzr/' },
+  linkedin && { label: 'LinkedIn', url: linkedin },
+  { label: h.cvArt, url: '/cv/berkay-yazar-cv-editorial.pdf' },
+  { label: h.cvAnalyst, url: `/cv/berkay-yazar-cv-analist-${lang}.pdf` },
+].filter(Boolean);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Berkay Yazar',
+  url: new URL(`/${lang}/`, Astro.site).href,
+  jobTitle: [h.art, h.analyst],
+  description: t.descHome,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
+};
+const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path="" title="Berkay Yazar" description={t.descHome} jsonLd={jsonLd} />
+    <ClientRouter />
+  </head>
+  <body data-mode="home">
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="h-top">
+      <span>{h.place}</span>
+      <nav aria-label={h.langLabel}>
+        {['tr', 'en'].map((l) => <a href={`/${l}/`} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+    </header>
+    <main class="home" id="content" tabindex="-1">
+      <div class="h-id">
+        <h1>Berkay Yazar</h1>
+        <div class="h-roles">
+          <p class="art">{h.art}</p>
+          <p class="ba">{h.analyst}</p>
+        </div>
+      </div>
+      <Picture class="h-img" pictureAttributes={{ class: 'h-pic' }} src={portrait} alt={h.portraitAlt} formats={['avif', 'webp']} widths={[320, 640, 960]} sizes="(max-width: 699px) 36vw, (max-width: 1099px) 34vw, 25vw" loading="eager" fetchpriority="high" />
+      <a class="h-key art" href={`/${lang}/sanat/`}>
+        <span><strong>{t.sanat}</strong><span class="desc">{h.artDesc}</span></span>
+        <svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} />
+      </a>
+      <a class="h-key ba" href={`/${lang}/analist/`}>
+        <span><strong>{t.analist}</strong><span class="desc">{h.analystDesc}</span></span>
+        <svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} />
+      </a>
+      <a class="h-work" href={godot ?? `/${lang}/sanat/#sanat-featured`}>
+        <Picture class="h-img" pictureAttributes={{ class: 'h-shot' }} src={ester} alt={h.workAlt} formats={['avif', 'webp']} widths={[320, 640, 960]} sizes="(max-width: 1099px) 40vw, 18vw" />
+        <span class="h-body">
+          <span class="h-label">{h.featured}</span>
+          <strong>{h.workTitle}</strong>
+          <span class="desc">{h.workMeta}</span>
+          <span class="h-go"><span>{godot ? h.pageLink : h.workLink}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></span>
+        </span>
+      </a>
+      <section class="h-ops" aria-labelledby="h-ops">
+        <p class="h-label">{h.opsLabel}</p>
+        <h2 id="h-ops">COSA OPS</h2>
+        <p class="desc">{h.opsMeta}</p>
+        <p class="txt">{h.opsText}</p>
+        <ul>{h.opsScope.map((x) => <li>{x}</li>)}</ul>
+        {ops ? <a class="h-go" href={ops}><span>{h.pageLink}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></a> : <p class="desc last">{h.opsStatus}</p>}
+      </section>
+      <section class="h-contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">{h.contact}</h2>
+        <ul>{contact.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}</ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "selected": [
+    {
+      "id": "waiting-for-waiting-for-godot",
+      "tags": [
+        "acting",
+        "production"
+      ],
+      "src": "godot_ester_ceket.jpg",
+      "pos": "50% 38%",
+      "alt": {
+        "tr": "Ester rolündeki Berkay Yazar, karanlık sahnede havaya kaldırdığı bordo cekete bakıyor.",
+        "en": "Berkay Yazar as Ester, looking up at a burgundy jacket held in the air on a dark stage."
+      }
+    },
+    {
+      "id": "drawer-boy",
+      "tags": [
+        "design"
+      ]
+    },
+    {
+      "id": "kirik-pot-dogaclama",
+      "tags": [
+        "improvisation"
+      ]
+    },
+    {
+      "id": "cosa-sahne-atolyesi",
+      "tags": [
+        "teaching"
+      ],
+      "src": "atolye_tahta.jpg",
+      "pos": "60% 45%",
+      "alt": {
+        "tr": "Atölyenin kara tahtası: solda yedi tansiyon, sağda Laban eforları listelenmiş.",
+        "en": "The workshop blackboard with two handwritten lists in Turkish: seven levels of tension on the left, Laban efforts on the right."
+      }
+    },
+    {
+      "id": "ahlar-agaci",
+      "tags": [
+        "technical",
+        "design"
+      ],
+      "src": "ahlar_dekor_kurulum.jpg",
+      "pos": "50% 45%",
+      "alt": {
+        "tr": "Siyah beyaz: merdivenin üstünde çalışan bir kişi, uzun kumaş şeritlerden oluşan ağacı sahnenin üstüne bağlıyor.",
+        "en": "Black and white: a person on a ladder ties up a tree made of long fabric strips above the stage."
+      }
+    },
+    {
+      "id": "feryat",
+      "tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "cosa-ops",
+      "tags": [
+        "digital"
+      ]
+    }
+  ]
+}

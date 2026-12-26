@@ -7,28 +7,32 @@
       "title": "Experience",
       "items": [
         {
-          "title": "Business Analyst & Scrum Master — Innovance Consultancy / Allianz Turkey (outsourced)",
+          "title": "Business Analyst & Scrum Master, Innovance Consultancy / Allianz Turkey (outsourced)",
           "meta": "April 2024–Present",
           "text": "Member of the Business Development & Transformation team. Coordinating between stakeholders, developers and QA teams to ensure smooth delivery; leading Scrum ceremonies and ensuring effective application of Agile principles.",
-          "date": "2024-04"
+          "date": "2024-04",
+          "ongoing": true
         },
         {
-          "title": "Business Analyst (Specialist) — Anadolu Insurance Company",
+          "title": "Business Analyst (Specialist), Anadolu Insurance Company",
           "meta": "August 2021–March 2024",
           "text": "Worked on the IT side of motor insurance products (mainly TPL and Casco) as business analyst and implementation engineer: analysing and implementing new requirements, resolving production defects, and coordinating with customers, developers and testers. Tools: Jira, Confluence, Sourcetree, SQL (Oracle), IDIT, MS Excel.",
-          "date": "2021-08"
+          "date": "2021-08",
+          "end": "2024-03"
         },
         {
-          "title": "Candidate Engineer — FNSS Defence Systems Inc.",
+          "title": "Candidate Engineer, FNSS Defence Systems Inc.",
           "meta": "October 2019–June 2020",
           "text": "Quality Assurance and Business Excellence Department. Researched risk management and process management; took part in the development and testing of several systems under development.",
-          "date": "2019-10"
+          "date": "2019-10",
+          "end": "2020-06"
         },
         {
-          "title": "Internships — FNSS Defence Systems Inc.; Nurol Makina Inc.",
+          "title": "Internships, FNSS Defence Systems Inc.; Nurol Makina Inc.",
           "meta": "2018–2019",
           "text": "",
-          "date": "2019-06"
+          "date": "2018",
+          "end": "2019"
         }
       ],
       "id": "experience"
@@ -37,10 +41,36 @@
       "title": "Projects",
       "items": [
         {
-          "title": "Multi-Team, Time-Window Team Routing — Graduation Project, Güven Hospital",
+          "title": "COSA OPS: Theatre Management Software",
+          "meta": "2026–Present · Cosa Sahne",
+          "text": "I brought an independent theatre's workshop, dues, finance, room and event processes into one system: needs analysis, business rules, prioritisation, testing and AI-assisted development.",
+          "date": "2026",
+          "ongoing": true,
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/cosa-ops/"
+            }
+          ]
+        },
+        {
+          "title": "Kırık Pot Box Office",
+          "meta": "December 2026 · Kırık Pot / Cosa Sahne",
+          "text": "I defined the reservation, payment and entry flow of a single show and developed a mobile-first box-office application with AI-assisted tools. It was used at the show on 6 December 2026.",
+          "date": "2026-12",
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/kirik-pot-gise/"
+            }
+          ]
+        },
+        {
+          "title": "Multi-Team, Time-Window Team Routing, Graduation Project, Güven Hospital",
           "meta": "October 2019–June 2020",
           "text": "Carried out in Güven Hospital's Home Healthcare Unit with a project group under academic consultancy. Developed a specialised MIP model under specific constraints and a decision support system in Python with solver and GIS libraries and open-source APIs.",
-          "date": "2019-10"
+          "date": "2019-10",
+          "end": "2020-06"
         }
       ],
       "id": "projects"
@@ -49,16 +79,18 @@
       "title": "Education",
       "items": [
         {
-          "title": "B.Sc. Industrial Engineering — Başkent University",
+          "title": "B.Sc. Industrial Engineering, Başkent University",
           "meta": "2016–2020",
           "text": "GPA 3.01/4. Theatre Society (Vice President, actor, assistant director); 104.2 RadyoBaşkent (anchor, producer); Sci-Fi, Fantasy & RPG Society (President).",
-          "date": "2016"
+          "date": "2016",
+          "end": "2020"
         },
         {
-          "title": "B.A. Business Administration — Anadolu University",
+          "title": "B.A. Business Administration, Anadolu University",
           "meta": "2017–2022",
           "text": "",
-          "date": "2017"
+          "date": "2017",
+          "end": "2022"
         }
       ],
       "id": "education"
@@ -88,7 +120,7 @@
       "title": "Contact",
       "items": [
         {
-          "title": "Ankara, Turkey",
+          "title": "Ankara, Türkiye",
           "meta": "",
           "text": "",
           "links": [

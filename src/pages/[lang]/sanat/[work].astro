@@ -1,11 +1,15 @@
 ---
-// Case-study page for a theatre work that has an entry in media.json. Text and block order come from the item's
-// `case` list in sanat/{tr,en}.json; a block with `media` shows that part of media.json (gallery, cues, docs).
+// Case-study page for a theatre item (a work or a company) that has an entry in media.json. Text and block order come from the item's
+// `case` list in sanat/{tr,en}.json; a block with `media` shows that part of media.json (gallery, cues, docs),
+// and media.json `figures` adds photos to the block with that id: beside the text when there is one, else below it (`visual`: above it).
 // The block with `facts` (the overview) also carries the item's roles and the media note.
 import { statSync } from 'node:fs';
+import { Picture } from 'astro:assets';
 import Head from '../../../components/Head.astro';
 import TabViewer from '../../../components/TabViewer.astro';
 import CueViewer from '../../../components/CueViewer.astro';
+import Figures from '../../../components/Figures.astro';
+import { asset } from '../../../lib/asset.js';
 import '../../../styles/landing.css';
 import '../../../styles/work.css';
 import ui from '../../../content/ui.json';
@@ -17,7 +21,7 @@ export const getStaticPaths = () => ['tr', 'en'].flatMap((lang) => Object.keys(m
 const { lang, work } = Astro.params;
 const t = ui[lang];
 const other = lang === 'tr' ? 'en' : 'tr';
-const item = (lang === 'tr' ? tr : en).sections.find((s) => s.id === 'works').items.find((i) => i.id === work);
+const item = (lang === 'tr' ? tr : en).sections.flatMap((s) => s.items).find((i) => i.id === work);
 const m = media[work];
 const links = item.links?.filter((l) => l.url !== `/${lang}/sanat/${work}/`) ?? []; // all but the link to this page
 const pdf = m.docs && `/docs/${work}/${m.docs.pdf}`;
@@ -33,17 +37,21 @@ const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }))
     <a class="skip" href="#content">{t.skip}</a>
     <nav class="work-nav wrap">
       <a href={`/${lang}/sanat/#sanat-featured`}>← {t.sanat}</a>
+      {item.categories?.includes('digital') && <a href={`/${lang}/analist/#analist-projects`}>← {t.analist}</a>}
       <a href={`/${other}/sanat/${work}/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
     </nav>
     <main id="content" tabindex="-1">
       <header class="work-intro wrap">
-        <h1>{item.title}</h1>
+        <h1 class:list={{ long: item.title.length > 40 }}>{item.title}</h1>
         <p class="about">{item.text}</p>
       </header>
-      {item.case.map((b) => (
+      {m.hero && <Picture src={asset(work, m.hero.src)} alt={m.hero.alt[lang]} formats={['avif', 'webp']} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'work-hero' }} />}
+      {item.case.map((b) => ({ ...b, figs: m.figures?.[b.id] })).map((b) => (
         <section class="case" id={b.id} aria-labelledby={`h-${b.id}`}>
-          <div class="wrap">
+          <div class:list={['wrap', { beside: b.figs?.flat().length === 1 }]}>
+            <div>
             <h2 id={`h-${b.id}`}>{b.title}</h2>
+            {b.visual && b.figs && <Figures rows={b.figs} work={work} lang={lang} quality={m.quality} />}
             {b.facts && (
               <dl class="facts">
                 {b.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
@@ -58,6 +66,7 @@ const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }))
                 {b.parts.map((x) => <div><h3>{x.title}</h3><p class="case-text">{x.text}</p></div>)}
               </div>
             )}
+            {b.links && <p class="links">{b.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
             {b.media === 'gallery' && <TabViewer items={m.gallery} work={work} lang={lang} id="views" label={b.title} quality={m.quality} />}
             {b.media === 'cues' && <CueViewer cues={m.cues} work={work} lang={lang} t={t} quality={m.quality} />}
             {b.media === 'cues' && <p class="cv-note">{t.cuesNote}</p>}
@@ -68,6 +77,8 @@ const docs = m.docs?.items.map((d) => ({ ...d, href: `${pdf}#page=${d.page}` }))
                 <a href={pdf} download>{t.pdfDownload} <small>PDF · {pdfMb} MB</small></a>
               </p>
             )}
+            </div>
+            {!b.visual && b.figs && <Figures rows={b.figs} work={work} lang={lang} quality={m.quality} />}
           </div>
         </section>
       ))}

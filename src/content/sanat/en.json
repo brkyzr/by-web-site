@@ -1,7 +1,7 @@
 {
   "name": "Berkay Yazar",
-  "title": "Actor · Improviser · Theatre-Maker",
-  "about": "I began in a school theatre group in 2014 and have worked in independent theatre in Ankara since 2018, across acting, production and technical roles. I co-founded Gri Şehir Tiyatrosu and Sisifos Sanat. At Cosa Sahne, I perform improvisation, organise workshops and teach acting. I practise physical theatre and improvisation. Working with limited resources has taught me to think of performance together with the practical labour that makes it possible.",
+  "title": "Theatre Maker — Performer, Producer & Technical Theatre Practitioner",
+  "about": "I am an independent theatre maker working across acting, ensemble creation, production, technical theatre and teaching. I co-founded Gri Şehir Tiyatrosu and Sisifos Sanat and currently work with Cosa Sahne. Working with limited resources has taught me to think of performance together with the practical labour that makes it possible.",
   "sections": [
     {
       "id": "works",
@@ -10,7 +10,6 @@
       "items": [
         {
           "id": "drawer-boy",
-          "featured": true,
           "date": "2026",
           "categories": [
             "design"
@@ -120,11 +119,13 @@
               ],
               "media": "docs"
             }
+          ],
+          "orgs": [
+            "independent"
           ]
         },
         {
           "id": "waiting-for-waiting-for-godot",
-          "featured": true,
           "date": "2025-01",
           "categories": [
             "acting",
@@ -135,13 +136,127 @@
           "roles": [
             "Actor (Ester)",
             "Co-producer",
-            "Production and technical coordination"
+            "Production coordinator"
           ],
-          "text": "By Dave Hanson. A three-person meta-theatrical comedy about two actors endlessly waiting to rehearse Waiting for Godot. Alongside acting, I coordinated logistics and resources and designed an adaptable stage layout and technical rider for a touring-friendly setup with minimal equipment."
+          "text": "By Dave Hanson. A three-person meta-theatrical comedy about two actors endlessly waiting to rehearse Waiting for Godot. Alongside acting, I coordinated logistics and resources and designed an adaptable stage layout and technical rider for a touring-friendly setup with minimal equipment.",
+          "end": "2026-02",
+          "orgs": [
+            "sisifos-sanat"
+          ],
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/waiting-for-waiting-for-godot/"
+            }
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Production Overview",
+              "facts": [
+                {
+                  "label": "Play",
+                  "value": "Waiting for Waiting for Godot (Godot'yu Beklerken'i Beklerken)"
+                },
+                {
+                  "label": "Written by",
+                  "value": "Dave Hanson"
+                },
+                {
+                  "label": "Turkish translation",
+                  "value": "Ekin Tunçay Turan"
+                },
+                {
+                  "label": "Directed by",
+                  "value": "Sude Özdemir, M. Furkan Çil"
+                },
+                {
+                  "label": "Assistant director and choreography",
+                  "value": "Öykü Yedinci"
+                },
+                {
+                  "label": "Sound design",
+                  "value": "Bülent Durusoy"
+                },
+                {
+                  "label": "Cast",
+                  "value": "Berkay Yazar, Burcu Öztürk, Tuğkan Öztürk"
+                },
+                {
+                  "label": "Company",
+                  "value": "Sisifos Sanat"
+                },
+                {
+                  "label": "Period",
+                  "value": "2025–Feb 2026 · Premiere: CerModern, Ankara"
+                }
+              ],
+              "text": [
+                "Backstage at a large production, two actors wait to go on, but their turn never comes. The two-act comedy follows the hope, battles of ego and chaos inside that wait."
+              ]
+            },
+            {
+              "id": "character",
+              "title": "Character Research: Ester",
+              "text": [
+                "I was drawn to Ester from my first reading of Dave Hanson's play. He sees himself as a master actor while waiting backstage for a chance to perform.",
+                "Behind the display are disappointment and an awareness of what has not happened in his life."
+              ]
+            },
+            {
+              "id": "physical",
+              "title": "Physical Approach: The Peacock",
+              "text": [
+                "Through an animal exercise I found the peacock: lifted posture, expressive arms, carefully placed poses and a need to be seen.",
+                "I used the peacock's posture as an entry into the role, then explored how that outward confidence could coexist with vulnerability."
+              ]
+            },
+            {
+              "id": "rehearsal",
+              "title": "Rehearsal and Creative Collaboration",
+              "text": [
+                "Our three actors worked with the directing team and choreographer. Conservatory training and independent theatre experience stood side by side in the team, and rehearsals became a place where we learned from each other.",
+                "Some of the rehearsals took place in a home."
+              ]
+            },
+            {
+              "id": "production",
+              "title": "Production & Technical Coordination",
+              "parts": [
+                {
+                  "title": "Co-producing",
+                  "text": "Alongside acting, I coordinated venues, budget, logistics, costumes, set and ticketing."
+                },
+                {
+                  "title": "Set and costume",
+                  "text": "We adapted two IKEA product lines into the tables, reused costumes and props, and commissioned a 3D model of Beethoven's head."
+                },
+                {
+                  "title": "Lighting setup",
+                  "text": "I installed the lighting for each performance."
+                },
+                {
+                  "title": "A layout that can tour",
+                  "text": "I prepared a layout and technical rider that need minimal equipment and adapt to different stages."
+                }
+              ]
+            },
+            {
+              "id": "gallery",
+              "title": "Gallery"
+            },
+            {
+              "id": "docs",
+              "title": "Technical Documentation",
+              "text": [
+                "The technical rider contains the credits, the lighting and sound requirements and the set layout made in SketchUp. The layout is drawn for a stage of about 800 × 775 cm and adapts to other stages. The document is in Turkish. Click a preview to open that page of the PDF."
+              ],
+              "media": "docs"
+            }
+          ]
         },
         {
           "id": "kaktuslu-adam-2023",
-          "featured": true,
           "date": "2023",
           "categories": [
             "acting"
@@ -151,7 +266,11 @@
           "roles": [
             "Actor (Kaktüslü Adam)"
           ],
-          "text": "Written and directed by Burak Efe Meyilli, an absurd play about unemployment and systemic pressure seen through a grotesque lens. I performed in the 2023 revival, interpreting the text through a distinct physical score and grotesque character makeup. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards. The production had its final performance in January 2024."
+          "text": "Written and directed by Burak Efe Meyilli, an absurd play about unemployment and systemic pressure seen through a grotesque lens. I performed in the 2023 revival, interpreting the text through a distinct physical score and grotesque character makeup. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards. The production had its final performance in January 2024.",
+          "end": "2024-01",
+          "orgs": [
+            "sisifos-sanat"
+          ]
         },
         {
           "id": "kaktuslu-adam-2021",
@@ -160,26 +279,30 @@
             "production",
             "technical"
           ],
-          "title": "Kaktüslü Adam (The Man With The Cactus Plant), Technical Lead",
-          "meta": "Sisifos Sanat, 2021",
+          "title": "Kaktüslü Adam (The Man With The Cactus Plant), Production & Technical Coordination",
+          "meta": "Sisifos Sanat, 2021–2022",
           "roles": [
-            "Technical lead",
-            "Production"
+            "Production coordinator",
+            "Technical coordinator"
           ],
-          "text": "Technical lead for the production's original 2021 staging, responsible for production and technical operations. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards."
+          "text": "Production and technical coordination for the play's original 2021 staging. The play's text received the \"Best Playwright\" award at the Direklerarası Audience Awards.",
+          "end": "2022",
+          "orgs": [
+            "sisifos-sanat"
+          ]
         },
         {
           "id": "feryat",
-          "featured": true,
           "date": "2021",
           "categories": [
             "acting",
             "film"
           ],
           "title": "Feryat (Ceyhun)",
-          "meta": "Short film (English title: Bellow), dir. Burak Efe Meyilli, 2021",
+          "meta": "Short film (English title: Bellow), dir. Burak Efe Meyilli · Filmed 2021, gala 2023 (Bambu Sahne)",
           "roles": [
-            "Lead actor (Ceyhun)"
+            "Lead actor (Ceyhun)",
+            "Co-editor"
           ],
           "text": "An independent short film about a man's first day of losing his love and accepting his grief, balancing raw loss with an underlying absurdity.",
           "links": [
@@ -206,8 +329,24 @@
                   "value": "Burak Efe Meyilli"
                 },
                 {
-                  "label": "Year",
+                  "label": "Director of photography",
+                  "value": "Sena Toraman"
+                },
+                {
+                  "label": "Edited by",
+                  "value": "Irmak Tuncer, Berkay Yazar"
+                },
+                {
+                  "label": "Presented by",
+                  "value": "Sisifos Sanat"
+                },
+                {
+                  "label": "Filmed",
                   "value": "2021"
+                },
+                {
+                  "label": "Gala",
+                  "value": "2023, Bambu Sahne, Ankara"
                 },
                 {
                   "label": "Type",
@@ -216,10 +355,36 @@
               ]
             },
             {
+              "id": "making",
+              "title": "In Front of and Behind the Camera",
+              "parts": [
+                {
+                  "title": "Ceyhun",
+                  "text": "I played the lead, Ceyhun, and later contributed to the editing process."
+                },
+                {
+                  "title": "An independent shoot in the pandemic",
+                  "text": "With Burak Efe Meyilli and our team, we shot at five locations in three days in 2021, under pandemic conditions."
+                },
+                {
+                  "title": "Learning through editing",
+                  "text": "When post-production stalled, we began editing together without prior experience, and then handed the project over to a collaborator for completion. I share the editing credit with Irmak Tuncer."
+                },
+                {
+                  "title": "Gala",
+                  "text": "The film met its audience at the 2023 gala at Bambu Sahne in Ankara."
+                }
+              ]
+            },
+            {
               "id": "images",
               "title": "Poster and Film Still",
               "media": "gallery"
             }
+          ],
+          "orgs": [
+            "independent",
+            "sisifos-sanat"
           ]
         },
         {
@@ -227,19 +392,24 @@
           "date": "2023-01",
           "categories": [
             "production",
-            "technical"
+            "technical",
+            "design"
           ],
           "title": "Ah'lar Ağacı (The Tree of Ah's)",
           "meta": "Gri Şehir Tiyatrosu, Jan–Jun 2023",
           "roles": [
-            "Technical operation (lighting)",
-            "Production and stage setup"
+            "Lighting designer and operator",
+            "Production coordinator",
+            "Technical coordinator"
           ],
-          "text": "A dance- and choreography-driven production adapted from Didem Madak's poetry book. Production and organisation, lighting operation and set installation."
+          "text": "A dance- and choreography-driven production adapted from Didem Madak's poetry book. I coordinated production and technical work, designed and operated the lighting, and worked on the set installation.",
+          "end": "2023-06",
+          "orgs": [
+            "gri-sehir-tiyatrosu"
+          ]
         },
         {
           "id": "art",
-          "featured": true,
           "date": "2022",
           "categories": [
             "production",
@@ -249,80 +419,109 @@
           "meta": "Sisifos Sanat, 2022–2023",
           "roles": [
             "Assistant director",
-            "Lighting and sound operation",
-            "Stage design collaboration"
+            "Production coordinator",
+            "Technical coordinator"
           ],
-          "text": "Assistant director, lighting and sound operator, and part of the stage design team (a mobile six-panel structure that rotates into a triangle)."
+          "text": "Assistant director, production coordinator and technical coordinator for Yasmina Reza's play.",
+          "end": "2023",
+          "orgs": [
+            "sisifos-sanat"
+          ]
         },
         {
           "id": "leenane",
-          "featured": true,
           "date": "2022-05",
           "categories": [
             "acting",
-            "production"
+            "production",
+            "technical"
           ],
           "title": "The Beauty Queen of Leenane (Pato)",
           "meta": "Gri Şehir Tiyatrosu, May 2022–May 2023",
           "roles": [
             "Actor (Pato)",
-            "Stage setup"
+            "Production coordinator",
+            "Technical coordinator"
           ],
-          "text": "The company's return to the stage after the pandemic and its most frequently performed production. Also responsible for installing key set components, including a working tap and plumbing system."
+          "text": "The company's return to the stage after the pandemic and its most frequently performed production. Also responsible for installing key set components, including a working tap and plumbing system.",
+          "end": "2023-05",
+          "orgs": [
+            "gri-sehir-tiyatrosu"
+          ]
         },
         {
           "id": "jekyll-hyde",
-          "featured": true,
           "date": "2019",
           "categories": [
-            "acting"
+            "acting",
+            "production"
           ],
           "title": "Dr. Jekyll & Mr. Hyde (Dr. Lanyon / Hyde 2)",
-          "meta": "Gri Şehir Tiyatrosu, 2018–2020",
+          "meta": "Gri Şehir Tiyatrosu, 2019–2020",
           "roles": [
-            "Actor (Dr. Lanyon / Hyde 2)"
+            "Actor (Dr. Lanyon / Hyde 2)",
+            "Collective production"
           ],
-          "text": "The Turkish premiere. Ten distinct spaces created with four chairs, a coffee table, a trunk and a rotating door; sold-out audiences and touring before the pandemic ended the run."
+          "text": "The Turkish premiere. Ten distinct spaces created with four chairs, a coffee table, a trunk and a rotating door; sold-out audiences and touring before the pandemic ended the run.",
+          "end": "2020",
+          "orgs": [
+            "gri-sehir-tiyatrosu"
+          ]
         },
         {
           "id": "colonel-bird",
-          "date": "2018",
+          "date": "2019",
           "categories": [
-            "acting"
+            "acting",
+            "production"
           ],
           "title": "Colonel Bird (Davud)",
-          "meta": "Gri Şehir Tiyatrosu, 2018–2019",
+          "meta": "Gri Şehir Tiyatrosu, 2019",
           "roles": [
-            "Actor (Davud)"
+            "Actor (Davud)",
+            "Collective production"
           ],
-          "text": "The company's debut and first fully independent production."
+          "text": "The company's debut and first fully independent production.",
+          "orgs": [
+            "gri-sehir-tiyatrosu"
+          ]
         },
         {
           "id": "kirik-pot-dogaclama",
-          "date": "2025-07",
-          "featured": true,
+          "date": "2026-05",
           "ongoing": true,
           "categories": [
             "improvisation"
           ],
           "title": "Kırık Pot Doğaçlama",
-          "meta": "Jul 2025–Present · Cosa Sahne · First performance: May 2026",
+          "meta": "2026–Present · Cosa Sahne · First performance: May 2026",
           "text": "The ensemble began improvisation classes at Cosa Sahne in July 2025, continued through the season and first performed under the name Kırık Pot at Fade Stage in May 2026. We continue classes and rehearsals at Cosa Sahne. I perform short-form improvisation and theatre sports, contribute to organisation through my responsibilities at Cosa Sahne, and work with the team on new performance formats.",
           "links": [
+            {
+              "label": "On the Cosa Sahne page",
+              "url": "/en/sanat/cosa-sahne/#kirik-pot"
+            },
+            {
+              "label": "Tickets (Bubilet)",
+              "url": "https://www.bubilet.com.tr/ankara/etkinlik/kirik-pot-dogaclama"
+            },
             {
               "label": "Instagram @kirikpotdogaclama",
               "url": "https://www.instagram.com/kirikpotdogaclama/"
             }
           ],
           "roles": [
-            "Performer",
+            "Improviser",
+            "Ensemble member",
             "Organisational support"
+          ],
+          "orgs": [
+            "cosa-sahne"
           ]
         },
         {
           "id": "dasdas-dogaclama-festivali",
           "date": "2026-09",
-          "featured": true,
           "categories": [
             "improvisation"
           ],
@@ -330,7 +529,17 @@
           "meta": "5 Sep 2026 · DasDas, Istanbul · Cosa Sahne",
           "text": "At the 4–6 September 2026 festival, which brought together improvisation ensembles from across Türkiye, I performed with Cosa Sahne on 5 September in a one-hour show of short- and medium-form improvisation.",
           "roles": [
-            "Performer"
+            "Improviser",
+            "Ensemble member"
+          ],
+          "orgs": [
+            "cosa-sahne"
+          ],
+          "links": [
+            {
+              "label": "On the Cosa Sahne page",
+              "url": "/en/sanat/cosa-sahne/#dasdas"
+            }
           ]
         },
         {
@@ -338,53 +547,89 @@
           "date": "2026",
           "categories": [
             "technical",
-            "freelance"
+            "design"
           ],
           "title": "Lysistrata'nın Elması",
           "company": "Aksi Tiyatro",
           "meta": "Aksi Tiyatro · 2026–Present",
           "ongoing": true,
           "roles": [
+            "Lighting design and realisation",
             "Lighting and sound operation",
-            "Lighting realisation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "links": [
+            {
+              "label": "Tickets (Biletinial)",
+              "url": "https://biletinial.com/tr-tr/tiyatro/lysistratanin-elmasi"
+            },
+            {
+              "label": "Instagram @aksi_tiyatro",
+              "url": "https://www.instagram.com/aksi_tiyatro/"
+            }
           ]
         },
         {
           "id": "domuz",
           "date": "2026",
           "categories": [
-            "technical",
-            "freelance"
+            "technical"
           ],
           "title": "Domuz",
           "company": "Farabi Sahnesi",
           "meta": "Farabi Sahnesi · 2026–Present",
           "ongoing": true,
           "roles": [
-            "Lighting and sound operation",
             "Lighting realisation",
+            "Lighting and sound operation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "links": [
+            {
+              "label": "Tickets (Biletinial)",
+              "url": "https://biletinial.com/tr-tr/tiyatro/domuz"
+            }
           ]
         },
         {
           "id": "rumuz-goncagul",
           "date": "2026",
           "categories": [
-            "technical",
-            "freelance"
+            "technical"
           ],
           "title": "Rumuz Goncagül",
           "company": "MasKumpanya",
           "meta": "MasKumpanya · 2026–Present",
           "ongoing": true,
           "roles": [
-            "Lighting and sound operation",
             "Lighting realisation",
+            "Lighting and sound operation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "links": [
+            {
+              "label": "Tickets (Biletinial)",
+              "url": "https://biletinial.com/tr-tr/tiyatro/rumuz-goncagul-tiyatro-oyunu"
+            },
+            {
+              "label": "Instagram @maskumpanya",
+              "url": "https://www.instagram.com/maskumpanya/"
+            }
           ]
         },
         {
@@ -392,17 +637,31 @@
           "date": "2026",
           "categories": [
             "technical",
-            "freelance"
+            "design"
           ],
           "title": "Yapay Zamanlar",
           "company": "Bedi Sanat",
           "meta": "Bedi Sanat · 2026–Present",
           "ongoing": true,
           "roles": [
+            "Lighting design and realisation",
             "Lighting and sound operation",
-            "Lighting realisation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "links": [
+            {
+              "label": "Tickets (Biletimgo)",
+              "url": "https://www.biletimgo.com/etkinlik/yapay-zamanlar-32172"
+            },
+            {
+              "label": "Instagram @bedi.sanat",
+              "url": "https://www.instagram.com/bedi.sanat/"
+            }
           ]
         },
         {
@@ -410,17 +669,27 @@
           "date": "2026",
           "categories": [
             "technical",
-            "freelance"
+            "design"
           ],
           "title": "Heybeden Gerçeküstü Çocuklar",
           "company": "Bedi Sanat",
           "meta": "Bedi Sanat · 2026–Present",
           "ongoing": true,
           "roles": [
+            "Lighting design and realisation",
             "Lighting and sound operation",
-            "Lighting realisation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "links": [
+            {
+              "label": "Instagram @bedi.sanat",
+              "url": "https://www.instagram.com/bedi.sanat/"
+            }
           ]
         },
         {
@@ -428,35 +697,44 @@
           "date": "2026-06",
           "categories": [
             "technical",
-            "freelance"
+            "design"
           ],
           "title": "Kocasını Pişiren Kadınlar",
           "company": "Aksi Tiyatro",
           "meta": "Aksi Tiyatro · 3 and 30 June 2026",
           "roles": [
+            "Lighting design and realisation",
             "Lighting and sound operation",
-            "Lighting realisation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
           ],
-          "text": "The final performance took place on 30 June 2026."
+          "text": "The final performance took place on 30 June 2026.",
+          "orgs": [
+            "freelance"
+          ]
         },
         {
           "id": "ispirtizma",
           "date": "2026-03",
           "categories": [
             "technical",
-            "freelance"
+            "design"
           ],
           "title": "İspirtizma",
           "company": "Mustafa Budak Lab",
           "meta": "Mustafa Budak Lab · March–May 2026",
           "roles": [
+            "Lighting design and realisation",
             "Lighting and sound operation",
-            "Lighting realisation",
+            "Technical coordination",
             "Set installation and dismantling",
             "Organisational support"
-          ]
+          ],
+          "orgs": [
+            "freelance"
+          ],
+          "end": "2026-05"
         },
         {
           "id": "teleport-2024",
@@ -468,6 +746,9 @@
           "meta": "Sisifos Sanat, 2024",
           "roles": [
             "Technical support"
+          ],
+          "orgs": [
+            "sisifos-sanat"
           ]
         },
         {
@@ -482,6 +763,421 @@
           "roles": [
             "Organisational support",
             "Technical support"
+          ],
+          "orgs": [
+            "sisifos-sanat"
+          ]
+        },
+        {
+          "id": "rumuz-goncagul-sitki",
+          "title": "Rumuz Goncagül (Sıtkı)",
+          "meta": "MasKumpanya · 9 Jan 2027",
+          "roles": [
+            "Actor (Sıtkı)"
+          ],
+          "date": "2027-01",
+          "upcoming": true,
+          "company": "MasKumpanya",
+          "orgs": [
+            "freelance"
+          ],
+          "categories": [
+            "acting"
+          ],
+          "links": [
+            {
+              "label": "Tickets (Biletinial)",
+              "url": "https://biletinial.com/tr-tr/tiyatro/rumuz-goncagul-tiyatro-oyunu"
+            },
+            {
+              "label": "Instagram @maskumpanya",
+              "url": "https://www.instagram.com/maskumpanya/"
+            }
+          ]
+        },
+        {
+          "id": "cosa-ops",
+          "title": "COSA OPS",
+          "meta": "Cosa Sahne · 2026",
+          "roles": [
+            "Developer"
+          ],
+          "text": "Theatre management software for finances, workshop dues, room bookings and events, which I developed with AI assistance.",
+          "date": "2026",
+          "orgs": [
+            "cosa-sahne"
+          ],
+          "categories": [
+            "digital"
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Project Overview",
+              "facts": [
+                {
+                  "label": "Place",
+                  "value": "Cosa Sahne, Ankara"
+                },
+                {
+                  "label": "Period",
+                  "value": "2026"
+                },
+                {
+                  "label": "Status",
+                  "value": "In use and under development"
+                },
+                {
+                  "label": "Technology",
+                  "value": "Flutter Web, Supabase (PostgreSQL)"
+                }
+              ],
+              "text": [
+                "COSA OPS is an internal management application that brings an independent theatre's workshops, dues, finances, rooms and events into one place.",
+                "I did not start it to build a software product, but to reduce repetitive work in the theatre where I work. My aim is to leave more time for rehearsals and artistic work."
+              ]
+            },
+            {
+              "id": "origin",
+              "title": "Origin & Operational Challenges",
+              "text": [
+                "Running an independent theatre involves recurring financial and administrative tasks. I started with a personal finance tracker and adapted it to the needs of Cosa Sahne."
+              ],
+              "parts": [
+                {
+                  "title": "Scattered information",
+                  "text": "Dues, expenses and participant details lived in separate spreadsheets and messages."
+                },
+                {
+                  "title": "Tracking dues",
+                  "text": "Fixed-length workshops, one-day sessions, discounted and scholarship places all run at the same time."
+                },
+                {
+                  "title": "Shared rooms",
+                  "text": "Workshops, rehearsals and outside groups share two rooms."
+                },
+                {
+                  "title": "Event days",
+                  "text": "Capacity, reservations and entry all need to be up to date at once."
+                }
+              ]
+            },
+            {
+              "id": "system",
+              "title": "System Design",
+              "text": [
+                "The system follows the flow of work in the theatre: a workshop opens, participants enrol, dues are collected, a room is booked."
+              ],
+              "parts": [
+                {
+                  "title": "One record, one source",
+                  "text": "Dues collected from a workshop create the finance record automatically; the same amount is never entered twice."
+                },
+                {
+                  "title": "Rules in the database",
+                  "text": "Critical rules such as room conflicts and permissions are enforced in the database, not left to the screen."
+                },
+                {
+                  "title": "Access by task",
+                  "text": "Managers, members, viewers and box-office staff see only what their work requires."
+                },
+                {
+                  "title": "Records that keep their history",
+                  "text": "When a fee changes, earlier periods keep the fee they were charged at."
+                }
+              ]
+            },
+            {
+              "id": "modules",
+              "title": "Implemented Modules",
+              "text": [
+                "These modules exist in the application today."
+              ],
+              "parts": [
+                {
+                  "title": "Workshops and participants",
+                  "text": "Workshops, enrolment, instructors and weekly schedules."
+                },
+                {
+                  "title": "Dues and finance",
+                  "text": "Collections, income, expenses, accounts and transfers between accounts."
+                },
+                {
+                  "title": "Room use",
+                  "text": "Day, week and month views, a free-room finder and conflict prevention."
+                },
+                {
+                  "title": "Events",
+                  "text": "Showings, capacity, reservations and entry."
+                },
+                {
+                  "title": "Reports",
+                  "text": "Ready-made and custom reports, exported to Excel and PDF."
+                }
+              ]
+            },
+            {
+              "id": "approach",
+              "title": "Development Approach",
+              "text": [
+                "I run the project alone, with AI-assisted software development tools. I define the need, the rules and the priorities, test the result and decide what goes live."
+              ],
+              "parts": [
+                {
+                  "title": "Theatre practice",
+                  "text": "As a performer, an instructor and part of the organising team, I see the problem from the inside. I use the application myself."
+                },
+                {
+                  "title": "Industrial engineering",
+                  "text": "It lets me look at theatre administration as a process: repetitions, bottlenecks, shared resources."
+                },
+                {
+                  "title": "Business analysis",
+                  "text": "I turn a need voiced by the team into rules, exceptions and acceptance criteria."
+                },
+                {
+                  "title": "Scrum Master experience",
+                  "text": "I split the work into small releases and reset priorities with feedback from use."
+                },
+                {
+                  "title": "Safe trials",
+                  "text": "Changes are tried in a separate test environment with fictional data and with automated tests."
+                }
+              ]
+            },
+            {
+              "id": "usage",
+              "title": "Current Usage",
+              "text": [
+                "COSA OPS is a system in active use in the daily operations of an independent theatre. Collecting dues, recording expenses and tracking balances all run through it.",
+                "Feedback from use sets the direction of the system. Using the events module while preparing a Kırık Pot show made it clear that the flow at the door needed a tool of its own. The separate box-office application grew out of that feedback."
+              ],
+              "links": [
+                {
+                  "label": "Kırık Pot Box Office",
+                  "url": "/en/sanat/kirik-pot-gise/"
+                }
+              ]
+            },
+            {
+              "id": "roadmap",
+              "title": "Future Roadmap",
+              "text": [
+                "These are plans; they are not in the application today."
+              ],
+              "parts": [
+                {
+                  "title": "Participant portal",
+                  "text": "A place where workshop participants can see their own schedule and dues."
+                },
+                {
+                  "title": "A simpler home screen",
+                  "text": "A new layout that brings daily tasks forward on a phone."
+                },
+                {
+                  "title": "Flexible roles and settings",
+                  "text": "Editing roles, categories and fees from an admin screen."
+                },
+                {
+                  "title": "Joining up with the box office",
+                  "text": "Rebuilding event management with what the box-office application taught us."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/cosa-ops/"
+            }
+          ]
+        },
+        {
+          "id": "kirik-pot-gise",
+          "title": "Kırık Pot Box Office",
+          "meta": "Kırık Pot / Cosa Sahne · 2026",
+          "roles": [
+            "Developer"
+          ],
+          "text": "A standalone box-office application for Kırık Pot, which I developed with AI assistance.",
+          "date": "2026",
+          "orgs": [
+            "cosa-sahne"
+          ],
+          "categories": [
+            "digital"
+          ],
+          "case": [
+            {
+              "id": "overview",
+              "title": "Project Overview",
+              "facts": [
+                {
+                  "label": "Company",
+                  "value": "Kırık Pot / Cosa Sahne, Ankara"
+                },
+                {
+                  "label": "Period",
+                  "value": "December 2026"
+                },
+                {
+                  "label": "Status",
+                  "value": "Used at one show"
+                },
+                {
+                  "label": "Technology",
+                  "value": "React, Cloudflare Workers, D1 (SQLite)"
+                }
+              ],
+              "text": [
+                "Kırık Pot Box Office is a standalone application I developed to run the reservations, payments and entry of a single improvisation show from a phone.",
+                "It is a small solution to a problem at the door of the ensemble I perform with, made in time for the show."
+              ]
+            },
+            {
+              "id": "problem",
+              "title": "Problem Definition",
+              "text": [
+                "At a small show with free seating, the team at the door has to answer several questions at once. Preparing with the events module of COSA OPS showed that the door needed a more focused tool of its own, so I developed an application that does only this job."
+              ],
+              "parts": [
+                {
+                  "title": "Who is coming?",
+                  "text": "Who reserved, and for how many people?"
+                },
+                {
+                  "title": "Who has paid?",
+                  "text": "How much, in cash or by bank transfer?"
+                },
+                {
+                  "title": "Who has arrived?",
+                  "text": "The whole group or part of it?"
+                },
+                {
+                  "title": "Is there room?",
+                  "text": "Can we take one more person at the door?"
+                }
+              ]
+            },
+            {
+              "id": "workflow",
+              "title": "Reservation & Box Office Workflow",
+              "parts": [
+                {
+                  "title": "1. Reservation",
+                  "text": "A record is opened with a name and number of people. Walk-ins are marked separately."
+                },
+                {
+                  "title": "2. Capacity and waiting list",
+                  "text": "When the house is full, a record goes to the waiting list. Going over capacity needs separate approval."
+                },
+                {
+                  "title": "3. Payment",
+                  "text": "Cash or bank transfer is confirmed by hand. Part payments are possible; the application does not take online payments."
+                },
+                {
+                  "title": "4. Entry",
+                  "text": "Payment and entry are kept apart; part of a group may arrive early."
+                },
+                {
+                  "title": "5. External sales channel",
+                  "text": "Seats sold on a ticket platform count towards capacity but do not appear as money taken at the door."
+                },
+                {
+                  "title": "6. Closing",
+                  "text": "A summary screen and CSV export support checks after the show."
+                }
+              ]
+            },
+            {
+              "id": "interface",
+              "title": "Interface & Implementation",
+              "parts": [
+                {
+                  "title": "Phone first",
+                  "text": "Because it is used standing at the door with one hand, the interface has four tabs and large touch areas."
+                },
+                {
+                  "title": "Two separate views",
+                  "text": "Staff sign in to work. The public view masks names and shows no payment records."
+                },
+                {
+                  "title": "When the connection drops",
+                  "text": "An action without a reply is not lost; it can be retried without recording the same payment twice."
+                },
+                {
+                  "title": "Records are not deleted",
+                  "text": "A wrong payment is not deleted but corrected with a reversing entry."
+                },
+                {
+                  "title": "Trials with fictional data",
+                  "text": "Demo and test environments are separate from the live one."
+                },
+                {
+                  "title": "AI assistance",
+                  "text": "I defined the need and the box-office rules, developed the code with AI-assisted tools and checked it with tests."
+                }
+              ]
+            },
+            {
+              "id": "use",
+              "title": "Real-world Use",
+              "text": [
+                "The application was used at the Kırık Pot show at Fade Stage on 6 December 2026.",
+                "A real show gave feedback that could not be seen from a desk. It became design input for the next version and is not yet implemented."
+              ],
+              "parts": [
+                {
+                  "title": "Clearer arrival states",
+                  "text": "A guest who has not arrived yet and a guest who is not coming will be shown as separate states."
+                },
+                {
+                  "title": "Records with the right time",
+                  "text": "For actions entered later, the moment they happened and the moment they were recorded will be kept apart."
+                },
+                {
+                  "title": "A shorter flow at the door",
+                  "text": "Payment, entry and pending actions will be visible at a glance."
+                },
+                {
+                  "title": "Iterative development",
+                  "text": "Every show is a trial: use it, collect feedback, simplify the flow, try again."
+                }
+              ]
+            },
+            {
+              "id": "integration",
+              "title": "Future Integration with COSA OPS",
+              "text": [
+                "The two applications work independently today. The following is planned and not yet implemented."
+              ],
+              "parts": [
+                {
+                  "title": "More than one event",
+                  "text": "A box office whose price and capacity can be set for each event."
+                },
+                {
+                  "title": "Shared event management",
+                  "text": "Bringing the event work in COSA OPS together with the box-office approach."
+                },
+                {
+                  "title": "A link to finance",
+                  "text": "Defining how event income reaches the theatre's general finance records."
+                }
+              ],
+              "links": [
+                {
+                  "label": "COSA OPS",
+                  "url": "/en/sanat/cosa-ops/"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/kirik-pot-gise/"
+            }
           ]
         }
       ],
@@ -490,8 +1186,15 @@
         "improvisation",
         "production",
         "technical",
+        "design",
+        "digital"
+      ],
+      "orgFilters": [
+        "cosa-sahne",
+        "sisifos-sanat",
+        "gri-sehir-tiyatrosu",
         "freelance",
-        "design"
+        "independent"
       ]
     },
     {
@@ -504,42 +1207,167 @@
           "title": "Gri Şehir Tiyatrosu",
           "meta": "2018–2023",
           "roles": [
-            "Founding member",
+            "Co-founder",
             "Acting",
+            "Management",
             "Production coordination",
             "Technical and backstage work"
           ],
-          "text": "Involved in Colonel Bird, Dr. Jekyll & Mr. Hyde, The Beauty Queen of Leenane and Ah'lar Ağacı. The company is now effectively inactive."
+          "text": "Involved in Colonel Bird, Dr. Jekyll & Mr. Hyde, The Beauty Queen of Leenane and Ah'lar Ağacı. The company is now effectively inactive.",
+          "date": "2018",
+          "end": "2023"
         },
         {
           "id": "sisifos-sanat",
           "title": "Sisifos Sanat",
-          "meta": "2021–Present · Last performance: Feb 2026",
+          "meta": "2021–2026 · Last performance: Feb 2026",
           "roles": [
-            "Founding member",
+            "Co-founder",
             "Acting",
+            "Management",
             "Producing",
             "Budget and resource coordination",
             "Festival and venue organisation",
             "Technical operation"
           ],
-          "text": "Involved in Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Art, Teleport and Waiting for Waiting for Godot. I remain affiliated with the company, which has had no new production since Godot's final performance in February 2026."
+          "text": "Involved in Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Art, Teleport and Waiting for Waiting for Godot. I remain affiliated with the company, which has had no new production since Godot's final performance in February 2026.",
+          "date": "2021",
+          "end": "2026-02"
         },
         {
           "id": "cosa-sahne",
           "title": "Cosa Sahne",
           "meta": "Sep 2025–Present",
           "roles": [
-            "Theatre workshop organisation",
-            "Improvisation",
-            "Performance organisation",
-            "Instructor and participant coordination",
-            "Rehearsal and venue operations",
-            "Acting instructor (Jul 2026–)"
+            "Collective member",
+            "Improviser",
+            "Acting instructor (Jul 2026–)",
+            "Season planning",
+            "Venue operations",
+            "Workshop organisation",
+            "Theatre management software development (COSA OPS)"
           ],
-          "text": "I began attending workshops in 2025 and joined the team around September 2025. I have taught acting since July 2026."
+          "text": "I began attending workshops in 2025 and joined the team around September 2025. I have taught acting since July 2026.",
+          "links": [
+            {
+              "label": "My work there",
+              "url": "/en/sanat/cosa-sahne/"
+            },
+            {
+              "label": "cosasahne.com",
+              "url": "https://cosasahne.com"
+            }
+          ],
+          "date": "2025-09",
+          "ongoing": true,
+          "case": [
+            {
+              "id": "overview",
+              "title": "My Work with Cosa Sahne",
+              "facts": [
+                {
+                  "label": "Company",
+                  "value": "Cosa Sahne, Ankara"
+                },
+                {
+                  "label": "Period",
+                  "value": "Sep 2025–Present"
+                }
+              ]
+            },
+            {
+              "id": "kirik-pot",
+              "title": "Kırık Pot",
+              "visual": true,
+              "text": [
+                "An ensemble performing short-form improvisation and theatre sports. On stage since 2026; the work is ongoing."
+              ],
+              "parts": [
+                {
+                  "title": "From classes to an ensemble",
+                  "text": "I joined Cosa Sahne's improvisation group in 2025 with little experience of the form. Kırık Pot grew out of this group and first performed at Fade Stage in May 2026."
+                },
+                {
+                  "title": "Short form and theatre sports",
+                  "text": "We play short-form scenes and theatre sports. I perform as an improviser and support the organisation."
+                },
+                {
+                  "title": "Rehearsals and shows",
+                  "text": "Our classes and rehearsals continue regularly at Cosa Sahne. We are also working on new performance formats."
+                },
+                {
+                  "title": "What it changed in scripted theatre",
+                  "text": "Improvisation has changed how I listen, respond and stay present in scripted theatre."
+                }
+              ],
+              "links": [
+                {
+                  "label": "Instagram @kirikpotdogaclama",
+                  "url": "https://www.instagram.com/kirikpotdogaclama/"
+                },
+                {
+                  "label": "Kırık Pot Box Office (separate digital project)",
+                  "url": "/en/sanat/kirik-pot-gise/"
+                }
+              ]
+            },
+            {
+              "id": "dasdas",
+              "title": "DasDas Improvisational Theatre Festival",
+              "visual": true,
+              "text": [
+                "5 September 2026, DasDas, Istanbul. A one-hour festival show we performed for Cosa Sahne."
+              ],
+              "parts": [
+                {
+                  "title": "The invitation",
+                  "text": "Cosa Sahne was invited to the 4–6 September 2026 festival, which brought together improvisation ensembles from across Türkiye."
+                },
+                {
+                  "title": "Five people, a short preparation",
+                  "text": "Five of us built the show in a short preparation period."
+                },
+                {
+                  "title": "Short and medium form",
+                  "text": "For the festival we devised a format combining short and medium-form improvisation."
+                },
+                {
+                  "title": "How it relates to Kırık Pot",
+                  "text": "The festival team came out of the same improvisation work that Kırık Pot grew from. The show was made for this festival under the name of Cosa Sahne and is a separate piece of work."
+                }
+              ]
+            },
+            {
+              "id": "pedagogy",
+              "title": "Pedagogical Practice",
+              "text": [
+                "The two projects I lead at Cosa Sahne as acting instructor and director follow on from each other: the research that began in the summer workshop is becoming a production with four participants."
+              ],
+              "parts": [
+                {
+                  "title": "Acting Techniques & Theatre Workshop",
+                  "text": "July–September 2026. Eight weeks with 16 participants of different ages and experience."
+                },
+                {
+                  "title": "Theatre Making Workshop",
+                  "text": "October 2026–Present. Ongoing work on Passengers by Sam Bobrick."
+                }
+              ],
+              "links": [
+                {
+                  "label": "Summer workshop page",
+                  "url": "/en/sanat/cosa-sahne-atolyesi/"
+                },
+                {
+                  "label": "Theatre Making Workshop page",
+                  "url": "/en/sanat/cosa-sahne-oyun-cikarma/"
+                }
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "layout": "list"
     },
     {
       "id": "production",
@@ -550,6 +1378,8 @@
           "id": "technical-practice",
           "title": "Technical theatre and production practice",
           "roles": [
+            "Lighting design",
+            "Technical coordination",
             "Lighting operation",
             "Sound operation",
             "Lighting realisation",
@@ -562,7 +1392,7 @@
             "Set installation and dismantling",
             "General organisational support"
           ],
-          "text": "Alongside my production and technical work at Gri Şehir Tiyatrosu and Sisifos Sanat, I undertake freelance lighting and sound operation, lighting realisation, set installation and dismantling, and general organisational support."
+          "text": "Alongside my production and technical work with Gri Şehir Tiyatrosu and Sisifos Sanat, I provide technical coordination, lighting design and realisation, lighting and sound operation, set installation and dismantling, and general organisational support for freelance productions."
         }
       ]
     },
@@ -575,14 +1405,119 @@
           "id": "cosa-sahne-atolyesi",
           "date": "2026-07",
           "title": "Cosa Sahne: Acting Techniques & Theatre Workshop",
-          "meta": "July–September 2026 · Cosa Sahne · Eight-week programme",
+          "meta": "July–September 2026 · Cosa Sahne · Eight weeks, 20 hours",
           "roles": [
-            "Instructor",
-            "Facilitator",
-            "Assistant",
-            "Organiser"
+            "Instructor"
           ],
-          "text": "The programme began with ensemble and circle work, followed by Lecoq-based acting, Laban movement analysis and text work. It concluded with participants presenting monologues."
+          "text": "I designed and led the eight-week programme for 16 participants aged 19 to 73: ensemble practice, Laban, Lecoq-inspired physical theatre and text work. It concluded with participants presenting monologues.",
+          "end": "2026-09",
+          "case": [
+            {
+              "id": "overview",
+              "title": "Workshop Overview",
+              "facts": [
+                {
+                  "label": "Place",
+                  "value": "Cosa Sahne, Ankara"
+                },
+                {
+                  "label": "Period",
+                  "value": "July–September 2026"
+                },
+                {
+                  "label": "Length",
+                  "value": "8 weeks, 2.5 hours a week, 20 hours in total"
+                },
+                {
+                  "label": "Participants",
+                  "value": "16 people aged 19–73, with different levels of experience"
+                }
+              ],
+              "text": [
+                "I worked with 16 people whose ages and stage experience differed widely. I designed the workshop so that everyone could begin from the same circle.",
+                "My aim was first to build an ensemble, then to carry physical research into text."
+              ]
+            },
+            {
+              "id": "structure",
+              "title": "Workshop Structure",
+              "parts": [
+                {
+                  "title": "Weeks 1–2: Ensemble",
+                  "text": "Circle games, awareness of space and partner."
+                },
+                {
+                  "title": "Week 3: Laban Movement Analysis",
+                  "text": "The Laban cube and efforts."
+                },
+                {
+                  "title": "Week 4: Lecoq-inspired physical theatre",
+                  "text": "Levels of tension and the grotesque body."
+                },
+                {
+                  "title": "Weeks 5–6: From body to text",
+                  "text": "Applying the physical research to short texts."
+                },
+                {
+                  "title": "Week 7: Repetition",
+                  "text": "Returning to the earlier work."
+                },
+                {
+                  "title": "Week 8: Monologue evening",
+                  "text": "Participants presented their monologues."
+                }
+              ]
+            },
+            {
+              "id": "approach",
+              "title": "Pedagogical Approach",
+              "text": [
+                "Each session began with sharing in a circle. After a warm-up and games we moved into physical research and then practical work; at the end we discussed as a group what we had seen and experienced."
+              ]
+            },
+            {
+              "id": "reflections",
+              "title": "Reflections as an Instructor",
+              "parts": [
+                {
+                  "title": "Ensemble",
+                  "text": "When we repeated early ensemble exercises in week seven, I observed stronger coordination."
+                },
+                {
+                  "title": "Non-verbal communication",
+                  "text": "In the same exercises, eye contact and non-verbal communication had also grown stronger."
+                },
+                {
+                  "title": "Action before explanation",
+                  "text": "I learned to let people discover through action and to leave the talking for afterwards."
+                },
+                {
+                  "title": "From body to text",
+                  "text": "The Laban and Lecoq-inspired work met short texts: what was explored in the body was tried out in the text."
+                },
+                {
+                  "title": "Experience instead of good or bad",
+                  "text": "Rather than judging work as good or bad, we talked about what we had experienced and observed."
+                }
+              ],
+              "links": [
+                {
+                  "label": "What came next: Theatre Making Workshop",
+                  "url": "/en/sanat/cosa-sahne-oyun-cikarma/"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/cosa-sahne-atolyesi/"
+            },
+            {
+              "label": "On the Cosa Sahne page",
+              "url": "/en/sanat/cosa-sahne/#pedagogy"
+            }
+          ]
         },
         {
           "id": "isc-cappadocia-2026",
@@ -590,7 +1525,7 @@
           "title": "International Stage Camp (ISC) – Shakespeare’s Globe Cappadocia Edition",
           "meta": "No Tiyatro · 23–26 Apr 2026",
           "roles": [
-            "On-site operations officer"
+            "On-site operations coordinator"
           ],
           "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
         },
@@ -600,7 +1535,7 @@
           "title": "International Stage Camp (ISC) – Ephesus Edition (II)",
           "meta": "No Tiyatro · 23–26 Jul 2026",
           "roles": [
-            "On-site operations officer"
+            "On-site operations coordinator"
           ],
           "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
         },
@@ -608,12 +1543,129 @@
           "id": "cosa-sahne-oyun-cikarma",
           "date": "2026-10",
           "ongoing": true,
-          "title": "Cosa Sahne: Play Production Workshop",
+          "title": "Cosa Sahne: Theatre Making Workshop",
           "meta": "Oct 2026–Present · Expected completion: June 2027",
           "roles": [
+            "Director",
             "Instructor"
           ],
-          "text": "Building on the ensemble, acting and text work of the summer workshop, the group selected Sam Bobrick’s Yolcular. We are currently working towards staging the play."
+          "text": "Work in progress with four participants returning from the summer workshop. We chose the play together, Passengers by Sam Bobrick, and are working on multi-role casting and character dramaturgy towards a staging.",
+          "case": [
+            {
+              "id": "overview",
+              "title": "From Training to Production",
+              "facts": [
+                {
+                  "label": "Place",
+                  "value": "Cosa Sahne, Ankara"
+                },
+                {
+                  "label": "Period",
+                  "value": "October 2026–Present"
+                },
+                {
+                  "label": "Status",
+                  "value": "Work in progress, not yet premiered"
+                },
+                {
+                  "label": "Play",
+                  "value": "Passengers (Yolcular) by Sam Bobrick"
+                },
+                {
+                  "label": "Group",
+                  "value": "Four participants returning from the summer workshop"
+                }
+              ],
+              "text": [
+                "After the eight-week summer workshop, four participants and I kept working. This time we are moving from exercises to making a production."
+              ],
+              "links": [
+                {
+                  "label": "What came before: Acting Techniques & Theatre Workshop",
+                  "url": "/en/sanat/cosa-sahne-atolyesi/"
+                }
+              ]
+            },
+            {
+              "id": "selection",
+              "title": "Collaborative Play Selection",
+              "text": [
+                "We researched, read and discussed plays as a group, and I facilitated the selection process. We settled on Passengers by Sam Bobrick.",
+                "Its linked short scenes let each performer explore different characters within a shared theatrical world. The group connected with the play, and the multi-role structure offered an opportunity to develop physical versatility."
+              ]
+            },
+            {
+              "id": "casting",
+              "title": "Casting and Artistic Challenges",
+              "parts": [
+                {
+                  "title": "Four performers, many roles",
+                  "text": "Each performer takes on more than one role."
+                },
+                {
+                  "title": "Different characters, different bodies",
+                  "text": "We are exploring contrasting characters and physical forms."
+                },
+                {
+                  "title": "Rethinking the cast",
+                  "text": "The play was written for two men and two women. We are approaching it with four young women."
+                },
+                {
+                  "title": "A balanced distribution",
+                  "text": "In allocating the roles, I looked for each performer to have the chance to explore contrasting characters."
+                },
+                {
+                  "title": "Stage traffic",
+                  "text": "I plan entrances, exits and role changes across the whole play rather than scene by scene."
+                }
+              ]
+            },
+            {
+              "id": "rehearsal",
+              "title": "Rehearsal and Dramaturgy",
+              "text": [
+                "Scene work, character dramaturgy, text analysis and physical research continue in parallel."
+              ]
+            },
+            {
+              "id": "stage",
+              "title": "Current Stage of Development",
+              "text": [
+                "This is a work in progress that has not yet premiered. Rehearsals are continuing.",
+                "The set design is not finished and rehearsal decisions may change. This page documents a process, not a completed production."
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Project page",
+              "url": "/en/sanat/cosa-sahne-oyun-cikarma/"
+            },
+            {
+              "label": "On the Cosa Sahne page",
+              "url": "/en/sanat/cosa-sahne/#pedagogy"
+            }
+          ]
+        },
+        {
+          "id": "cosa-sahne-etkinlikler-2026",
+          "title": "Cosa Sahne: Workshops & Events",
+          "meta": "September 2026 · Cosa Sahne",
+          "roles": [
+            "Workshop facilitator"
+          ],
+          "text": "Facilitation across multiple workshops.",
+          "date": "2026-09"
+        },
+        {
+          "id": "isc-winter-2027",
+          "title": "International Stage Camp (ISC) – Winter Edition (II)",
+          "meta": "No Tiyatro · 28–31 Jan 2027",
+          "roles": [
+            "On-site operations coordinator"
+          ],
+          "date": "2027-01",
+          "upcoming": true
         }
       ]
     },
@@ -630,7 +1682,8 @@
           ],
           "title": "Story, Dramaturgy & Writing",
           "meta": "Beliz Güçbilmez, Jan–Jun 2025",
-          "text": "Four-module laboratory on narrative structure, dramaturgical analysis, metaphor-based writing and re-writing (the \"Magnetic Field Method\")."
+          "text": "Four-module laboratory on narrative structure, dramaturgical analysis, metaphor-based writing and re-writing (the \"Magnetic Field Method\").",
+          "end": "2025-06"
         },
         {
           "id": "meisner",
@@ -639,8 +1692,9 @@
             "acting"
           ],
           "title": "Meisner-based Acting",
-          "meta": "Aras Kösedağ, Apr and Jul 2025",
-          "text": "Listening, impulsive reaction, subtext and moment-to-moment presence through Meisner's repetition. Helped organise a follow-up workshop for Sisifos Sanat."
+          "meta": "Aras Kösedağ, Cosa Sahne, April and July 2025",
+          "text": "Listening, impulsive reaction, subtext and moment-to-moment presence through Meisner's repetition. Helped organise a follow-up workshop for Sisifos Sanat.",
+          "end": "2025-07"
         },
         {
           "id": "laban",
@@ -649,7 +1703,7 @@
             "physical"
           ],
           "title": "Laban Movement Analysis",
-          "meta": "Ümit Erlim, Jun 2025",
+          "meta": "Ümit Erlim, Cosa Sahne, June 2025",
           "text": "Effort actions, spatial orientation, weight–time–flow dynamics and embodied character work."
         },
         {
@@ -659,7 +1713,7 @@
             "creation"
           ],
           "title": "Directing & Acting Workshop",
-          "meta": "Murat Daltaban, Jul 2025",
+          "meta": "Murat Daltaban, DOT, July 2025",
           "text": "Directing principles, actor–director communication, text interpretation and contemporary staging."
         },
         {
@@ -669,17 +1723,17 @@
             "production"
           ],
           "title": "Producing for Theatre",
-          "meta": "Özlem Daltaban, Jul 2025",
+          "meta": "Özlem Daltaban, DOT, July 2025",
           "text": "Institutional identity, production planning, and international co-production models including touring and funding."
         },
         {
           "id": "ensemble-devised-theatre",
-          "date": "2025-08",
+          "date": "2025-09",
           "categories": [
             "physical"
           ],
           "title": "Ensemble-Based Devised Theatre",
-          "meta": "Faysal Dakni, Aug 2025",
+          "meta": "Faysal Dakni, Kült Kavaklıdere, September 2025",
           "text": "Ensemble creation through le jeu, improvisation and physical theatre, generating original material without a predetermined script."
         },
         {
@@ -689,7 +1743,7 @@
             "physical"
           ],
           "title": "Storytelling with Physical Theatre",
-          "meta": "Güray Dinçol, Sep 2025",
+          "meta": "Güray Dinçol, Cosa Sahne, September 2025",
           "text": "Movement, silence, rhythm and physical play as narrative tools."
         },
         {
@@ -699,7 +1753,7 @@
             "acting"
           ],
           "title": "Michael Chekhov Technique",
-          "meta": "Ulrich Meyer-Horsch, Oct 2025",
+          "meta": "Ulrich Meyer-Horsch, Kült Kavaklıdere, October 2025",
           "text": "Psycho-physical approach: imagination, breath, movement, body centres, improvisation and ensemble play."
         },
         {
@@ -709,7 +1763,7 @@
             "physical"
           ],
           "title": "Physical Theatre & Clown",
-          "meta": "Yasin Yürekli, Nov 2025",
+          "meta": "Yasin Yürekli, Cosa Sahne, November 2025",
           "text": "Lecoq-inspired work on naivete, playfulness, failure-as-impulse and non-verbal comedy."
         },
         {
@@ -719,7 +1773,7 @@
             "physical"
           ],
           "title": "Mask & Body — Commedia dell'Arte",
-          "meta": "Claudio de Maglio, Nov 2025",
+          "meta": "Claudio de Maglio, NO Tiyatro, November 2025 · 12 hours",
           "text": "Foundational mask work on body–rhythm–gesture relationships and physical improvisation."
         },
         {
@@ -755,7 +1809,7 @@
             "physical"
           ],
           "title": "Physical Theatre & Ensemble",
-          "meta": "David Glass, 5–7 Dec 2025",
+          "meta": "David Glass, NO Tiyatro, 5–7 December 2025 · 18 hours",
           "date": "2025-12"
         },
         {
@@ -764,7 +1818,7 @@
             "acting"
           ],
           "title": "Self-tape / Screen Acting",
-          "meta": "Anthony Meindl, 20–21 Dec 2025",
+          "meta": "Anthony Meindl, NO Tiyatro, 20–21 December 2025 · 12 hours",
           "date": "2025-12"
         },
         {
@@ -792,7 +1846,8 @@
             "acting"
           ],
           "title": "School theatre group",
-          "meta": "2014–2015"
+          "meta": "2014–2015",
+          "end": "2015"
         },
         {
           "id": "baskent-theatre",
@@ -804,8 +1859,9 @@
             "creation"
           ],
           "title": "Başkent University Theatre Society",
-          "meta": "2016–2019",
-          "text": "Instructor-led practice in acting, movement, voice, breath, improvisation, character analysis and dramaturgy. The society produced an average of two plays per year."
+          "meta": "Tanzer Hacıraifoğlu, 2016–2019",
+          "text": "Instructor-led practice in acting, movement, voice, breath, improvisation, character analysis and dramaturgy. The society produced an average of two plays per year.",
+          "end": "2019"
         },
         {
           "id": "isc-winter-2026",
@@ -814,9 +1870,58 @@
             "creation"
           ],
           "title": "International Stage Camp (ISC) – Winter Edition",
-          "meta": "No Tiyatro · 29 Jan–1 Feb 2026 · Eve Leigh, Simon Stephens",
+          "meta": "No Tiyatro · 29 Jan–1 Feb 2026 · Eve Leigh, Simon Stephens · Playwriting, 24 hours",
           "roles": [
             "Participant"
+          ],
+          "end": "2026-02"
+        },
+        {
+          "id": "actors-journey-2026",
+          "title": "The Actor’s Journey",
+          "meta": "Elif Demir, Burçin Yalçın, Batuhan Yalçın, August 2026 · Four workshops, 16 hours",
+          "text": "Stanislavski (Elif Demir), clown and Commedia dell'Arte (Burçin Yalçın), Grotowski-inspired voice work (Batuhan Yalçın).",
+          "date": "2026-08",
+          "categories": [
+            "acting",
+            "physical"
+          ]
+        },
+        {
+          "id": "olazar-clown",
+          "title": "Clown",
+          "meta": "Ezequiel Olazar, Clownlab, July 2026 · 16 hours",
+          "date": "2026-07",
+          "categories": [
+            "physical"
+          ]
+        },
+        {
+          "id": "sarac-space-mask",
+          "title": "Space & Mask",
+          "meta": "Aylin Saraç, Cosa Sahne, June 2026 · 12 hours",
+          "date": "2026-06",
+          "categories": [
+            "physical"
+          ]
+        },
+        {
+          "id": "gecko-devising",
+          "title": "Physical Theatre and Devising",
+          "meta": "Gecko Theatre (Madeleine Fairminer, Vanessa Guevara Flores), NO Tiyatro, February 2026 · 12 hours",
+          "date": "2026-02",
+          "categories": [
+            "physical",
+            "creation"
+          ]
+        },
+        {
+          "id": "atalay-clown",
+          "title": "Epic Imbalance: Clown 1",
+          "meta": "Gözde Atalay, Karga Tiyatro, December 2025 · 12 hours",
+          "date": "2025-12",
+          "categories": [
+            "physical"
           ]
         }
       ],
@@ -860,7 +1965,7 @@
         {
           "id": "skill-technical",
           "title": "Technical Theatre",
-          "practice": "Lighting and sound operation, lighting realisation, technical setup, set installation and dismantling, and technical rider preparation."
+          "practice": "Technical coordination, lighting design and realisation, lighting and sound operation, technical setup, set installation and dismantling, and technical rider preparation."
         },
         {
           "id": "skill-production",
@@ -871,12 +1976,12 @@
         {
           "id": "skill-facilitation",
           "title": "Workshop Facilitation",
-          "practice": "Acting instruction and organisation in Cosa Sahne’s acting techniques and play production workshops; support in organising a follow-up workshop for Sisifos Sanat."
+          "practice": "Acting instruction and organisation in Cosa Sahne’s acting techniques and theatre making workshops; support in organising a follow-up workshop for Sisifos Sanat."
         },
         {
           "id": "skill-languages",
           "title": "Languages",
-          "text": "Turkish (native), English (B2, working proficiency; TOEFL iBT 87, 2021)."
+          "text": "Turkish (native); English (working proficiency, self-assessed)."
         }
       ]
     },

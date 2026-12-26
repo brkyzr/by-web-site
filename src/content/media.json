@@ -214,5 +214,135 @@
         }
       }
     ]
-  }
+  },
+  "waiting-for-waiting-for-godot": {
+    "figures": {
+      "character": [
+        [
+          {
+            "src": "godot_ester_portre.jpg",
+            "caption": {
+              "tr": "Ester",
+              "en": "Ester"
+            },
+            "alt": {
+              "tr": "Berkay Yazar Ester rolünde: açık renk gömlekle, tek bir sahne ışığının önünde yana bakıyor.",
+              "en": "Berkay Yazar as Ester, in a pale shirt, looking to the side in front of a single stage light."
+            }
+          }
+        ]
+      ],
+      "physical": [
+        [
+          {
+            "src": "godot_ester_durus.jpg",
+            "caption": {
+              "tr": "Yukarı çekilmiş duruş",
+              "en": "Lifted posture"
+            },
+            "alt": {
+              "tr": "Ester yandan: başı geride, göğsü yukarıda, elleri yeleğinin üzerinde.",
+              "en": "Ester in profile: head back, chest lifted, hands on his waistcoat."
+            }
+          }
+        ]
+      ],
+      "gallery": [
+        [
+          {
+            "src": "godot_ester_ceket.jpg",
+            "caption": {
+              "tr": "Ester ve ceket",
+              "en": "Ester and the jacket"
+            },
+            "alt": {
+              "tr": "Ester havaya kaldırdığı bordo cekete bakıyor.",
+              "en": "Ester looks up at a burgundy jacket he holds in the air."
+            }
+          }
+        ]
+      ]
+    },
+    "docs": {
+      "pdf": "godot-technical-rider.pdf",
+      "items": [
+        {
+          "src": "doc_yerlesim.png",
+          "caption": {
+            "tr": "Dekor yerleşimi (SketchUp)",
+            "en": "Set layout (SketchUp)"
+          },
+          "alt": {
+            "tr": "Ölçülü üç boyutlu yerleşim: paravan, dilsiz uşak, askılık, iki masa ve sandalye, üç bavul; sahne 800 × 775 cm.",
+            "en": "Dimensioned three-dimensional layout: folding screen, valet stand, clothes rail, two tables with chairs and three suitcases on an 800 × 775 cm stage."
+          },
+          "page": 4
+        },
+        {
+          "src": "doc_teknik.png",
+          "caption": {
+            "tr": "Işık, ses ve sahne",
+            "en": "Lighting, sound and stage"
+          },
+          "alt": {
+            "tr": "Rider sayfası, Türkçe: genel aydınlatma, beş nokta spot, RGB spot, standart ses sistemi ve sahne elemanlarının listesi.",
+            "en": "Rider page in Turkish: general lighting, five spotlights, an RGB spotlight, a standard sound system and a list of the set pieces."
+          },
+          "page": 3
+        }
+      ]
+    }
+  },
+  "cosa-sahne": {},
+  "cosa-sahne-atolyesi": {
+    "figures": {
+      "structure": [
+        [
+          {
+            "src": "tahta_tansiyon_efor.jpg",
+            "caption": {
+              "tr": "Tansiyonlar ve Laban eforları, atölye tahtası",
+              "en": "Levels of tension and Laban efforts, workshop blackboard"
+            },
+            "alt": {
+              "tr": "Tahtada iki liste. Tansiyonlar: düşük tansiyon, California, nötr, tetikte, gergin, melodrama, tragedi. Eforlar: yumruklama, kesme, bastırma, burma, dokunma, çırpma, kayma, süzülme.",
+              "en": "Two handwritten lists in Turkish. Tensions: low tension, California, neutral, alert, tense, melodrama, tragedy. Efforts: punch, slash, press, wring, dab, flick, glide, float."
+            }
+          },
+          {
+            "src": "tahta_lecoq.jpg",
+            "caption": {
+              "tr": "Lecoq ve fiziksel tiyatro başlıkları, atölye tahtası",
+              "en": "Lecoq and physical theatre topics, workshop blackboard"
+            },
+            "alt": {
+              "tr": "Tahtada başlıklar: ensemble, fiziksel tiyatro ve Jacques Lecoq, commedia dell’arte, nötr maske, larva maske, clown, buffon ve grotesk.",
+              "en": "Handwritten topics: ensemble, physical theatre and Jacques Lecoq, commedia dell’arte, neutral mask, larval mask, clown, bouffon and grotesque."
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "cosa-sahne-oyun-cikarma": {
+    "figures": {
+      "rehearsal": [
+        [
+          {
+            "src": "salon.jpg",
+            "caption": {
+              "tr": "Çalışma salonu, Cosa Sahne",
+              "en": "Rehearsal room, Cosa Sahne"
+            },
+            "alt": {
+              "tr": "Boş çalışma salonu: ahşap parke zemin, bordo perdeler ve solda duvar boyunca kara tahta.",
+              "en": "The empty rehearsal room: parquet floor, burgundy curtains and a blackboard along the left wall."
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "cosa-ops": {},
+  "kirik-pot-gise": {}
 }

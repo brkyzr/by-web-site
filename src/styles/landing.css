@@ -12,6 +12,8 @@
   --accent: var(--ink);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+h1, h2, h3, li, .when { text-wrap: balance; }
+p, dd, figcaption { text-wrap: pretty; }
 body[data-mode='sanat'], .profile[data-p='sanat'], .bar[data-p='sanat'], .grid[data-mode='sanat'] { --accent: #7a1c2a; }
 body[data-mode='analist'], .profile[data-p='analist'], .bar[data-p='analist'], .grid[data-mode='analist'] { --accent: #1f3b63; }
 
@@ -118,8 +120,46 @@ body[data-mode='sanat'] .profile[data-p='sanat'], body[data-mode='analist'] .pro
 .role { margin: 1rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.6rem); color: var(--accent); font-weight: 500; }
 .about { text-wrap: pretty; margin: 2.5rem 0 0; max-width: 62ch; font-size: 1.1rem; color: var(--mute); }
 
-.tl li[hidden] { display: none; }
-.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -1rem 0 2rem; }
+.tl[hidden], .tl li[hidden], .row[hidden], .filter-none[hidden] { display: none; }
+.filterbox { display: grid; gap: 1rem; margin: -1rem 0 2rem; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.filters-label { flex: 0 0 5.5rem; font-size: 0.9rem; color: var(--mute); }
+.filter-status, .filter-none p { margin: 0; font-size: 0.9rem; color: var(--mute); }
+.filter-none { display: grid; justify-items: start; gap: 0.8rem; padding: 1.5rem 0; }
+.filter-none p { color: var(--ink); font-size: 1.1rem; }
+@media (max-width: 599px) { .filters-label { flex-basis: 100%; } .filters .chip { padding: 0 0.85rem; } }
+
+/* Selected Works: two wide cards, three portraits, then a wide one beside a text card */
+.cards { display: grid; gap: clamp(2rem, 3.5vw, 3rem) 1.5rem; }
+.card { display: flex; flex-direction: column; min-width: 0; }
+.card-pic { display: block; height: clamp(17rem, 72vw, 26rem); background: var(--stone); }
+.card-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding-top: 1rem; }
+.card p { margin: 0; }
+.card h3 { margin: 0.35rem 0 0; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.card .card-tag { color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+.card .when { margin-top: 0.5rem; font-size: 0.9rem; color: var(--mute); }
+.card .links { margin-top: 0.5rem; }
+.card .links a { font-size: 1rem; font-weight: 700; }
+.card.text { background: var(--ink); color: #fff; }
+.card.text .card-body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.3rem, 2.5vw, 2rem); }
+.card.text h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.card.text .card-tag, .card.text .when, .card.text .roles li { color: rgba(255, 255, 255, 0.78); }
+.card.text .card-text { margin-top: 1.5rem; max-width: 40ch; }
+.card.text .roles { margin-top: auto; padding-top: 1.5rem; }
+.card.text .roles li::before { background: #fff; }
+@media (min-width: 700px) {
+  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card { grid-column: span 3; }
+  .card:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 2; }
+  .card-pic { height: clamp(18rem, 36vw, 27rem); }
+}
+@media (min-width: 1100px) {
+  .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .card:nth-child(2), .card:nth-child(6) { grid-column: span 7; }
+  .card:nth-child(1), .card:nth-child(7) { grid-column: span 5; }
+  .card:nth-child(n + 3):nth-child(-n + 5) { grid-column: span 4; }
+}
 .chip { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--line); background: none; color: var(--mute); cursor: pointer; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .chip:hover { color: var(--ink); border-color: var(--ink); }
 .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -158,10 +198,12 @@ body[data-mode='sanat'] .profile[data-p='sanat'], body[data-mode='analist'] .pro
 .tl::before { content: ''; position: absolute; left: 6px; top: 0.6rem; bottom: 0.6rem; width: 1px; background: var(--line); }
 .tl ol { display: contents; list-style: none; margin: 0; padding: 0; }
 .tl li { display: contents; }
+.tl .roles li { display: block; }
 .node { grid-column: 1; position: relative; display: grid; gap: 0.1rem; text-align: left; padding: 0.8rem 0 0.8rem 2.2rem; border: 0; background: none; cursor: pointer; }
 .node::before { content: ''; position: absolute; left: 1px; top: 1.2rem; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--mute); transition: transform 0.3s var(--ease), background 0.2s; }
 .band:not(:nth-of-type(even)) .node::before { background: var(--band); }
 .yr { font-size: 0.85rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.state { margin-left: 0.6rem; color: var(--accent); font-weight: 700; }
 .tt { font-size: clamp(1rem, 1.6vw, 1.25rem); letter-spacing: -0.02em; font-weight: 500; color: var(--mute); transition: color 0.2s; }
 li[data-on] .node::before { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
 li[data-on] .tt, .node:hover .tt { color: var(--ink); }
@@ -169,11 +211,10 @@ li[data-on] .tt { font-weight: 700; }
 
 .detail { grid-column: 2; grid-row: 1 / span var(--n1); align-self: start; position: sticky; top: 5.5rem; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.3s var(--ease), transform 0.4s var(--ease), visibility 0s 0.3s; }
 li[data-on] .detail { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-.detail h3 { margin: 1.2rem 0 0; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.15; }
+.detail h3 { margin: 0; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.15; }
 .detail p { margin: 0.6rem 0 0; color: var(--mute); max-width: 56ch; text-wrap: pretty; }
 .detail .when { color: var(--accent); font-weight: 500; }
-.shot { aspect-ratio: 16 / 9; background: var(--stone); display: grid; place-items: center; overflow: hidden; }
-.shot svg { width: 18%; fill: none; stroke: #8f8c83; stroke-width: 2.4; }
+.shot { margin-bottom: 1.2rem; aspect-ratio: 16 / 9; background: var(--stone); display: grid; place-items: center; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 0.5s var(--ease); }
 .detail:hover .shot img { filter: none; }
 

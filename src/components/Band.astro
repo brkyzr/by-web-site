@@ -1,31 +1,45 @@
 ---
 import Timeline from './Timeline.astro';
+import { sortItems } from '../lib/sort.js';
 // One content section. Dated items form a timeline, undated ones a compact list below it.
-// Optional on the section: filters (category ids), undatedTitle.
+// Optional on the section: filters (category ids), orgFilters (company ids; both groups apply together), undatedTitle.
 const { s, p, t, lang, last } = Astro.props;
 const dated = s.items.filter((i) => i.date);
 const undated = s.items.filter((i) => !i.date);
 const timeline = s.layout !== 'list' && dated.length >= 2;
-const plain = timeline ? undated : s.items;
-const used = new Set(s.items.flatMap((i) => i.categories ?? []));
-const filters = (s.filters ?? []).filter((c) => used.has(c)); // a chip only exists if something carries it
-const cats = t.cats;
+const plain = timeline ? undated : sortItems(s.items);
+// a chip only exists if something carries it
+const chips = (ids = [], field) => ids.filter((x) => s.items.some((i) => i[field]?.includes(x)));
+const groups = [
+  { key: 'cat', label: t.filterLabel, names: t.cats, ids: chips(s.filters, 'categories') },
+  { key: 'org', label: t.filterOrg, names: t.orgs, ids: chips(s.orgFilters, 'orgs') },
+].filter((g) => g.ids.length > 1);
 ---
-<section class="band" id={`${p}-${s.id}`} data-last={last} data-filter="all">
+<section class="band" id={`${p}-${s.id}`} data-last={last}>
   <div class="wrap">
     <h2>{s.title}</h2>
-    {filters.length > 1 && (
-      <div class="filters" role="group" aria-label={t.filterLabel}>
-        <button type="button" class="chip" data-f="all" aria-pressed="true">{t.filterAll}</button>
-        {filters.map((c) => <button type="button" class="chip" data-f={c} aria-pressed="false">{cats[c]}</button>)}
+    {groups.length > 0 && (
+      <div class="filterbox">
+        {groups.map((g) => (
+          <div class="filters" role="group" aria-label={g.label} data-key={g.key}>
+            {groups.length > 1 && <span class="filters-label" aria-hidden="true">{g.label}</span>}
+            <button type="button" class="chip" data-f="all" aria-pressed="true">{t.filterAll}</button>
+            {g.ids.map((x) => <button type="button" class="chip" data-f={x} aria-pressed="false">{g.names[x]}</button>)}
+          </div>
+        ))}
+        <p class="filter-status" role="status">{t.results}: <span>{s.items.length}</span></p>
+        <div class="filter-none" hidden>
+          <p>{t.noResults}</p>
+          <button type="button" class="chip" data-clear>{t.clearFilters}</button>
+        </div>
       </div>
     )}
-    {timeline && <Timeline items={dated} id={`${p}-${s.id}`} cats={cats} lang={lang} />}
+    {timeline && <Timeline items={dated} id={`${p}-${s.id}`} t={t} lang={lang} />}
     {timeline && undated.length > 0 && s.undatedTitle && <h3 class="subh">{s.undatedTitle}</h3>}
     {plain.length > 0 && (
       <div class:list={['plain', { compact: timeline }]}>
         {plain.map((i) => (
-          <div class="row" data-cat={(i.categories ?? []).join(' ')}>
+          <div class="row" data-cat={(i.categories ?? []).join(' ')} data-org={(i.orgs ?? []).join(' ')}>
             <h3>{i.title}</h3>
             {i.meta && <p class="when">{i.meta}</p>}
             {i.roles?.length > 0 && <ul class="roles">{i.roles.map((r) => <li>{r}</li>)}</ul>}
