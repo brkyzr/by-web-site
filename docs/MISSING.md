@@ -18,14 +18,16 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [x] **Gri Şehir, Cosa, Sisifos ve Godot kronolojisi:** Gri Şehir 2018–2023, fiilen faaliyet göstermiyor; Cosa'ya 2025'te katılım, yaklaşık Eylül 2025'te ekip üyeliği ve Temmuz 2026'dan beri oyunculuk eğitmenliği. Sisifos'la 2021'den beri bağ sürüyor, Godot Şubat 2026'da final yaptı.
 - [x] **Gri Şehir yapım dönemleri:** Ah'lar Ağacı Ocak–Haziran 2023, Leenane'in Güzellik Kraliçesi Mayıs 2022–Mayıs 2023.
 - [x] **Kaktüslü Adam ve Godot:** Kaktüslü Adam oyunculuk dönemi son temsil Ocak 2024; Godot'ta ortak yapımcı (co-producer).
-- [ ] **Ah'lar Ağacı:** varsa ışık tasarımı kredisi.
+- [x] **Ah'lar Ağacı:** varsa ışık tasarımı kredisi.
 - [x] **Teleport:** Sisifos Sanat, 2024, teknik destek; eski tiyatro CV'lerinden aktarıldı.
 - [x] **Ormanlardan Hemen Önceki Gece (2022):** Sisifos Sanat geçmiş oyunlar belgesinde yer alıyor; kullanıcı organizasyon ve teknik destek görevini teyit etti.
 - [ ] **Gri Şehir Tiyatrosu, Cosa Sahne:** ek rol ayrıntısı ya da resmi unvan varsa (şu an uydurulmadı).
 - [x] **Kırık Pot Doğaçlama:** Temmuz 2025 Cosa doğaçlama dersleri, Mayıs 2026 ilk Kırık Pot temsili; oyuncu ve organizasyon desteği, kısa form ve tiyatro sporu. Ders ve provalar Cosa Sahne bünyesinde sürüyor.
 - [ ] **Kırık Pot ayrıntıları (isteğe bağlı):** temsil sayısı, ekip ve yeni formatlar.
 - [x] **DasDas Doğaçlama Tiyatro Festivali:** festival 4–6 Eylül 2026; Cosa Sahne 5 Eylül'de bir saatlik kısa ve orta form gösteri.
-- [ ] **DasDas:** resmi festival bağlantısı ve kullanılabilir fotoğraf/video.
+- [ ] **DasDas:** resmi festival bağlantısı ve video. Fotoğraflar yayın izni bekliyor.
+- [ ] **Medya izinleri:** diğer oyuncuların göründüğü Godot, Kırık Pot ve DasDas kareleri; ışık eskizlerinin çizeni (`kaynak/v03/izin-bekleyen/`).
+- [ ] **Godot:** ev provası fotoğrafının aslı (eldeki kopya 600×800, portfolyo PDF'inden); Ester performans kaydının YouTube bağlantısı.
 - [ ] **Fotoğraflar:** headshot, yapım fotoğrafları, afişler. Yapım kayıtlarında `photo` ve `alt` alanları hazır; fotoğraf eklenince siyah-beyaz görünür, üzerine gelince renklenir. Fotoğraflarda başkalarının yüzü varsa yayın izni kullanıcı kararı.
 - [ ] **Paylaşım görseli (`og:image`):** iyi bir portre gelince eklenecek.
 - [ ] **Feryat:** YouTube bağlantısı eklendi. Başka showreel/video var mı?
@@ -41,15 +43,15 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [ ] **The Drawer Boy alt metinleri:** görsellerden ve çizimlerden yazıldı, sahibi doğrulamalı (seyirci koltukları sahibi tarafından doğrulandı).
 - [x] **The Drawer Boy Design Documentation PDF'i:** sahibi onayladı. Özgün belgede fark edilen yazım hataları olduğu gibi bırakıldı: envanterde "Islands (Fill) ve Night Blue", cue sheet'te "Yard ligts fades in".
 - [ ] **CV, Sanatçı Beyanı ve portfolyo için toplu geri bildirim** bekleniyor. Portfolyo dosyası v01 taslağı: kapakta "UW MFA in Drama · Autumn 2027", Drawer Boy sayfalarında v01 render'lar var. Beyan metninde UW'ye özel bir paragraf var. Türkçe CV ve beyan yok.
-- [ ] **CV v02 ile site arasındaki farklar** (hangisi doğruysa diğeri düzeltilecek): Sisifos Sanat 2021–2026 / sitede devam ediyor; Feryat'ta ortak kurgu ve 2023 gala (kurgu afişte de var) / sitede yalnızca başrol; Ah'lar Ağacı'nda ışık tasarımı / sitede ışık operasyonu; beş freelance işte ışık tasarımı / sitede realizasyon; Rumuz Goncagül'de Sıtkı rolü (9 Ocak 2027) sitede yok; Dr. Jekyll 2019–2020 / 2018–2020; Albay Kuş 2019 / 2018–2019; Kaktüslü Adam ilk sahneleme 2021–2022 / 2021; Faysal Dakni Eylül / Ağustos 2025; ISC Winter 24 saat, 2026 yaz eğitimleri ve ISC Winter II sitede yok.
+- [x] **CV v02 ile site arasındaki farklar:** tam tablo ve karar bekleyen sorular `docs/V03.md` bölüm 1 ve 6. Kural: Master Data ve CV v02 esas (V03.2b).
 - [ ] **Feryat film karesi** portfolyo PDF'inden alındı (1280×720, renk düzenlemesi yapılmamış, arkada mikrofon görünüyor). Daha iyi bir kare varsa değiştirilecek.
-- [ ] COSA OPS ve Kırık Pot Gişe: ayrı dijital vaka çalışmaları; doğrulanmış kapsam ve demo veri.
+- [ ] **COSA OPS ve Kırık Pot Gişe:** metinler yazıldı (2026-12-26); dummy verili ekran görüntüleri bekleniyor.
 - [ ] Başvuruya özel, eğitimleri de içeren sanat CV varyantları.
 - [x] Seçilmiş çalışmalar ve güncel sahne çalışmaları ayrımı; tüm çalışma kredileri ayrıca erişilebilir.
 - [ ] Fotoğraflı 5×3 ızgaranın kutu içeriği, yazarlık alanı kararı ve DESIGN.md.
 
 ## Site
-- [ ] BY DEV Cloudflare hesabındaki fazladan `byazar` Worker'ı silinsin mi (docs/STATUS.md, 2026-12-23).
+- [ ] BY DEV Cloudflare hesabındaki fazladan `byazar` Worker'ı: adresi 2026-12-24'te 404 veriyor; silindiğini sahibi teyit etmeli.
 - [x] Cloudflare Git otomatik deploy'u çalışıyor (2026-12-23).
 - [ ] Arama motoru indekslemesi kapalı; açılacak.
 - [ ] Alan adı (isteğe bağlı).

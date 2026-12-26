@@ -76,3 +76,46 @@
 - `main` GitHub'a push edildi (`9449c08`).
 - **Yayın yolu:** `main`'e push, Cloudflare Git deploy'unu (Workers Builds) tetikliyor; site birkaç dakika içinde https://byazar.mr-brkyzr.workers.dev adresinde güncelleniyor. `wrangler deploy` gerekmiyor ve **kullanılmamalı**: bu makinedeki wrangler girişi "BY DEV" adlı başka bir Cloudflare hesabına ait. 2026-12-23'te yanlışlıkla orada ikinci bir kopya oluştu: https://byazar.by-dev.workers.dev (silinmesi sahibinin kararı).
 - Doğrulanan (canlı adreste): HTML, CSS, JS ve PDF'ler yerel build ile aynı; 171 görselin tümü açılıyor (Cloudflare kendi sıkıştırıyor), 5 cue, dil bağlantıları, PDF'ler (`application/pdf`), eski sanat CV adreslerinin yönlendirmesi, 404 sayfası, 390 px'te taşma yok. Analist ve ana sayfa HTML'i önceki sürümle aynı. **Denenmedi:** gerçek telefon, ekran okuyucu, Safari/Firefox.
+
+## V03.1 denetim (2026-12-24)
+- `v03` dalı açıldı. Repo, CV v02 / Master Data, medya ve Stitch tasarımları incelendi; fark tablosu, şema önerisi ve aşama planı: `docs/V03.md`. Site kodu ve içeriği değişmedi.
+- Plan onaylandı.
+
+## V03.2a ana sayfa prototipi (2026-12-24)
+- Yeni `src/components/Home.astro` + `src/styles/home.css`; metinler `ui.json` `homePage`. `Landing.astro` artık yalnızca profil sayfalarını çizer (ana sayfa dalları onaydan sonra temizlenecek). Ekran görüntüleri: `kaynak/v03/prototip/` (yerel).
+- Görseller `src/assets/home/`: headshot ve Ester karesi. Yayın onayı 2026-12-26'da verildi.
+- COSA OPS kartı, V03.3c ile vaka çalışmasına bağlandı; ekran görüntüsü demo veriyle eklenecek.
+- Kontroller: `npm run check`, `npm run build`; headless Chrome'da 1440/1024/768/390, TR/EN: taşma, kırık görsel ve JS hatası yok; klavye sırası, sayfa geçişleri, hareketi azalt ve diğer sayfalar çalışıyor. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu.
+
+## V03.2b sanat profili (2026-12-24)
+- Seçilmiş Çalışmalar fotoğraflı kartlara döndü (`Selected.astro`, `curation.json`); Sahnede bağımsız; Yaklaşan ayrı bölüm; Tüm Çalışmalar'da kategori ve kurum filtreleri birlikte çalışıyor; tek sıralama kuralı (`src/lib/sort.js`).
+- CV Master Data ve Editorial v02 ile senkron. Önce/sonra dökümü yerelde: `kaynak/v03/icerik-degisiklikleri-v03.2b.md`.
+- Kontroller: check ve build temiz (14 sayfa); 42 filtre çiftinin hepsi içerikle eşleşiyor; 1440/1024/768/390, TR/EN taşma, kırık görsel ve JS hatası yok; Drawer Boy sayfası değişmedi, Feryat'a yalnızca CV'deki ortak kurgucu rolü eklendi. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu.
+- Yayın onayı bekleyen yeni görseller: Godot (ceket), Kırık Pot (arkada topluluk üyeleri görünüyor), atölye tahtası, Ah'lar Ağacı kurulumu, headshot, ana sayfadaki Ester karesi.
+- Analist CV PDF'leri yeniden üretilmedi; İngilizce PDF'te "Ankara, Turkey" yazıyor, sitede "Türkiye".
+- Dizin ızgarasında analist profilindeki dekoratif ikonlar duruyor; sonraki tasarım turunda ele alınacak.
+
+## V03.3a: Godot, Cosa Sahne ve Feryat sayfaları (2026-12-26)
+- Yeni sayfalar: `/{tr,en}/sanat/waiting-for-waiting-for-godot/` ve `/{tr,en}/sanat/cosa-sahne/` (`#kirik-pot`, `#dasdas`). Feryat genişletildi. Drawer Boy'un metni ve işaretlemesi aynı.
+- Sayfa altyapısı: `media.json`'a `hero` ve `figures`, bloklara `visual` ve `links` eklendi; topluluk kayıtları da sayfa alabilir (şema: `docs/CONTENT.md`).
+- Teknik rider PDF'i özgün haliyle yayına hazır: telefon, e-posta ve bağlantı yok; künyedeki adlar afişte de geçiyor.
+- Ester performans kaydı için video alanı yok; YouTube bağlantısı gelince eklenecek.
+
+## V03.3b: Pedagojik pratik (2026-12-26)
+- Yeni sayfalar: `/{tr,en}/sanat/cosa-sahne-atolyesi/` ve `/{tr,en}/sanat/cosa-sahne-oyun-cikarma/`; birbirlerine ve `cosa-sahne/#pedagogy` bölümüne bağlı. Oyun Çıkarma Atölyesi prömiyeri yapılmamış, süren çalışma olarak yazıldı.
+- Güncel Sahne Çalışmaları'na bilet ve Instagram bağlantıları eklendi. Gösterimler bitince bilet bağlantıları kaldırılmalı.
+- Godot ışık eskizleri Teknik Dokümantasyon bölümüne taşındı.
+
+## V03.3c: Dijital tiyatro projeleri (2026-12-26)
+- Yeni sayfalar: `/{tr,en}/sanat/cosa-ops/` ve `/{tr,en}/sanat/kirik-pot-gise/`. Sanat ve analist profilleri aynı sayfalara bağlanır; ana sayfadaki COSA OPS kartı da artık bağlantılı.
+- Mevcut özellikler ile planlananlar ayrı bölümlerde. Görsel yok, yer tutucu da yok; dummy verili ekran görüntüleri gelince eklenecek.
+- Rumuz Goncagül kayıtlarına bilet ve Instagram bağlantıları eklendi.
+- Analist CV PDF'leri yeniden üretilmedi. `npm run cv` çalıştırılırsa iki yeni proje CV'ye de girer; bu V03.4'te kararlaştırılacak.
+
+## V03 ara yayını (2026-12-26)
+- V03.1–V03.3c birlikte `main`'e alındı; yayın Cloudflare'in Git entegrasyonuyla yapılır. Nihai sürüm değil.
+- Yayın dışında bırakılan 14 görsel (13'ü sayfalarda, 1'i seçki kartında): diğer oyuncuların tanındığı Godot, Kırık Pot ve DasDas kareleri, ev provası, iki ışık eskizi. Kayıtları ve dosyaları `kaynak/v03/izin-bekleyen/` altında; izin gelince geri eklenir.
+- Impeccable taraması (tüm sayfalar, 1280 ve 390 px): tire kullanımı ve dengesiz başlık bulguları giderildi.
+- CV ve portfolyo PDF'leri değişmedi. noindex ve robots.txt aynı.
+- **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu.
+- Sıradaki: medya izinleri, dummy verili COSA OPS ve gişe ekranları, V03.4 belge revizyonları.

@@ -25,3 +25,16 @@
 - 2026-12-23: CV'lerdeki telefon numarası ve Dijital Portfolyo'nun 11 sayfasının tamamı (öğrenci adları ve fotoğraflar dahil) sahibinin açık onayıyla yayınlandı.
 - 2026-12-23: Sanatçı Beyanı sahibinin İngilizce metniyle, değiştirilmeden yayınlanır; TR sayfası metnin İngilizce olduğunu belirtir.
 - 2026-12-23: Yayın `main`'e push ile yapılır; elle `wrangler deploy` kullanılmaz (2026-10-14 kararının yerine).
+- 2026-12-24: V03 `v03` dalında, aşamalı yürür; her aşama sahibinin onayıyla ilerler. Başvuru evrakı ve referans iletişim bilgileri repoya girmez.
+- 2026-12-24: Tarih ve kredi çelişkilerinde CV Master Data ve CV v02 esas alınır. Oyuncunun Yolculuğu serisi fiilî süreyle, 16 saat yazılır.
+- 2026-12-24: V03 planı ve ana sayfa için Concept A yönü onaylandı. İçerik ve medya kararları (gişe ekranları, fotoğraf, video, Art, Feryat, İngilizce) `docs/V03.md` bölüm 6'da.
+- 2026-12-24: Ana sayfa yaklaşımı korunuyor; nihai görsel değerlendirme diğer bölümlerle birlikte. Türkçe unvan "Tiyatrocu — Oyunculuk, Yapım ve Teknik Tiyatro". Seçki dilden bağımsız `curation.json` dosyasında, kurum filtreleri `orgs` kimlikleriyle.
+- 2026-12-26: Seçki yedi projeyle onaylandı. Kaktüslü Adam ve Leenane tüm kredilerde kalır; seçki, fotoğrafları gelince yeniden değerlendirilir. Seçki elle sıralanır, kronolojik listeler yeniden eskiye gider.
+- 2026-12-26: Yeni prodüksiyon fotoğrafları sayfalarda kullanılır; kamuya açık yayın izinlerini sahibi son medya değerlendirmesinde verir.
+- 2026-12-26: Kırık Pot ve DasDas ayrı sayfa almaz; Cosa Sahne sayfasında (`/{tr,en}/sanat/cosa-sahne/`) iki ayrı bölümdür. Krediler listesinde ayrı kayıt kalırlar.
+- 2026-12-26: Yaz atölyesi ve Oyun Çıkarma Atölyesi iki ayrı pedagojik vaka çalışmasıdır; Cosa Sahne sayfasındaki `#pedagogy` bölümü ikisine bağlanır. Katılımcı yüzü ve adı kullanılmaz; prova notları yalnızca kişisel bilgiden arındırılırsa kullanılır.
+- 2026-12-26: Godot ışık eskizleri yapımın teknik dokümantasyonudur; çizeni teyit edilmeden kimseye atfedilmez. Yönetmenlik kredisi resmî afişteki künyeden alınır.
+- 2026-12-26: COSA OPS ve Kırık Pot Gişe için birer detay sayfası var; iki profil de aynı sayfaya bağlanır. Planlanan özellikler yalnızca "Gelecek" bölümlerinde yer alır. İç adresler, gerçek veriler ve ekip adları yazılmaz.
+- 2026-12-26: V03'ün mevcut hali ara sürüm olarak yayınlanır. İzni belirsiz görseller yayın dışında: tanınabilir başka kişilerin olduğu kareler, ev içi prova fotoğrafı, çizeni teyit edilmemiş ışık eskizleri. Yerelde `kaynak/v03/izin-bekleyen/` altında.
+- 2026-12-26: COSA OPS metninde kullanıcı sayısı ve kullanım sıklığı yazılmaz. Gişe deneyimi iç sorun olarak değil, gerçek kullanımdan gelen geri bildirim ve yinelemeli geliştirme olarak anlatılır.
+- 2026-12-26: Başlıklarda tire yerine virgül kullanılır; onaylı unvan ("Tiyatrocu — …") istisnadır. Tasarım taraması için impeccable denetleyicisi kullanılır.
