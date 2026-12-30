@@ -23,18 +23,18 @@ Tek kişi, iki ayrı meslek, tek site: sahne ve sistem. (Çıkarım, kullanıcı
 ## Operating Context
 - Dil: TR + EN, iki profilde de.
 - İçerik güncellemeleri AI ajanlarla, kaynaklar `kaynak/` klasöründe (gitignore'da).
-- Planlanan: kronolojik zaman çizelgesi (düğümlerin üzerine gelince başlık, kısa bilgi, fotoğraf) ve ATS uyumlu PDF CV export.
+- Mevcut: kronolojik zaman çizelgesi, ATS uyumlu analist PDF CV'si (`npm run cv`), elle hazırlanan sanat CV'leri, `/links` bağlantı sayfası (gösterim tarihleri `src/content/shows.json`).
 
 ## Capabilities and Constraints
-- Telefon, adres, referans e-postaları, doğum tarihi yayınlanmaz. Yayınlanan e-posta: yazar.berkay98@gmail.com.
-- Fotoğraflar henüz yok; kullanıcı derleyip `kaynak/foto/` altına ekleyecek. Şimdilik yer tutucu.
+- Adres, referans e-postaları, doğum tarihi yayınlanmaz. Telefon yalnızca CV PDF'lerinde (sahibinin onayıyla, 2026-12-23), sayfalarda yok. Yayınlanan e-posta: yazar.berkay98@gmail.com.
+- Gerçek fotoğraflar `src/assets/` altında; orijinaller `kaynak/medya/` (gitignore'da). Yayın izni bekleyenler `kaynak/v03/izin-bekleyen/` altında.
 - Başkalarının yüzü içeren fotoğraflar için yayın izni kullanıcı kararı.
 
 ## Brand Commitments
-Landing: pop-art tarzı kare kutulardan oluşan ızgara, üzerinde fotoğraflar; bazı kutulara gelince/tıklayınca diğer kutuların fotoğrafları ve yazıları değişir, gidilecek sayfanın adını/seçeneklerini gösterir (kullanıcının sözleri).
+Sakin siyah-beyaz zemin, Archivo yazı tipi; sanat bordo (#7a1c2a), analist lacivert (#1f3b63) vurgu. Ana sayfa Concept A (2026-12-24), profil sayfaları 5×3 ızgara. Pop-art yönü 2026-10-13'te bırakıldı (`docs/DECISIONS.md`).
 
 ## Evidence on Hand
-Gerçek içerik: src/content/*. Fotoğraf yok (uydurulmaz, yer tutucu işaretli).
+Gerçek içerik: src/content/*. Fotoğraf ve tarih uydurulmaz; bilinmeyen alan boş kalır.
 
 ## Product Principles
 1. Doğru profile saniyeler içinde ulaşmak.

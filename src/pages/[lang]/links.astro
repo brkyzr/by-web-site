@@ -1,0 +1,173 @@
+---
+// Link hub for the Instagram bio and direct shares: next shows with tickets, a small calendar, then the main links.
+// Shows: src/lib/showList.js (shows.json joined with the sanat works).
+import { Picture } from 'astro:assets';
+import Head from '../../components/Head.astro';
+import '../../styles/landing.css';
+import '../../styles/links.css';
+import ui from '../../content/ui.json';
+import portrait from '../../assets/home/headshot.jpg';
+import { upcoming, busyDays, dayOf } from '../../lib/shows.js';
+import { showsFor, busy, showDate } from '../../lib/showList.js';
+
+export const getStaticPaths = () => [{ params: { lang: 'tr' } }, { params: { lang: 'en' } }];
+const { lang } = Astro.params;
+const t = ui[lang];
+const l = t.linksPage;
+const shows = showsFor(lang);
+const list = upcoming(shows, dayOf(new Date())); // the browser drops shows that pass after the build
+const fmt = (d, o) => showDate(lang, d, o);
+const legend = [...new Map(list.map((s) => [s.title, s.color]))];
+const links = [
+  { label: l.site, desc: l.siteDesc, url: `/${lang}/`, primary: true },
+  { label: l.cv, desc: l.pdf, url: '/cv/berkay-yazar-cv-editorial.pdf' },
+  { label: l.portfolio, desc: l.pdf, url: '/docs/berkay-yazar-digital-portfolio.pdf' },
+  { label: 'Cosa Sahne', desc: 'cosasahne.com', url: 'https://cosasahne.com/' },
+];
+const social = [
+  { label: 'Instagram', url: 'https://www.instagram.com/brkyzr/' },
+  { label: t.homePage.email, url: 'mailto:yazar.berkay98@gmail.com' },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path="links/" title={`Berkay Yazar · ${l.title}`} description={l.desc} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <main class="lk" id="content" tabindex="-1">
+      <header class="lk-id">
+        <Picture class="lk-pic" src={portrait} alt="" formats={['avif', 'webp']} widths={[96, 192]} sizes="96px" loading="eager" />
+        <div>
+          <h1>Berkay Yazar</h1>
+          <p>{t.homePage.art}</p>
+        </div>
+        <nav aria-label={t.homePage.langLabel}>
+          {['tr', 'en'].map((x) => <a href={`/${x}/links/`} hreflang={x} lang={x} aria-current={x === lang ? 'page' : undefined}>{x.toUpperCase()}</a>)}
+        </nav>
+      </header>
+
+      {list.length > 0 && (
+        <section class="lk-stage" id="stage" aria-labelledby="stage-h" data-shows>
+          <h2 id="stage-h">{l.stage}</h2>
+          <ol>
+            {list.map((s) => (
+              <li data-date={s.date} data-end={s.end} style={`--c:${s.color}`}>
+                <time class="lk-day" datetime={s.date}>
+                  {s.until
+                    ? <><b class="range">{fmt(s.date, { day: 'numeric' })}–{fmt(s.until, { day: 'numeric' })}</b><span>{[...new Set([s.date, s.until].map((d) => fmt(d, { month: 'short' })))].join('–')}</span></>
+                    : <><b>{fmt(s.date, { day: 'numeric' })}</b><span>{fmt(s.date, { month: 'short' })}</span></>}
+                </time>
+                <div class="lk-what">
+                  <span class="lk-when"></span>
+                  <strong>{s.title}</strong>
+                  <span class="lk-meta">
+                    <span class={s.act ? 'lk-role act' : 'lk-role'}>{s.role}</span>
+                    {[...new Set([!s.until && fmt(s.date, { weekday: 'short' }), s.time, s.venue, s.team].filter(Boolean))].join(' · ')}
+                  </span>
+                </div>
+                {s.link
+                  ? <a class="lk-tix" href={s.link} rel="noopener" aria-label={`${s.linkLabel}: ${s.title}, ${fmt(s.date, { day: 'numeric', month: 'long' })}`}>{s.linkLabel}</a>
+                  : <span class="lk-tix none">{l.soon}</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section class="lk-links" aria-labelledby="links-h">
+        <h2 id="links-h" class="sr">{l.links}</h2>
+        {links.map((x) => <a class={x.primary ? 'lk-link primary' : 'lk-link'} href={x.url}>{x.label}<span>{x.desc}</span></a>)}
+        <div class="lk-social">{social.map((x) => <a href={x.url} rel="noopener">{x.label}</a>)}</div>
+      </section>
+
+      {shows.length > 0 && (
+        <section class="lk-cal" id="cal" aria-labelledby="cal-h" hidden>
+          <h2 id="cal-h">{l.calendar}</h2>
+          <div class="lk-box">
+            <div class="lk-month">
+              <button type="button" data-step="-1" aria-label={l.prevMonth}>‹</button>
+              <b aria-live="polite"></b>
+              <button type="button" data-step="1" aria-label={l.nextMonth}>›</button>
+            </div>
+            <div class="lk-grid"></div>
+            <div class="lk-info" aria-live="polite"></div>
+            <ul class="lk-legend">
+              {legend.map(([title, c]) => <li><i class="dot" style={`--c:${c}`}></i>{title}</li>)}
+              {busy.length > 0 && <li><i class="busy-key"></i>{l.busy}</li>}
+            </ul>
+          </div>
+        </section>
+      )}
+    </main>
+    <script type="application/json" id="lk-data" set:html={JSON.stringify({ shows, busy: busyDays(busy), t: l })} />
+  </body>
+</html>
+
+<script>
+  import { upcoming, dayOf, daysBetween, prune } from '../../lib/shows.js';
+
+  const { shows, busy, t } = JSON.parse(document.getElementById('lk-data').textContent);
+  const loc = document.documentElement.lang === 'tr' ? 'tr-TR' : 'en-GB';
+  const today = dayOf(new Date());
+  const fmt = (d, o) => new Date(`${d}T12:00:00`).toLocaleDateString(loc, o);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  // Stage list: drop shows that have passed since the build (an empty section hides), label the next one.
+  prune();
+  const next = document.querySelector('#stage li');
+  if (next) {
+    const n = daysBetween(today, next.dataset.date);
+    next.classList.add('next');
+    next.querySelector('.lk-when').textContent = n <= 0 ? t.today : n === 1 ? t.tomorrow : t.inDays.replace('{n}', n);
+  }
+
+  // Calendar: one month, dots for shows in the work's colour, hatched cells for busy days. Tapping a show day lists it.
+  const cal = document.getElementById('cal');
+  if (cal && upcoming(shows, today).length) { // no upcoming shows: the calendar stays hidden too
+    const busySet = new Set(busy);
+    const on = (d) => shows.filter((s) => s.date <= d && d <= s.end).sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
+    let view = (upcoming(shows, today)[0]?.date ?? today).slice(0, 7);
+    let sel = null;
+    const dows = [...Array(7)].map((_, i) => fmt(`2024-01-0${i + 1}`, { weekday: 'short' })); // 1 Jan 2024 was a Monday
+    const render = () => {
+      const first = new Date(`${view}-01T12:00:00`);
+      cal.querySelector('.lk-month b').textContent = fmt(`${view}-01`, { month: 'long', year: 'numeric' });
+      let html = dows.map((d) => `<span class="dow" aria-hidden="true">${d}</span>`).join('') + '<span></span>'.repeat((first.getDay() + 6) % 7);
+      for (const d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) {
+        const k = dayOf(d), ev = on(k), b = busySet.has(k);
+        const cls = ['day', k < today && 'past', k === today && 'today', b && 'busy'].filter(Boolean).join(' ');
+        const label = esc([fmt(k, { day: 'numeric', month: 'long' }), ...ev.map((s) => s.title), b && t.busy].filter(Boolean).join(', '));
+        const dots = `<span class="dots">${ev.slice(0, 3).map((s) => `<i class="dot" style="--c:${s.color}"></i>`).join('')}</span>`;
+        html += ev.length
+          ? `<button type="button" class="${cls}" data-d="${k}" aria-label="${label}" aria-pressed="${sel === k}">${d.getDate()}${dots}</button>`
+          : `<span class="${cls}" ${b ? `aria-label="${label}" role="img"` : ''}>${d.getDate()}</span>`;
+      }
+      cal.querySelector('.lk-grid').innerHTML = html;
+      const info = cal.querySelector('.lk-info');
+      const ev = sel ? on(sel) : [];
+      info.hidden = !ev.length;
+      info.innerHTML = ev.length
+        ? `<strong>${esc(fmt(sel, { weekday: 'long', day: 'numeric', month: 'long' }))}</strong>` +
+          ev.map((s) => `<p><i class="dot" style="--c:${s.color}"></i><span>${[s.time, s.title, s.venue ?? s.team].filter(Boolean).map(esc).join(' · ')}${
+            s.link && sel >= today ? ` <a href="${esc(s.link)}" rel="noopener">${esc(s.linkLabel)}</a>` : ''}</span></p>`).join('')
+        : '';
+    };
+    cal.addEventListener('click', (e) => {
+      const step = e.target.closest('[data-step]');
+      if (step) {
+        const d = new Date(`${view}-01T12:00:00`);
+        d.setMonth(d.getMonth() + Number(step.dataset.step));
+        view = dayOf(d).slice(0, 7);
+        sel = null;
+      }
+      const day = e.target.closest('button[data-d]');
+      if (day) sel = sel === day.dataset.d ? null : day.dataset.d;
+      if (step || day) render();
+      if (day) cal.querySelector(`[data-d="${day.dataset.d}"]`).focus(); // the grid was rebuilt, keep keyboard focus
+    });
+    render();
+    cal.hidden = false;
+  }
+</script>

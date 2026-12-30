@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import Face from './Face.astro';
 import Band from './Band.astro';
 import Selected from './Selected.astro';
+import ShowStrip from './ShowStrip.astro';
 import Head from './Head.astro';
 import '../styles/landing.css';
 import { statSync } from 'node:fs';
@@ -12,6 +13,8 @@ import sanatEn from '../content/sanat/en.json';
 import analistTr from '../content/analist/tr.json';
 import analistEn from '../content/analist/en.json';
 import curation from '../content/curation.json';
+import { showsFor } from '../lib/showList.js';
+import { dayOf, lastDay } from '../lib/shows.js';
 
 const { lang, mode = 'home' } = Astro.props;
 const t = ui[lang];
@@ -19,11 +22,15 @@ const other = lang === 'tr' ? 'en' : 'tr';
 const data = lang === 'tr' ? { sanat: sanatTr, analist: analistTr } : { sanat: sanatEn, analist: analistEn };
 const works = data.sanat.sections.find((s) => s.id === 'works');
 const art = data.sanat.sections.flatMap((s) => s.items);
-const upcoming = art.filter((i) => i.upcoming); // stage work and camps alike
+// Upcoming items (stage work and camps alike) are over after their last date in shows.json, or else after the month they are dated;
+// the build leaves out what is over and the browser removes what passes between builds ([data-end], prune in src/lib/shows.js).
+const lastShow = new Map();
+for (const s of showsFor(lang)) if (s.end > (lastShow.get(s.work) ?? '')) lastShow.set(s.work, s.end);
+const upcoming = art.filter((i) => i.upcoming).map((i) => ({ ...i, endDay: lastShow.get(i.id) ?? lastDay(i.date) })).filter((i) => i.endDay >= dayOf(new Date()));
 const artSections = data.sanat.sections.flatMap((s) => s.id === 'works' ? [
   { id: 'featured', title: works.title, nav: works.nav, layout: 'cards', items: curation.selected.map((c) => ({ ...art.find((i) => i.id === c.id), tags: c.tags })) },
   { id: 'onstage', title: t.currentWorks, nav: t.currentWorksNav, layout: 'list', items: works.items.filter((i) => i.ongoing) },
-  ...(upcoming.length ? [{ id: 'upcoming', title: t.upcomingTitle, nav: t.upcoming, layout: 'list', items: upcoming }] : []),
+  ...(upcoming.length ? [{ id: 'upcoming', title: t.upcomingTitle, nav: t.upcoming, layout: 'list', items: upcoming, prune: true, end: upcoming.map((i) => i.endDay).sort().at(-1) }] : []),
   { ...works, title: t.allWorks, nav: t.allWorksNav },
 ] : [s]);
 const sections = { sanat: artSections, analist: data.analist.sections };
@@ -52,6 +59,7 @@ const tiles = [
   { home: langTile('home'), sanat: langTile('sanat'), analist: langTile('analist') },
   { home: photo('clap'), sanat: link('sanat', 'onstage') },
   { home: photo('bubble'), sanat: link('sanat', 'production') },
+  // shortcut: this tile keeps pointing at Upcoming if its items pass between builds (the section hides); the next build fixes it
   { home: { kind: 'tagline', label: t.tagline }, sanat: upcoming.length ? link('sanat', 'upcoming') : down('sanat'), analist: down('analist') },
   { home: photo('flow'), sanat: link('sanat', 'facilitation'), analist: link('analist', 'education') },
   { home: photo('ticket'), sanat: link('sanat', 'training') },
@@ -94,7 +102,7 @@ const jsonLd = {
       <nav class="bar" data-p={p} aria-label={data[p].title}>
         <a class="bar-name" href="#grid">Berkay Yazar</a>
         <ul>
-          {sections[p].map((s, n) => <li><a href={`#${p}-${s.id}`} data-s={`${p}-${s.id}`}>{s.nav ?? s.title}</a></li>)}
+          {sections[p].map((s, n) => <li data-end={s.end}><a href={`#${p}-${s.id}`} data-s={`${p}-${s.id}`}>{s.nav ?? s.title}</a></li>)}
         </ul>
         <a class="bar-top" href="#grid">{t.top} ↑</a>
       </nav>
@@ -121,6 +129,7 @@ const jsonLd = {
           </section>
           {sections[p].map((s, n) => s.layout === 'cards' ? <Selected s={s} p={p} t={t} lang={lang} /> : (
             <Band s={s} p={p} t={t} lang={lang} last={n === sections[p].length - 1}>
+              {s.id === 'onstage' && <ShowStrip slot="top" lang={lang} t={t} />}
               {cv && s.id === 'contact' && <a class="cv-btn light" href={cv.href} download>{t.cv}<small>PDF · {cv.kb} KB</small></a>}
             </Band>
           ))}
@@ -130,9 +139,11 @@ const jsonLd = {
 
     <script>
       import { navigate } from 'astro:transitions/client';
+      import { prune } from '../lib/shows.js';
 
       // runs on first load and after every router swap
       function init() {
+        prune(); // dates that passed since the build: Upcoming items and the date strip
         const body = document.body;
         const grid = document.getElementById('grid');
         if (!grid) { window.__esc = null; return; } // the home page (Home.astro) has no section grid

@@ -769,33 +769,6 @@
           ]
         },
         {
-          "id": "rumuz-goncagul-sitki",
-          "title": "Rumuz Goncagül (Sıtkı)",
-          "meta": "MasKumpanya · 9 Ocak 2027",
-          "roles": [
-            "Oyuncu (Sıtkı)"
-          ],
-          "date": "2027-01",
-          "upcoming": true,
-          "company": "MasKumpanya",
-          "orgs": [
-            "freelance"
-          ],
-          "categories": [
-            "acting"
-          ],
-          "links": [
-            {
-              "label": "Bilet (Biletinial)",
-              "url": "https://biletinial.com/tr-tr/tiyatro/rumuz-goncagul-tiyatro-oyunu"
-            },
-            {
-              "label": "Instagram @maskumpanya",
-              "url": "https://www.instagram.com/maskumpanya/"
-            }
-          ]
-        },
-        {
           "id": "cosa-ops",
           "title": "COSA OPS",
           "meta": "Cosa Sahne · 2026",

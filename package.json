@@ -12,7 +12,9 @@
     "astro": "astro",
     "cv": "node scripts/cv.mjs",
     "check": "node scripts/check.mjs",
-    "media": "node scripts/media.mjs"
+    "media": "node scripts/media.mjs",
+    "shows:add": "node scripts/shows.mjs add",
+    "shows:sync": "node scripts/shows.mjs sync"
   },
   "dependencies": {
     "astro": "^7.3.8"

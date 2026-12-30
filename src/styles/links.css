@@ -1,0 +1,80 @@
+/* /links page (src/pages/[lang]/links.astro). One column on every screen, like a card; type grows a little on wide screens. */
+.lk { --art: #7a1c2a; --gap: 1.75rem; max-width: 32rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: var(--gap); line-height: 1.4; font-weight: 500; }
+.lk h2 { margin: 0 0 0.6rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); }
+.lk p, .lk ol, .lk ul { margin: 0; }
+.lk ol, .lk ul { padding: 0; list-style: none; }
+.lk :focus-visible { outline-color: var(--art); }
+
+.lk-id { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+.lk-pic { display: block; width: 84px; height: 84px; object-fit: cover; object-position: 50% 22%; background: var(--ink); }
+.lk-id h1 { margin: 0; font-size: 1.9rem; line-height: 1; letter-spacing: -0.04em; }
+.lk-id p { margin-top: 0.4rem; font-size: 0.92rem; color: var(--mute); }
+.lk-id nav { align-self: start; display: flex; }
+.lk-id nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 0.85rem; font-weight: 700; color: var(--mute); text-underline-offset: 4px; }
+.lk-id nav a[aria-current] { color: var(--ink); text-decoration: none; }
+
+/* Stage: the first upcoming show (.next, set by the script) is a dark card, the rest are rows with a stripe in the work's colour. */
+.lk-stage ol { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.lk-stage li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0.25rem 0.7rem 0; background: var(--paper); border-left: 6px solid var(--c); }
+.lk-day { text-align: center; line-height: 1; }
+.lk-day b { display: block; font-size: 1.35rem; letter-spacing: -0.03em; }
+.lk-day b.range { font-size: 1rem; letter-spacing: -0.02em; }
+.lk-day span { font-size: 0.72rem; text-transform: uppercase; color: var(--mute); }
+.lk-what strong { display: block; font-size: 1rem; line-height: 1.2; }
+.lk-meta { font-size: 0.8rem; color: var(--mute); }
+.lk-when:empty { display: none; }
+.lk-when { display: block; font-size: 0.8rem; }
+.lk-role { display: inline-block; margin-right: 0.35rem; padding: 0 0.35rem; border: 1.5px solid currentColor; font-size: 0.7rem; font-weight: 700; color: var(--ink); }
+.lk-role.act { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lk-tix { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--art); text-underline-offset: 4px; }
+.lk-tix.none { font-weight: 500; color: var(--mute); }
+
+.lk-stage li.next { padding: 1rem 0.75rem 1rem 0; background: var(--ink); color: #fff; border-left-width: 8px; }
+.lk-stage li.next .lk-day span { color: rgba(255, 255, 255, 0.8); }
+.lk-stage li.next .lk-when { opacity: 0.8; }
+.lk-stage li.next strong { margin: 0.2rem 0 0.35rem; font-size: 1.45rem; letter-spacing: -0.03em; }
+.lk-stage li.next .lk-meta { color: rgba(255, 255, 255, 0.8); }
+.lk-stage li.next .lk-role { color: #fff; }
+.lk-stage li.next .lk-role.act { background: #fff; border-color: #fff; color: var(--ink); }
+.lk-stage li.next .lk-tix { align-self: end; padding: 0 1rem; background: #fff; color: var(--ink); text-decoration: none; }
+.lk-stage li.next .lk-tix.none { background: none; color: rgba(255, 255, 255, 0.8); padding: 0; }
+.lk-stage li.next .lk-tix:focus-visible { outline-color: #fff; }
+
+.lk-links { display: grid; gap: 0.5rem; }
+.lk-link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 0 1rem; background: #fff; border: 1px solid var(--line); font-weight: 700; text-decoration: none; }
+.lk-link span { font-size: 0.8rem; font-weight: 500; color: var(--mute); text-align: right; }
+.lk-link.primary { background: var(--art); border-color: var(--art); color: #fff; }
+.lk-link.primary span { color: rgba(255, 255, 255, 0.85); }
+.lk-link.primary:focus-visible { outline-color: var(--ink); }
+.lk-social { display: flex; gap: 0.5rem; }
+.lk-social a { flex: 1; display: grid; place-items: center; min-height: 48px; border: 1px solid var(--line); font-size: 0.9rem; text-decoration: none; }
+
+.lk-box { padding: 0.75rem; background: #fff; border: 1px solid var(--line); }
+.lk-month { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+.lk-month b { font-size: 1.05rem; text-transform: capitalize; }
+.lk-month button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.3rem; cursor: pointer; }
+.lk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.lk-grid .dow { padding: 0.2rem 0; font-size: 0.7rem; text-align: center; color: var(--mute); }
+.lk-grid .day { display: flex; flex-direction: column; align-items: center; min-height: 44px; aspect-ratio: 1; padding: 0.35rem 0 0; border: 0; background: none; font-size: 0.88rem; }
+.lk-grid button.day { cursor: pointer; font-weight: 700; }
+.lk-grid .past { color: #8a877f; }
+.lk-grid .past .dot { opacity: 0.45; }
+.lk-grid .today { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.lk-grid .busy, .busy-key { background: repeating-linear-gradient(135deg, var(--stone) 0 3px, transparent 3px 7px); }
+.lk-grid .day[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.lk-grid .day[aria-pressed='true'] .dot { box-shadow: 0 0 0 1.5px #fff; }
+.dots { display: flex; gap: 3px; margin: auto 0 0.4rem; }
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.busy-key { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--line); }
+.lk-info { display: grid; gap: 0.4rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.lk-info p { display: flex; gap: 0.5rem; align-items: baseline; }
+.lk-info a { font-weight: 700; color: var(--art); }
+.lk-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin-top: 0.75rem !important; font-size: 0.78rem; color: var(--mute); }
+.lk-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+@media (min-width: 640px) {
+  .lk { --gap: 2.25rem; padding-top: 3rem; }
+  .lk-pic { width: 96px; height: 96px; }
+  .lk-id h1 { font-size: 2.3rem; }
+  .lk-stage li.next strong { font-size: 1.7rem; }
+}

@@ -1,0 +1,23 @@
+{
+  "colors": {
+    "rumuz-goncagul": "#7a1c2a",
+    "kirik-pot-dogaclama": "#c4532a",
+    "lysistrata-nin-elmasi": "#2f6b4f",
+    "yapay-zamanlar": "#1f3b63",
+    "heybeden-gercekustu-cocuklar": "#6a4c8c",
+    "domuz": "#8f7012",
+    "isc-winter-2027": "#2b7a8c"
+  },
+  "shows": [
+    { "work": "kirik-pot-dogaclama", "date": "2027-01-17", "time": "19:30", "venue": "Fade Stage & Coffee" },
+    { "work": "lysistrata-nin-elmasi", "date": "2027-01-24", "time": "20:00", "venue": "Farabi Sahnesi" },
+    { "work": "isc-winter-2027", "date": "2027-01-28", "until": "2027-01-31", "venue": "Narköy", "info": "https://notiyatro.com/program/isc-winter-2027/" },
+    { "work": "kirik-pot-dogaclama", "date": "2027-02-06", "time": "19:00", "venue": "Fade Stage & Coffee" },
+    { "work": "yapay-zamanlar", "date": "2027-02-20", "time": "20:00", "venue": "Farabi Sahnesi" },
+    { "work": "heybeden-gercekustu-cocuklar", "date": "2027-02-27", "time": "20:00", "venue": "Farabi Sahnesi" }
+  ],
+  "busy": [
+    { "weekday": 2, "from": "2026-12-29", "until": "2027-06-30" },
+    { "weekday": 4, "from": "2026-12-29", "until": "2027-06-30" }
+  ]
+}

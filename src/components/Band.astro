@@ -2,7 +2,8 @@
 import Timeline from './Timeline.astro';
 import { sortItems } from '../lib/sort.js';
 // One content section. Dated items form a timeline, undated ones a compact list below it.
-// Optional on the section: filters (category ids), orgFilters (company ids; both groups apply together), undatedTitle.
+// Optional on the section: filters (category ids), orgFilters (company ids; both groups apply together), undatedTitle,
+// prune (rows carry data-end and the browser removes those that are over; the section hides when none are left).
 const { s, p, t, lang, last } = Astro.props;
 const dated = s.items.filter((i) => i.date);
 const undated = s.items.filter((i) => !i.date);
@@ -15,9 +16,10 @@ const groups = [
   { key: 'org', label: t.filterOrg, names: t.orgs, ids: chips(s.orgFilters, 'orgs') },
 ].filter((g) => g.ids.length > 1);
 ---
-<section class="band" id={`${p}-${s.id}`} data-last={last}>
+<section class="band" id={`${p}-${s.id}`} data-last={last} data-shows={s.prune ? '' : undefined}>
   <div class="wrap">
     <h2>{s.title}</h2>
+    <slot name="top" />
     {groups.length > 0 && (
       <div class="filterbox">
         {groups.map((g) => (
@@ -39,7 +41,7 @@ const groups = [
     {plain.length > 0 && (
       <div class:list={['plain', { compact: timeline }]}>
         {plain.map((i) => (
-          <div class="row" data-cat={(i.categories ?? []).join(' ')} data-org={(i.orgs ?? []).join(' ')}>
+          <div class="row" data-cat={(i.categories ?? []).join(' ')} data-org={(i.orgs ?? []).join(' ')} data-end={i.endDay}>
             <h3>{i.title}</h3>
             {i.meta && <p class="when">{i.meta}</p>}
             {i.roles?.length > 0 && <ul class="roles">{i.roles.map((r) => <li>{r}</li>)}</ul>}

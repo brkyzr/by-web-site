@@ -11,7 +11,8 @@ Kişisel portfolyo / CV web sitesi.
 - Büyük işlerde önce plan çıkar, onay almadan uygulamaya geçme.
 - Herkese açık sayfalara kişisel bilgi (telefon, adres) eklemeden önce sor.
 - Kontroller: `npm run check` ve `npm run build`.
-- Yayınlamadan (main'e push veya `wrangler deploy`) önce sahibinin açık onayını al. Gerçek yayın mekanizması doğrulanmadı.
+- Yayınlamadan önce sahibinin açık onayını al. Yayın: `main`'e push, Cloudflare Workers Builds yayınlar (2026-12-23'te doğrulandı). `wrangler deploy` kullanılmaz: bu makinedeki wrangler girişi başka bir hesaba ait.
+- Gösterim tarihleri: `npm run shows:add` (elle) ve `npm run shows:sync` (Biletinial, No Tiyatro); şema `docs/CONTENT.md`.
 
 ## İş bitince
 - docs/STATUS.md'yi güncelle

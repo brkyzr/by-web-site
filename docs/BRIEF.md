@@ -27,7 +27,7 @@ TR + EN, iki profilde de, dil değiştirme ile (uluslararası başvurular).
 - İçerik güncellemeleri AI ajanlarla yapılacak; kaynak: kullanıcının sağlayacağı CV ve portfolyo dosyaları.
 
 ## Hosting
-- Cloudflare Pages (ücretsiz, kullanıcının hesabı var), GitHub push ile deploy.
+- Cloudflare Workers statik dosyaları (`wrangler.jsonc`, ücretsiz). `main`'e push Cloudflare Workers Builds ile yayınlar; `wrangler deploy` kullanılmaz.
 - Adres: `byazar.mr-brkyzr.workers.dev` (Cloudflare workers.dev adresi; alan adı yok; sonra eklenebilir).
 - Bütçe: şu an sıfır, tüm araçlar ücretsiz olmalı.
 

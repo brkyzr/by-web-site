@@ -7,6 +7,8 @@ import Head from './Head.astro';
 import '../styles/landing.css';
 import '../styles/home.css';
 import { page } from '../lib/asset.js';
+import { showsFor, showDate } from '../lib/showList.js';
+import { upcoming, dayOf } from '../lib/shows.js';
 import ui from '../content/ui.json';
 import analistTr from '../content/analist/tr.json';
 import portrait from '../assets/home/headshot.jpg';
@@ -34,6 +36,8 @@ const jsonLd = {
   description: t.descHome,
   address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
 };
+// every upcoming date is in the page, CSS shows the first; the browser removes dates that pass after the build
+const next = upcoming(showsFor(lang), dayOf(new Date()));
 const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
 ---
 <!doctype html>
@@ -55,6 +59,15 @@ const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
         <h1>Berkay Yazar</h1>
         <div class="h-roles">
           <p class="art">{h.art}</p>
+          {next.length > 0 && (
+            <ul class="h-next" data-shows>
+              {next.map((s) => (
+                <li data-end={s.end}>
+                  <a href={`/${lang}/links/`}><span>{t.linksPage.next}</span> {showDate(lang, s.date, { day: 'numeric', month: 'short' })} · {s.title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
           <p class="ba">{h.analyst}</p>
         </div>
       </div>
@@ -89,5 +102,9 @@ const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
         <ul>{contact.map((c) => <li><a href={c.url} rel="noopener">{c.label}</a></li>)}</ul>
       </section>
     </main>
+    <script>
+      import { prune } from '../lib/shows.js';
+      document.addEventListener('astro:page-load', prune); // this page uses the client router
+    </script>
   </body>
 </html>

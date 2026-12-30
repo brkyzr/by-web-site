@@ -88,6 +88,32 @@
       "gri-sehir-tiyatrosu": "Gri Şehir Tiyatrosu",
       "freelance": "Freelance",
       "independent": "Bağımsız Projeler"
+    },
+    "linksPage": {
+      "title": "Bağlantılar",
+      "desc": "Berkay Yazar: güncel gösterimler, bilet bağlantıları, CV ve iletişim.",
+      "stage": "Sahnede",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "inDays": "{n} gün sonra",
+      "tickets": "Bilet",
+      "soon": "Bilet yakında",
+      "tech": "Teknik",
+      "calendar": "Takvim",
+      "prevMonth": "Önceki ay",
+      "nextMonth": "Sonraki ay",
+      "show": "Gösterim",
+      "busy": "Dolu gün",
+      "links": "Bağlantılar",
+      "site": "Web sitesi",
+      "siteDesc": "Portfolyo ve projeler",
+      "cv": "CV",
+      "portfolio": "Dijital portfolyo",
+      "pdf": "PDF, İngilizce",
+      "info": "Detay",
+      "next": "Sıradaki",
+      "dates": "Yaklaşan tarihler",
+      "all": "Tüm tarihler ve takvim"
     }
   },
   "en": {
@@ -179,6 +205,32 @@
       "gri-sehir-tiyatrosu": "Gri Şehir Tiyatrosu",
       "freelance": "Freelance",
       "independent": "Independent Projects"
+    },
+    "linksPage": {
+      "title": "Links",
+      "desc": "Berkay Yazar: upcoming shows, tickets, CV and contact.",
+      "stage": "On stage",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "In {n} days",
+      "tickets": "Tickets",
+      "soon": "Tickets soon",
+      "tech": "Technical",
+      "calendar": "Calendar",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "show": "Show",
+      "busy": "Busy",
+      "links": "Links",
+      "site": "Website",
+      "siteDesc": "Portfolio and projects",
+      "cv": "CV",
+      "portfolio": "Digital portfolio",
+      "pdf": "PDF",
+      "info": "Details",
+      "next": "Next",
+      "dates": "Upcoming dates",
+      "all": "All dates and calendar"
     }
   }
 }

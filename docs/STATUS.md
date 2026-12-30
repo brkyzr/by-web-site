@@ -5,7 +5,7 @@
 - Aşama 3 bitti: GitHub `brkyzr/by-web-site` (public), canlı: https://byazar.mr-brkyzr.workers.dev/tr/ (push ile deploy).
 - Aşama 4 başladı: 4 JSON (sanat/analist × tr/en) gerçek içerikle dolduruldu (kaynak: kaynak/ klasörü, gitignore'da). E-posta, telefon, referanslar, doğum tarihi YAYINLANMADI. LinkedIn erişilemedi (HTTP 999), PDF export bekleniyor.
 - Sıradaki: e-posta kararı, görseller (portfolyo PDF'inden), tasarım, eski sıra: Aşama 4 (gerçek içerik, kullanıcının CV'leri), Aşama 5 (PDF export).
-- Tasarım şimdilik minimal (tek CSS bloğu, `src/layouts/Base.astro`).
+- Tasarım şimdilik minimal (tek CSS bloğu, `src/layouts/Base.astro`). (Eski: bu dosya artık yok; stiller `src/styles/` altında.)
 
 ## İçerik nerede
 `src/content/{sanat,analist}/{tr,en}.json` (ad, unvan, hakkında, bölümler/maddeler). UI metinleri: `src/content/ui.json`.
@@ -119,3 +119,24 @@
 - CV ve portfolyo PDF'leri değişmedi. noindex ve robots.txt aynı.
 - **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu.
 - Sıradaki: medya izinleri, dummy verili COSA OPS ve gişe ekranları, V03.4 belge revizyonları.
+
+## Link Hub `/links` (2026-12-30, `links` dalı, yayınlanmadı)
+- Yeni sayfa `/{tr,en}/links/` (`src/pages/[lang]/links.astro`, `src/styles/links.css`); `/links` → `/tr/links/` (`public/_redirects`). Instagram biyografisi ve QR için: Sahnede (sıradaki gösterim koyu kart, sonra liste), bağlantılar (site, Editorial CV, portfolyo, Instagram, e-posta), küçük takvim (oyun renginde noktalar, "dolu gün" taraması, güne dokununca o günün gösterimleri). Tek sütun, telefon öncelikli.
+- Veri: `src/content/shows.json` + `src/lib/shows.js` (şema `docs/CONTENT.md`). Şimdilik tek gerçek kayıt: Rumuz Goncagül (Sıtkı), 9 Ocak 2027 (saat ve mekân yok). Paylaşım önizlemesi için `Head.astro`'ya isteğe bağlı `image` (og:image) eklendi; yalnızca bu sayfa kullanıyor.
+- Kontroller: `npm run check` (yeni kurallar bozuk veriyle denendi, altı hatayı da yakaladı), `npm run build`. Örnek verili build'de 360/390/1100 px, TR/EN, güne tıklama, geçen gösterimin gizlenmesi ve gösterim yokken bölümlerin kaybolması (tarih Mart 2027'ye alınarak) görüldü. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu, Cloudflare'de `_redirects` kuralı, Instagram/WhatsApp önizlemesi.
+- Aynı gün devamı: Lysistrata'nın Elması 24 Ocak 20:00 Farabi Sahnesi (Biletinial etkinlik verisinden) ve ISC Winter Edition (II) 28–31 Ocak, Narköy (`until` + `info`, No Tiyatro sayfasından) eklendi. Salı ve Perşembe "dolu gün" (29 Aralık 2026–30 Haziran 2027; bitiş varsayım).
+- Sanat profili Güncel Sahne bölümünün başında elle kaydırılan tarih şeridi (`ShowStrip.astro`, Band'a `top` slotu). Ana sayfada "Tiyatrocu…" satırının altında tek satır "Sıradaki" bağlantısı (`/links`'e gider); ana sayfa ızgarası değişmedi. Geçen tarihleri üç yerde de tarayıcı siler (`prune`, `src/lib/shows.js`).
+- Kontroller: check ve build temiz; 390 ve 1280 px'te ana sayfa, şerit ve `/links` (takvim, dolu günler, çok günlü etkinlik) görüldü.
+- Bilet sitelerinden tarih çekme denendi: Biletinial etkinlik sayfasında schema.org Event verisi var (Lysistrata), satışta olmayan oyunlarda yok ("Çok Yakında"); Bubilet otomatik isteğe 403 veriyor; No Tiyatro'da Event verisi var. Otomatik çekme yapılmadı.
+- Bilinen tekrar: Güncel Sahne kayıtlarındaki bilet bağlantıları maddelerde kalıyor (şerit ve Link Hub da oradan okuyor). Yaklaşan bölümü (`upcoming`) hâlâ yalnızca bayrağa bakıyor; tarihi geçen kayıt ay sonuna kadar görünür.
+
+## Link Hub ikinci tur ve site düzeltmeleri (2026-12-30, `links` dalı, yayınlanmadı)
+- Gösterimler: Kırık Pot 17 Ocak 19:30 ve 6 Şubat 19:00 (Fade Stage & Coffee), Lysistrata 24 Ocak, ISC 28–31 Ocak, Yapay Zamanlar 20 Şubat 20:00 ve Heybeden Gerçeküstü Çocuklar 27 Şubat 20:00 (Farabi Sahnesi). 9 Ocak Rumuz Goncagül (Sıtkı) iptal: kayıt `sanat/{tr,en}.json` ve `shows.json`'dan çıkarıldı. Lysistrata Aksi Tiyatro olarak kalıyor (Biletinial organizatörü MasKumpanya yazıyor).
+- `/links`'e Cosa Sahne (cosasahne.com) bağlantısı.
+- Betikler: `npm run shows:add`, `npm run shows:sync` (`scripts/shows.mjs`). Elle ekleme ve hata durumları; sync canlı sitelerde denendi (silinen Lysistrata satırını Biletinial'den aynen geri ekledi; ISC eşleşti; Domuz ve Rumuz'da veri yok). Ayrıştırıcı ve `lastDay` için `npm run check` içinde öz-denetim.
+- Düzeltilen sorunlar: Yaklaşan bölümü tarihi geçince görünmüyor (build dışarıda bırakır, tarayıcı arada geçenleri siler, bölüm ve menü bağlantısı da gizlenir); bütün sayfalarda og:image (600 px kare portre, `Head.astro`); TR/EN dış bağlantıları aynı olmak zorunda (`npm run check`); AGENTS, BRIEF, PRODUCT ve STATUS'taki eski bilgiler düzeltildi; birleşmiş `v03` ve `agents-checks-publish-rule` yerel dalları silindi.
+- by-dev kopyası: https://byazar.by-dev.workers.dev/tr/ 2026-12-30'da 404 döndü; panelden silindiği teyit edilmedi.
+- Açık bırakılan: noindex/robots (arama motorlarına açma kararı sahibinde), analist EN PDF'teki "Turkey".
+
+## Yayın (2026-12-30)
+- `links` dalı (Link Hub, tarih şeridi, Sıradaki satırı, gösterim betikleri, site düzeltmeleri) sahibinin onayıyla `main`'e alındı. Push sahibinin terminalinden (bu oturumda SSH anahtarı erişilemedi); canlı kontrol push sonrası.

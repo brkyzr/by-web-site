@@ -3,6 +3,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { sortItems } from '../src/lib/sort.js';
+import { busyDays, upcoming, realDate, dayOf, lastDay } from '../src/lib/shows.js';
+import { eventsIn, format } from './shows.mjs';
 import sharp from 'sharp'; // shortcut: comes in with astro, not package.json; add it there if npm stops installing it
 
 const errors = [];
@@ -46,8 +48,8 @@ for (const p of ['sanat', 'analist']) {
     const b = e.items.map((i) => i.id).join();
     if (a !== b) errors.push(`${p}/${s.id}: item ids differ between tr and en`);
     // everything that drives order and filters must be the same in both languages
-    const data = (i) => JSON.stringify([i?.date, i?.end, i?.ongoing, i?.upcoming, i?.orgs, i?.categories, i?.roles?.length, i?.links?.length]);
-    s.items.forEach((i, k) => { if (data(i) !== data(e.items[k])) errors.push(`${p}/${s.id}/${i.id ?? i.title}: dates, status, orgs, categories or number of roles/links differ between tr and en`); });
+    const data = (i) => JSON.stringify([i?.date, i?.end, i?.ongoing, i?.upcoming, i?.orgs, i?.categories, i?.roles?.length, i?.links?.map((x) => (x.url.startsWith('/') ? 'local' : x.url))]); // outside links (tickets) must match
+    s.items.forEach((i, k) => { if (data(i) !== data(e.items[k])) errors.push(`${p}/${s.id}/${i.id ?? i.title}: dates, status, orgs, categories, number of roles or links (outside URLs) differ between tr and en`); });
     if (JSON.stringify([s.filters, s.orgFilters, s.layout]) !== JSON.stringify([e.filters, e.orgFilters, e.layout])) errors.push(`${p}/${s.id}: filters or layout differ between tr and en`);
   });
 }
@@ -99,6 +101,36 @@ for (const c of picked) {
   if (c.src && !both(c.alt)) errors.push(`curation/${c.id}: alt needs tr and en`);
   if (c.src && !existsSync(`src/assets/works/${c.id}/${c.src}`)) errors.push(`curation/${c.id}: no file src/assets/works/${c.id}/${c.src}`);
 }
+
+// shows.json (the /links page): each show is a sanat work with a colour, a real date, an optional HH:MM time and https ticket; busy entries are dates or weekly rules
+const shows = load('src/content/shows.json');
+const todayIso = dayOf(new Date());
+for (const s of shows.shows) {
+  const where = `shows/${s.work}/${s.date}`;
+  if (!artIds.has(s.work)) errors.push(`${where}: no item with this id in sanat`);
+  if (!/^#[0-9a-f]{6}$/i.test(shows.colors[s.work] ?? '')) errors.push(`${where}: no #rrggbb colour for ${s.work} in shows.json colors`);
+  if (!realDate(s.date)) errors.push(`${where}: date must be YYYY-MM-DD`);
+  if (s.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time)) errors.push(`${where}: time must be HH:MM`);
+  for (const k of ['ticket', 'info']) if (s[k] && !s[k].startsWith('https://')) errors.push(`${where}: ${k} must be an https link`);
+  if (s.until && !(realDate(s.until) && s.until > s.date)) errors.push(`${where}: until must be a YYYY-MM-DD day after date`);
+  if (realDate(s.date) && (s.until ?? s.date) < todayIso) warnings.add(`${where}: has passed, remove it from shows.json`);
+}
+for (const b of shows.busy) {
+  const ok = b.date ? realDate(b.date) : Number.isInteger(b.weekday) && b.weekday >= 1 && b.weekday <= 7 && realDate(b.from) && realDate(b.until) && b.from <= b.until;
+  if (!ok) errors.push(`shows/busy: bad entry ${JSON.stringify(b)} (use { "date" } or { "weekday": 1-7, "from", "until" })`);
+}
+// 1 Jan 2027 is a Friday, so the Wednesdays are the 6th and 13th
+assert.deepEqual(busyDays([{ date: '2027-01-07' }, { weekday: 3, from: '2027-01-01', until: '2027-01-14' }, { date: '2027-01-06' }]), ['2027-01-06', '2027-01-07', '2027-01-13']);
+assert.deepEqual(upcoming([{ date: '2027-01-09', time: '20:30' }, { date: '2027-01-08' }, { date: '2027-01-09', time: '15:00' }, { date: '2027-01-10' }, { date: '2027-01-07', until: '2027-01-09' }], '2027-01-09').map((s) => s.time ?? s.date), ['2027-01-07', '15:00', '20:30', '2027-01-10']);
+assert.equal(realDate('2027-02-30'), false);
+assert.deepEqual([lastDay('2027-02'), lastDay('2028-02'), lastDay('2027')], ['2027-02-28', '2028-02-29', '2027-12-31']);
+// shows:sync reads schema.org Events: a single one, a list or an @graph; same-day endDate is no range; cancelled ones are skipped
+const ld = (x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`;
+assert.deepEqual(eventsIn(ld({ '@type': 'TheaterEvent', startDate: '2027-01-24T20:00:00+03:00', endDate: '2027-01-24T21:10:00+03:00', location: { name: ' Farabi Sahnesi' } })
+  + ld([{ '@type': 'Event', startDate: '2027-01-28', endDate: '2027-01-31' }, { '@type': 'Event', startDate: '2027-02-01T19:00', eventStatus: 'https://schema.org/EventCancelled' }])
+  + ld({ '@graph': [{ '@type': 'Organization' }, { '@type': 'Event', startDate: '2027-03-01T18:30:00' }] }) + '<script type="application/ld+json">{oops</script>'),
+  [{ date: '2027-01-24', time: '20:00', venue: 'Farabi Sahnesi' }, { date: '2027-01-28', until: '2027-01-31' }, { date: '2027-03-01', time: '18:30' }]);
+assert.deepEqual(JSON.parse(format(shows)).shows.length, shows.shows.length);
 
 // the shared order: upcoming nearest first, ongoing, finished by end date, year-only after known months, undated last
 assert.deepEqual(sortItems([
