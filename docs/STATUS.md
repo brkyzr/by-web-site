@@ -139,4 +139,5 @@
 - Açık bırakılan: noindex/robots (arama motorlarına açma kararı sahibinde), analist EN PDF'teki "Turkey".
 
 ## Yayın (2026-12-30)
-- `links` dalı (Link Hub, tarih şeridi, Sıradaki satırı, gösterim betikleri, site düzeltmeleri) sahibinin onayıyla `main`'e alındı. Push sahibinin terminalinden (bu oturumda SSH anahtarı erişilemedi); canlı kontrol push sonrası.
+- `links` dalı (Link Hub, tarih şeridi, Sıradaki satırı, gösterim betikleri, site düzeltmeleri) sahibinin onayıyla `main`'e alındı. Push sahibinin terminalinden (`092cd40`; bu oturumda SSH anahtarı erişilemedi).
+- Canlı kontrol (push'tan ~1 dk sonra): `/links` → 302 `/tr/links/`; `/{tr,en}/links/`, ana sayfa, sanat ve analist sayfaları 200; yeni gösterimler, Cosa Sahne bağlantısı, tarih şeridi ve Sıradaki satırı yayında; og:image bütün sayfalarda ve görsel açılıyor (image/jpeg); sitemap'te `links/`; iptal edilen Sıtkı kaydı yok. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu, Instagram/WhatsApp önizleme kartı.
