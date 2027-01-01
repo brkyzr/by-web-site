@@ -1,0 +1,29 @@
+---
+// "Back to top" button: fixed in the corner, shown once the reader is a screen down the page.
+const { label } = Astro.props;
+---
+<a class="to-top" href="#content" aria-label={label} data-to-top hidden>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88V14M20 44l30-30 30 30" /></svg>
+</a>
+<style is:global>
+  .to-top { position: fixed; right: clamp(0.75rem, 3vw, 1.5rem); bottom: clamp(0.75rem, 3vw, 1.5rem); z-index: 30; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); opacity: 0; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s; }
+  .to-top.on { opacity: 1; transform: none; }
+  .to-top:hover { background: var(--accent); }
+  .to-top:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+</style>
+<script>
+  const btn = document.querySelector<HTMLAnchorElement>('[data-to-top]');
+  if (btn) {
+    btn.hidden = false;
+    const show = () => btn.classList.toggle('on', scrollY > innerHeight);
+    addEventListener('scroll', show, { passive: true });
+    show();
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      (document.querySelector('main') as HTMLElement | null)?.focus({ preventScroll: true });
+    });
+  }
+</script>

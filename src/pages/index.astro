@@ -1,3 +1,20 @@
 ---
-return Astro.redirect('/tr/');
+// "/" sends visitors to the Turkish home page. On Cloudflare, public/_redirects answers first with a real 302;
+// this page is the fallback (and what `npm run dev` shows): a proper document instead of Astro's bare redirect stub.
+const target = '/tr/';
 ---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Berkay Yazar</title>
+  </head>
+  <body>
+    <p><a href={target}>Berkay Yazar</a> · <a href="/en/" lang="en">English</a></p>
+  </body>
+</html>

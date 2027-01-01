@@ -13,7 +13,7 @@
     { "work": "lysistrata-nin-elmasi", "date": "2027-01-24", "time": "20:00", "venue": "Farabi Sahnesi" },
     { "work": "isc-winter-2027", "date": "2027-01-28", "until": "2027-01-31", "venue": "Narköy", "info": "https://notiyatro.com/program/isc-winter-2027/" },
     { "work": "kirik-pot-dogaclama", "date": "2027-02-06", "time": "19:00", "venue": "Fade Stage & Coffee" },
-    { "work": "yapay-zamanlar", "date": "2027-02-20", "time": "20:00", "venue": "Farabi Sahnesi" },
+    { "work": "yapay-zamanlar", "date": "2027-02-20", "time": "20:00", "venue": "Farabi Sahnesi", "ticket": false },
     { "work": "heybeden-gercekustu-cocuklar", "date": "2027-02-27", "time": "20:00", "venue": "Farabi Sahnesi" }
   ],
   "busy": [

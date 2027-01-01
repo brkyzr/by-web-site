@@ -1,0 +1,231 @@
+---
+// Theatre profile (/{lang}/sanat/). Content: sanat/{tr,en}.json, curation.json, shows.json; grouped into six sections:
+//   Selected (hand-scrolled rail) · On stage (ongoing + upcoming, dates and tickets live on /links) · All credits (+ companies, technical practice)
+//   · Workshops and training (the training list shows as many rows as the workshop list, the rest folds) · Skills · CV and contact.
+import { Picture } from 'astro:assets';
+import Shell from './Shell.astro';
+import Band from '../Band.astro';
+import ui from '../../content/ui.json';
+import tr from '../../content/sanat/tr.json';
+import en from '../../content/sanat/en.json';
+import curation from '../../content/curation.json';
+import { cover, page } from '../../lib/asset.js';
+import { showsFor, showDate } from '../../lib/showList.js';
+import { upcoming as nextShows, dayOf, lastDay } from '../../lib/shows.js';
+import { sortItems, years } from '../../lib/sort.js';
+import portrait from '../../assets/home/sahne-portre.jpg';
+import showData from '../../content/shows.json';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const d = lang === 'tr' ? tr : en;
+const L = {
+  tr: { crumb: 'Ana sayfa', now: 'Sahnede', nowIntro: 'Şu an sahnede olduğum ve yakında başlayacak işler. Tarihler, saatler ve biletler tek yerde:', dates: 'Tüm tarihler ve biletler', next: 'Sıradaki', teaching: 'Atölyeler ve Eğitimler', teachingNav: 'Atölyeler', led: 'Yürüttüğüm atölyeler ve saha çalışmaları', took: 'Aldığım eğitimler', more: (n) => `${n} eğitim daha`, companies: 'Topluluklar', skillsNav: 'Beceriler', contact: 'CV ve İletişim', contactNav: 'İletişim', docs: 'Belgeler', reach: 'İletişim', prev: 'Önceki', nextBtn: 'Sonraki', page: 'Proje sayfası', alt: 'Berkay Yazar, lacivert sahne perdesi önünde siyah tişörtle, yana bakıp gülümsüyor.', toNow: 'Sahnede', onPage: 'Bu sayfada' },
+  en: { crumb: 'Home', now: 'On Stage', nowIntro: 'Work I am performing in now and work starting soon. Dates, times and tickets are kept in one place:', dates: 'All dates and tickets', next: 'Next', teaching: 'Workshops and Training', teachingNav: 'Workshops', led: 'Workshops and field work I led', took: 'Training I took', more: (n) => `${n} more`, companies: 'Companies', skillsNav: 'Skills', contact: 'CV and Contact', contactNav: 'Contact', docs: 'Documents', reach: 'Contact', prev: 'Previous', nextBtn: 'Next', page: 'Project page', alt: 'Berkay Yazar in a black T-shirt in front of a dark blue stage curtain, smiling with a sideways look.', toNow: 'On Stage', onPage: 'On this page' },
+}[lang];
+
+const sec = (id) => d.sections.find((s) => s.id === id);
+const works = sec('works');
+const art = d.sections.flatMap((s) => s.items);
+const today = dayOf(new Date());
+const shows = nextShows(showsFor(lang), today);
+const firstShow = new Map();
+for (const s of shows) if (!firstShow.has(s.work)) firstShow.set(s.work, s);
+const lastShow = new Map();
+for (const s of showsFor(lang)) if (s.end > (lastShow.get(s.work) ?? '')) lastShow.set(s.work, s.end);
+const noTickets = (i) => (i.links ? { ...i, links: i.links.filter((l) => !/^(Bilet|Tickets)\b/.test(l.label)) } : i); // tickets live on /links
+const outside = (i) => i.links?.find((l) => l.url.includes('notiyatro.com'));
+const internal = (i) => (i.links ?? []).filter((l) => l.url.startsWith('/'));
+const target = (i) => page(i.id, lang) ?? internal(i)[0]?.url;
+const ticket = (i) => i.links?.find((l) => /^(Bilet|Tickets)\b/.test(l.label));
+// On stage card: the next show's ticket (or info) link under its date, named as on the work ("Bilet (Biletinial)"); no show: the work's ticket link
+const cardLink = (i) => {
+  const s = firstShow.get(i.id);
+  if (!s) return ticket(i);
+  return s.link ? { url: s.link, label: i.links?.find((l) => l.url === s.link)?.label ?? s.linkLabel } : null;
+};
+// all credits: each row links to its page (plays have a standard page now) unless it already does
+const withPage = (i) => (page(i.id, lang) && !i.links?.some((l) => l.url === page(i.id, lang)) ? { ...i, links: [{ label: t.playPage, url: page(i.id, lang) }, ...(i.links ?? [])] } : i);
+
+const selected = curation.selected.map((c) => ({ ...art.find((i) => i.id === c.id), tags: c.tags, c: cover(c.id, lang) }));
+const upcomingItems = art.filter((i) => i.upcoming).map((i) => ({ ...i, endDay: lastShow.get(i.id) ?? lastDay(i.date) })).filter((i) => i.endDay >= today);
+const now = [...works.items.filter((i) => i.ongoing), ...upcomingItems];
+const training = sortItems(sec('training').items);
+const led = sortItems(sec('facilitation').items);
+const FOLD = led.length; // both columns show as many rows; the rest of the training list opens on demand
+const cv = '/cv/berkay-yazar-cv-editorial.pdf';
+const contactLinks = sec('contact').items[0].links ?? [];
+const sections = [
+  { id: 'v-selected', nav: works.nav ?? works.title },
+  { id: 'v-now', nav: L.now },
+  { id: 'v-works', nav: t.allWorksNav },
+  { id: 'v-teaching', nav: L.teachingNav },
+  { id: 'v-skills', nav: L.skillsNav },
+  { id: 'v-contact', nav: L.contactNav },
+];
+const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
+---
+<Shell lang={lang} mode="sanat" title={`Berkay Yazar · ${d.title}`} description={t.descSanat} sections={sections}>
+  <section class="v-hero" aria-labelledby="v-name">
+    <div class="v-id">
+      <p class="v-crumb"><a href={`/${lang}/`}>{L.crumb}</a> <span aria-hidden="true">›</span> {t.sanat}</p>
+      <h1 id="v-name">{d.name}</h1>
+      <p class="v-role">{d.title}</p>
+      <p class="v-about">{d.about}</p>
+      {shows[0] && (
+        <div class="v-next-row">
+          <ul class="v-next" data-shows>
+            {shows.map((s) => <li data-end={s.end}><a href={`/${lang}/links/`}><span>{L.next}</span> {showDate(lang, s.date, { day: 'numeric', month: 'short' })} · {s.title}</a></li>)}
+          </ul>
+          <a class="v-pill" href="#v-now">{L.toNow} ↓</a>
+        </div>
+      )}
+      <p class="v-actions"><a class="v-btn" href={cv} download>{t.cv}</a><a href="#v-contact">{L.reach}</a></p>
+      <nav class="v-jump" aria-label={L.onPage}>
+        <ul>{sections.filter((x) => x.id !== 'v-contact').map((x) => <li><a href={`#${x.id}`}>{x.nav}</a></li>)}</ul>
+      </nav>
+    </div>
+    <Picture class="v-hero-img" pictureAttributes={{ class: 'v-hero-pic inset' }} src={portrait} alt={L.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 759px) 100vw, 36vw" loading="eager" fetchpriority="high" />
+  </section>
+
+  <section id="v-selected" class="v-band" aria-labelledby="h-selected">
+    <div class="wrap" data-rail>
+      <div class="v-head">
+        <h2 id="h-selected">{works.title}</h2>
+        <div class="v-rail-nav">
+          <button type="button" class="v-rail-btn" aria-label={L.prev}><svg viewBox="0 0 100 100" aria-hidden="true" style="transform:scaleX(-1)" set:html={arrow} /></button>
+          <button type="button" class="v-rail-btn" aria-label={L.nextBtn}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></button>
+        </div>
+      </div>
+      <ol class="v-rail" tabindex="0" aria-label={works.title}>
+        {selected.map((i) => (
+          <li class:list={['v-card', { text: !i.c }]}>
+            {i.c && <Picture src={i.c.img} alt={i.c.alt} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 699px) 82vw, 380px" quality={i.c.quality} style={i.c.pos && `object-position:${i.c.pos}`} pictureAttributes={{ class: 'v-card-pic' }} />}
+            <div class="v-card-body">
+              <p class="v-tag">{i.tags.map((x) => t.cats[x]).join(' · ')}</p>
+              <h3>{i.title}</h3>
+              <p class="when">{i.meta}</p>
+              {!i.c && i.text && <p class="v-card-text">{i.text}</p>}
+              {target(i) && <a class="v-go" href={target(i)}><span>{L.page}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="v-now" class="v-band alt" aria-labelledby="h-now">
+    <div class="wrap">
+      <h2 id="h-now">{L.now}</h2>
+      <p class="v-lead">{L.nowIntro} <a href={`/${lang}/links/`}>{L.dates} →</a></p>
+      <ul class="v-now">
+        {now.map((i) => (
+          <li data-end={i.endDay} style={showData.colors[i.id] && `--c:${showData.colors[i.id]}`}>
+            <h3>{target(i) ? <a href={target(i)}>{i.title}</a> : i.title}</h3>
+            <p class="when">{i.meta}</p>
+            {i.roles?.length > 0 && <p class="v-roles">{i.roles.join(' · ')}</p>}
+            {i.phases?.map((ph) => <p class="v-phase"><span class="when">{ph.when}</span>{ph.roles.join(' · ')}</p>)}
+            {(firstShow.get(i.id) || cardLink(i)) && (
+              <div class="v-when-next">
+                {firstShow.get(i.id) && <p data-end={firstShow.get(i.id).end}>{L.next}: {showDate(lang, firstShow.get(i.id).date, { day: 'numeric', month: 'long' })}</p>}
+                {cardLink(i) ? <a href={cardLink(i).url} rel="noopener">{cardLink(i).label} ↗</a> : <span class="v-soon">{t.linksPage.soon}</span>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Band s={{ ...works, id: 'works', title: t.allWorks, items: works.items.map(noTickets).map(withPage) }} p="v" t={t} lang={lang} last={false}>
+    <div slot="top" class="v-companies">
+      <h3 class="v-sub">{L.companies}</h3>
+      <ul>
+        {sec('companies').items.map((c) => (
+          <li>
+            <h4>{target(c) ? <a href={target(c)}>{c.title}</a> : c.title}</h4>
+            <p class="when">{c.meta}</p>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+      {sec('production').items.map((p) => (
+        <div class="v-practice">
+          <h4>{p.title}</h4>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </Band>
+
+  <section id="v-teaching" class="v-band alt" aria-labelledby="h-teaching">
+    <div class="wrap">
+      <h2 id="h-teaching">{L.teaching}</h2>
+      <div class="v-two">
+        <div>
+          <h3 class="v-sub">{L.led}</h3>
+          <ul class="v-rows">
+            {led.map((i) => (
+              <li>
+                <span class="yr">{i.date ? years(i) : ''}</span>
+                <span><strong>{target(i) ? <a href={target(i)}>{i.title}</a> : i.title}</strong><span class="when">{i.meta}</span>{outside(i) && <a class="v-out" href={outside(i).url} rel="noopener">{outside(i).label} ↗</a>}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="v-sub">{L.took}</h3>
+          <ul class="v-rows">
+            {training.slice(0, FOLD).map((i) => <li><span class="yr">{i.date ? years(i) : ''}</span><span><strong>{i.title}</strong><span class="when">{i.meta}</span>{outside(i) && <a class="v-out" href={outside(i).url} rel="noopener">{outside(i).label} ↗</a>}</span></li>)}
+          </ul>
+          {training.length > FOLD && (
+            <details class="v-more">
+              <summary>{L.more(training.length - FOLD)}</summary>
+              <ul class="v-rows">
+                {training.slice(FOLD).map((i) => <li><span class="yr">{i.date ? years(i) : ''}</span><span><strong>{i.title}</strong><span class="when">{i.meta}</span>{outside(i) && <a class="v-out" href={outside(i).url} rel="noopener">{outside(i).label} ↗</a>}</span></li>)}
+              </ul>
+            </details>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-skills" class="v-band" aria-labelledby="h-skills">
+    <div class="wrap">
+      <h2 id="h-skills">{sec('skills').title}</h2>
+      <ul class="v-skills">
+        {sec('skills').items.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            {s.text && <p>{s.text}</p>}
+            {s.practice && <p><span class="v-k">{t.practice}</span> {s.practice}</p>}
+            {s.training && <p><span class="v-k">{t.trainingLabel}</span> {s.training}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="v-contact" class="v-band dark" aria-labelledby="h-contact">
+    <div class="wrap v-two">
+      <div>
+        <h2 id="h-contact">{L.contact}</h2>
+        <ul class="v-docs">
+          {sec('documents').items.map((x) => (
+            <li>
+              <strong>{x.title}</strong><span class="when">{x.meta}</span>
+              <span class="links">{x.links.map((l) => <a href={l.url}>{l.label}</a>)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="v-sub">{L.reach}</h3>
+        <p class="when">{sec('contact').items[0].title}</p>
+        <ul class="v-reach">{contactLinks.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}</ul>
+        <p><a class="v-btn light" href={cv} download>{t.cv}</a></p>
+      </div>
+    </div>
+  </section>
+</Shell>

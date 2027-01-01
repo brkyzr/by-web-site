@@ -5,6 +5,7 @@ import { Picture } from 'astro:assets';
 import Head from '../../components/Head.astro';
 import '../../styles/landing.css';
 import '../../styles/links.css';
+import ToTop from '../../components/ToTop.astro';
 import ui from '../../content/ui.json';
 import portrait from '../../assets/home/headshot.jpg';
 import { upcoming, busyDays, dayOf } from '../../lib/shows.js';
@@ -20,9 +21,11 @@ const fmt = (d, o) => showDate(lang, d, o);
 const legend = [...new Map(list.map((s) => [s.title, s.color]))];
 const links = [
   { label: l.site, desc: l.siteDesc, url: `/${lang}/`, primary: true },
-  { label: l.cv, desc: l.pdf, url: '/cv/berkay-yazar-cv-editorial.pdf' },
-  { label: l.portfolio, desc: l.pdf, url: '/docs/berkay-yazar-digital-portfolio.pdf' },
   { label: 'Cosa Sahne', desc: 'cosasahne.com', url: 'https://cosasahne.com/' },
+];
+const docs = [
+  { label: l.cv, url: '/cv/berkay-yazar-cv-editorial.pdf' },
+  { label: l.portfolio, url: '/docs/berkay-yazar-digital-portfolio.pdf' },
 ];
 const social = [
   { label: 'Instagram', url: 'https://www.instagram.com/brkyzr/' },
@@ -64,7 +67,7 @@ const social = [
                   <strong>{s.title}</strong>
                   <span class="lk-meta">
                     <span class={s.act ? 'lk-role act' : 'lk-role'}>{s.role}</span>
-                    {[...new Set([!s.until && fmt(s.date, { weekday: 'short' }), s.time, s.venue, s.team].filter(Boolean))].join(' · ')}
+                    {[...new Set([!s.until && fmt(s.date, { weekday: 'short' }), s.time, s.venue, s.team].filter(Boolean))].join('\u00a0· ')}
                   </span>
                 </div>
                 {s.link
@@ -79,6 +82,7 @@ const social = [
       <section class="lk-links" aria-labelledby="links-h">
         <h2 id="links-h" class="sr">{l.links}</h2>
         {links.map((x) => <a class={x.primary ? 'lk-link primary' : 'lk-link'} href={x.url}>{x.label}<span>{x.desc}</span></a>)}
+        <div class="lk-social">{docs.map((x) => <a href={x.url}>{x.label}<span>{l.pdf}</span></a>)}</div>
         <div class="lk-social">{social.map((x) => <a href={x.url} rel="noopener">{x.label}</a>)}</div>
       </section>
 
@@ -102,6 +106,7 @@ const social = [
       )}
     </main>
     <script type="application/json" id="lk-data" set:html={JSON.stringify({ shows, busy: busyDays(busy), t: l })} />
+    <ToTop label={t.toTop} />
   </body>
 </html>
 

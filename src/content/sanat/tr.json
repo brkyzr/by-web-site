@@ -1,6 +1,6 @@
 {
   "name": "Berkay Yazar",
-  "title": "Tiyatrocu — Oyunculuk, Yapım ve Teknik Tiyatro",
+  "title": "Tiyatrocu - Oyunculuk, Yapım ve Teknik Tiyatro",
   "about": "Oyunculuk, topluluk temelli üretim, prodüksiyon, teknik tiyatro ve eğitmenlik alanlarında çalışan bağımsız bir tiyatrocuyum. Gri Şehir Tiyatrosu ve Sisifos Sanat'ın kurucu ortaklarındanım; şu anda Cosa Sahne ile çalışıyorum. Kısıtlı imkânlarla çalışmak, performansı onu mümkün kılan pratik emekle birlikte düşünmemi sağladı.",
   "sections": [
     {
@@ -131,7 +131,7 @@
             "acting",
             "production"
           ],
-          "title": "Godot'yu Beklerken'i Beklerken (Ester)",
+          "title": "Godot'yu Beklerken'i Beklerken",
           "meta": "Sisifos Sanat, 2025–Şubat 2026",
           "roles": [
             "Oyuncu (Ester)",
@@ -196,27 +196,32 @@
               ]
             },
             {
-              "id": "character",
-              "title": "Karakter Araştırması: Ester",
-              "text": [
-                "Dave Hanson'ın oyununu ilk okuduğumda beni en çok Ester çekti. Kendini usta bir oyuncu olarak görüyor, ama sahne arkasında oynama fırsatı bekliyor.",
-                "Bu gösterişin arkasında hayal kırıklığı ve hayatında gerçekleşmemiş olanların farkındalığı var."
-              ]
-            },
-            {
-              "id": "physical",
-              "title": "Fiziksel Yaklaşım: Tavus Kuşu",
-              "text": [
-                "Bir hayvan çalışması sırasında tavus kuşunu buldum: yukarı çekilmiş bir duruş, anlatımcı kollar, özenle yerleştirilmiş pozlar ve görülme ihtiyacı.",
-                "Tavus kuşunun duruşu role giriş kapım oldu. Ardından bu dışa dönük özgüvenin kırılganlıkla nasıl bir arada var olabileceğini araştırdım."
-              ]
-            },
-            {
-              "id": "rehearsal",
-              "title": "Prova ve Ortak Yaratım",
-              "text": [
-                "Üç oyuncu, reji ekibi ve koreografla birlikte çalıştık. Ekipte konservatuvar eğitimi ile bağımsız tiyatro deneyimi yan yanaydı; prova süreci bu deneyimleri karşılıklı paylaştığımız bir öğrenme alanı oldu.",
-                "Provaların bir kısmını ev ortamında yaptık."
+              "id": "process",
+              "steps": [
+                {
+                  "id": "character",
+                  "title": "Karakter Araştırması: Ester",
+                  "text": [
+                    "Dave Hanson'ın oyununu ilk okuduğumda beni en çok Ester çekti. Kendini usta bir oyuncu olarak görüyor, ama sahne arkasında oynama fırsatı bekliyor.",
+                    "Bu gösterişin arkasında hayal kırıklığı ve hayatında gerçekleşmemiş olanların farkındalığı var."
+                  ]
+                },
+                {
+                  "id": "physical",
+                  "title": "Fiziksel Yaklaşım: Tavus Kuşu",
+                  "text": [
+                    "Bir hayvan çalışması sırasında tavus kuşunu buldum: yukarı çekilmiş bir duruş, anlatımcı kollar, özenle yerleştirilmiş pozlar ve görülme ihtiyacı.",
+                    "Tavus kuşunun duruşu role giriş kapım oldu. Ardından bu dışa dönük özgüvenin kırılganlıkla nasıl bir arada var olabileceğini araştırdım."
+                  ]
+                },
+                {
+                  "id": "rehearsal",
+                  "title": "Prova ve Ortak Yaratım",
+                  "text": [
+                    "Üç oyuncu, reji ekibi ve koreografla birlikte çalıştık. Ekipte konservatuvar eğitimi ile bağımsız tiyatro deneyimi yan yanaydı; prova süreci bu deneyimleri karşılıklı paylaştığımız bir öğrenme alanı oldu.",
+                    "Provaların bir kısmını ev ortamında yaptık."
+                  ]
+                }
               ]
             },
             {
@@ -242,14 +247,11 @@
               ]
             },
             {
-              "id": "gallery",
-              "title": "Galeri"
-            },
-            {
               "id": "docs",
               "title": "Teknik Dokümantasyon",
               "text": [
-                "Teknik rider; künyeyi, ışık ve ses gereksinimlerini ve SketchUp'ta hazırlanan dekor yerleşimini içerir. Yerleşim yaklaşık 800 × 775 cm'lik bir sahneye göre çizildi ve farklı sahnelere uyarlanabilir. Bir önizlemeye tıklayınca PDF'te ilgili sayfa açılır."
+                "Teknik rider; künyeyi, ışık ve ses gereksinimlerini ve SketchUp'ta hazırlanan dekor yerleşimini içerir. Yerleşim yaklaşık 800 × 775 cm'lik bir sahneye göre çizildi ve farklı sahnelere uyarlanabilir. Bir önizlemeye tıklayınca PDF'te ilgili sayfa açılır.",
+                "Son iki sekmedeki ışık eskizleri de yapımın teknik çalışma belgelerindendir."
               ],
               "media": "docs"
             }
@@ -537,6 +539,10 @@
           ],
           "links": [
             {
+              "label": "Festival sayfası (DasDas)",
+              "url": "https://www.dasdas.com.tr/dogaclama-tiyatro-festivali"
+            },
+            {
               "label": "Cosa Sahne sayfasında",
               "url": "/tr/sanat/cosa-sahne/#dasdas"
             }
@@ -605,7 +611,8 @@
           "id": "rumuz-goncagul",
           "date": "2026",
           "categories": [
-            "technical"
+            "technical",
+            "acting"
           ],
           "title": "Rumuz Goncagül",
           "company": "MasKumpanya",
@@ -629,6 +636,14 @@
             {
               "label": "Instagram @maskumpanya",
               "url": "https://www.instagram.com/maskumpanya/"
+            }
+          ],
+          "phases": [
+            {
+              "when": "2027–Devam ediyor",
+              "roles": [
+                "Oyuncu (Sıtkı)"
+              ]
             }
           ]
         },
@@ -890,6 +905,14 @@
               ]
             },
             {
+              "id": "screens",
+              "title": "Ekranlar",
+              "text": [
+                "Görüntüler deneme ortamından alındı: kişi adları bulanıklaştırıldı, atölye ve etkinlik adları temsilidir."
+              ],
+              "media": "gallery"
+            },
+            {
               "id": "approach",
               "title": "Geliştirme Yaklaşımı",
               "text": [
@@ -928,7 +951,7 @@
               "links": [
                 {
                   "label": "Kırık Pot Gişe",
-                  "url": "/tr/sanat/kirik-pot-gise/"
+                  "url": "/tr/analist/kirik-pot-gise/"
                 }
               ]
             },
@@ -961,7 +984,7 @@
           "links": [
             {
               "label": "Proje sayfası",
-              "url": "/tr/sanat/cosa-ops/"
+              "url": "/tr/analist/cosa-ops/"
             }
           ]
         },
@@ -1093,6 +1116,14 @@
               ]
             },
             {
+              "id": "screens",
+              "title": "Ekranlar",
+              "text": [
+                "Görüntüler 6 Aralık 2026 gösterisinin gişesinden; seyirci adları ve e-posta adresi bulanıklaştırıldı."
+              ],
+              "media": "gallery"
+            },
+            {
               "id": "use",
               "title": "Gerçek Kullanım",
               "text": [
@@ -1141,7 +1172,7 @@
               "links": [
                 {
                   "label": "COSA OPS",
-                  "url": "/tr/sanat/cosa-ops/"
+                  "url": "/tr/analist/cosa-ops/"
                 }
               ]
             }
@@ -1149,7 +1180,7 @@
           "links": [
             {
               "label": "Proje sayfası",
-              "url": "/tr/sanat/kirik-pot-gise/"
+              "url": "/tr/analist/kirik-pot-gise/"
             }
           ]
         }
@@ -1186,14 +1217,14 @@
             "Prodüksiyon koordinasyonu",
             "Teknik ve sahne arkası çalışmalar"
           ],
-          "text": "Albay Kuş, Dr. Jekyll ile Bay Hyde, Leenane'in Güzellik Kraliçesi ve Ah'lar Ağacı yapımlarında yer aldım. Topluluk bugün fiilen faaliyet göstermiyor.",
+          "text": "Üniversite tiyatro topluluğundan ve oradaki arkadaşlıklardan doğan bağımsız bir tiyatro. Topluluğun idaresinde ve sanatsal üretimlerinde aktif olarak yer aldım. Topluluk bugün fiilen faaliyet göstermiyor.",
           "date": "2018",
           "end": "2023"
         },
         {
           "id": "sisifos-sanat",
           "title": "Sisifos Sanat",
-          "meta": "2021–2026 · Son temsil: Şubat 2026",
+          "meta": "2021–2026",
           "roles": [
             "Kurucu ortak",
             "Oyunculuk",
@@ -1203,14 +1234,14 @@
             "Festival ve mekân organizasyonu",
             "Teknik operasyon"
           ],
-          "text": "Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Sanat, Teleport ve Godot'yu Beklerken'i Beklerken yapımlarında yer aldım. Toplulukla bağım sürüyor. Oyunun Şubat 2026'daki finalinden beri yeni bir yapım çıkmadı.",
+          "text": "Gri Şehir Tiyatrosu'ndan sonra tiyatroya devam ettiğimiz ve profesyonel iş ürettiğimiz bir diğer bağımsız tiyatro. Toplulukla bağım sürüyor. Godot'yu Beklerken'i Beklerken'in Şubat 2026'daki finalinden beri yeni bir yapım çıkmadı.",
           "date": "2021",
           "end": "2026-02"
         },
         {
           "id": "cosa-sahne",
           "title": "Cosa Sahne",
-          "meta": "Eylül 2025–Devam ediyor",
+          "meta": "2025–Devam ediyor",
           "roles": [
             "Kolektif üyesi",
             "Doğaçlama oyuncusu",
@@ -1220,7 +1251,7 @@
             "Atölye organizasyonu",
             "Tiyatro yönetim yazılımı geliştirme (COSA OPS)"
           ],
-          "text": "2025'te atölyelere katılmaya başladım ve yaklaşık Eylül 2025'te ekibe dahil oldum. Temmuz 2026'dan beri oyunculuk eğitmenliği yapıyorum.",
+          "text": "Cosa Sahne ile Nisan 2025'te düzenledikleri atölyelerde tanıştım. Sonrasında aramızda organik bir bağ oluştu ve Eylül 2025'te ekibe dahil oldum. Temmuz 2026'dan beri tiyatro ve oyunculuk eğitmenliği yapıyorum. Ekibin idari işleyişinde ve IT süreçlerinin geliştirilmesinde görev alıyorum.",
           "links": [
             {
               "label": "Çalışmalarım",
@@ -1280,7 +1311,7 @@
                 },
                 {
                   "label": "Kırık Pot Gişe (ayrı dijital proje)",
-                  "url": "/tr/sanat/kirik-pot-gise/"
+                  "url": "/tr/analist/kirik-pot-gise/"
                 }
               ]
             },
@@ -1290,6 +1321,12 @@
               "visual": true,
               "text": [
                 "5 Eylül 2026, DasDas, İstanbul. Cosa Sahne adına çıktığımız bir saatlik festival gösterisi."
+              ],
+              "links": [
+                {
+                  "label": "Festival sayfası (DasDas)",
+                  "url": "https://www.dasdas.com.tr/dogaclama-tiyatro-festivali"
+                }
               ],
               "parts": [
                 {
@@ -1500,7 +1537,13 @@
           "roles": [
             "Saha operasyon koordinatörü"
           ],
-          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu."
+          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu.",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/international-stage-camp-isc-shakespeares-globe-cappadocia-edition-2026/"
+            }
+          ]
         },
         {
           "id": "isc-ephesus-2026",
@@ -1510,7 +1553,13 @@
           "roles": [
             "Saha operasyon koordinatörü"
           ],
-          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu."
+          "text": "Dersliklerin kurulumu ve kontrolü, eğitmen ve katılımcıların ihtiyaçlarının karşılanması ve saha operasyonlarının organizasyon ekibiyle koordinasyonu.",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/international-stage-camp-isc-ephesus-edition-ii-2026/"
+            }
+          ]
         },
         {
           "id": "cosa-sahne-oyun-cikarma",
@@ -1638,7 +1687,13 @@
             "Saha operasyon koordinatörü"
           ],
           "date": "2027-01",
-          "upcoming": true
+          "upcoming": true,
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/isc-winter-2027/"
+            }
+          ]
         }
       ]
     },
@@ -1745,9 +1800,15 @@
           "categories": [
             "physical"
           ],
-          "title": "Maske ve Beden — Commedia dell'Arte",
+          "title": "Maske ve Beden - Commedia dell'Arte",
           "meta": "Claudio de Maglio, NO Tiyatro, Kasım 2025 · 12 saat",
-          "text": "Beden–ritim–jest ilişkisi ve fiziksel doğaçlama üzerine temel maske çalışması."
+          "text": "Beden–ritim–jest ilişkisi ve fiziksel doğaçlama üzerine temel maske çalışması.",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/claudio-de-maglio-mask-and-body-2025/"
+            }
+          ]
         },
         {
           "id": "hale-spolin",
@@ -1783,7 +1844,13 @@
           ],
           "title": "Fiziksel Tiyatro ve Topluluk Çalışması",
           "meta": "David Glass, NO Tiyatro, 5–7 Aralık 2025 · 18 saat",
-          "date": "2025-12"
+          "date": "2025-12",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/david-glass-the-alchemy-of-the-extraordinary-2025/"
+            }
+          ]
         },
         {
           "id": "meindl-self-tape",
@@ -1792,7 +1859,13 @@
           ],
           "title": "Kamera Önü Oyunculuk (Self-tape)",
           "meta": "Anthony Meindl, NO Tiyatro, 20–21 Aralık 2025 · 12 saat",
-          "date": "2025-12"
+          "date": "2025-12",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/anthony-meindl-acting-for-camera-2025/"
+            }
+          ]
         },
         {
           "id": "letailleur-acting",
@@ -1847,7 +1920,13 @@
           "roles": [
             "Katılımcı"
           ],
-          "end": "2026-02"
+          "end": "2026-02",
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/international-stage-camp-isc-winter-edition-2026/"
+            }
+          ]
         },
         {
           "id": "actors-journey-2026",
@@ -1862,7 +1941,7 @@
         },
         {
           "id": "olazar-clown",
-          "title": "Palyaço",
+          "title": "Clown",
           "meta": "Ezequiel Olazar, Clownlab, Temmuz 2026 · 16 saat",
           "date": "2026-07",
           "categories": [
@@ -1886,6 +1965,12 @@
           "categories": [
             "physical",
             "creation"
+          ],
+          "links": [
+            {
+              "label": "No Tiyatro sayfası",
+              "url": "https://notiyatro.com/program/gecko-theatre-physical-theatre-and-devising-2026/"
+            }
           ]
         },
         {

@@ -14,7 +14,7 @@
 - Pop-art kaldırıldı. Sakin siyah-beyaz tema, vurgu: sanat bordo (#7a1c2a), analist lacivert (#1f3b63). 5×3 açılış ızgarası (telefonda 3 sütun).
 - Tek sayfa: profil seçilince ızgara bölüm kutularına dönüşür, içerik altta açılır, tıklayınca yumuşak kayar. `/tr/sanat/`, `/en/analist/` aynı sayfayı o profil açık gösterir. Kaydırınca üstte ince bölüm barı.
 - Zaman çizelgesi: ≥2 tarihli maddesi olan bölümlerde ince çizgi + düğümler, düğüme gelince yanda detay (telefonda altta). Maddelerde `date` alanı (YYYY veya YYYY-MM), yeni → eski sıralanır. Madde `photo` alanı ile fotoğraf alır.
-- Kod: `src/components/{Landing,Face,Timeline}.astro`, `src/styles/landing.css`. Fontlar `public/fonts/` (Archivo).
+- Kod (2027-01-02'den beri): profil sayfaları `src/components/profile/{Shell,Sanat,Analist}.astro` + `src/styles/profile.css`; eski `Landing`, `Face`, `Selected`, `ShowStrip` kaldırıldı. Zaman çizelgesi `Timeline.astro`, ortak stiller `src/styles/landing.css`. Fontlar `public/fonts/` (Archivo).
 - Gerçek rotalar + Astro sayfa geçişi (ClientRouter): anahtar kutular bağlantı, Geri düğmesi/başlık/paylaşım düzgün, her rota yalnızca kendi profilini yükler. Meta: canonical, hreflang, OG, JSON-LD Person, sitemap.xml, robots.txt. Bölümlerin `id` alanı var (karolar slug ile bağlı, yanlışsa build düşer).
 - ATS PDF CV: `npm run cv` → `public/cv/berkay-yazar-cv-analist-{tr,en}.pdf` (yerelde Chrome ile üretilir, commit'lenir; içerik değişince yeniden çalıştır). Profil girişinde ve iletişim bölümünde "PDF CV indir" düğmesi.
 - Arama motoru indekslemesi KAPALI (robots.txt Disallow + meta noindex). Açmak için robots.txt içindeki yorumu uygula ve `src/components/Head.astro`'da `noindex = false` yap.
@@ -141,3 +141,30 @@
 ## Yayın (2026-12-30)
 - `links` dalı (Link Hub, tarih şeridi, Sıradaki satırı, gösterim betikleri, site düzeltmeleri) sahibinin onayıyla `main`'e alındı. Push sahibinin terminalinden (`092cd40`; bu oturumda SSH anahtarı erişilemedi).
 - Canlı kontrol (push'tan ~1 dk sonra): `/links` → 302 `/tr/links/`; `/{tr,en}/links/`, ana sayfa, sanat ve analist sayfaları 200; yeni gösterimler, Cosa Sahne bağlantısı, tarih şeridi ve Sıradaki satırı yayında; og:image bütün sayfalarda ve görsel açılıyor (image/jpeg); sitemap'te `links/`; iptal edilen Sıtkı kaydı yok. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu, Instagram/WhatsApp önizleme kartı.
+
+## Site denetimi ve yeni profil sayfaları (2026-12-31 – 2027-01-02; `site-audit` worktree'sinde hazırlandı, 2027-01-02'de `main`'e alındı)
+- Canlı site sayfa sayfa denetlendi: 28 sayfada kırık iç bağlantı ve kırık görsel yok, 390 px'te taşma yok, konsolda site kaynaklı hata yok. Dış bağlantılar açılıyor (Bubilet otomatik isteğe 403 veriyor).
+- Düzeltilenler: kök `/` gerçek 302 (`public/_redirects`) + düzgün yedek sayfa; profil kutusundaki tiyatro açıklaması ana sayfayla aynı; Sanatçı Beyanı açıklaması ve TR notu; ana sayfa JSON-LD'ye Instagram ve LinkedIn; gösterim satırlarında ayırıcı satır başına düşmüyor; DasDas festival bağlantısı; Hacettepe kaydı.
+- Yazılım projeleri `/analist/` altına taşındı (`src/components/WorkPage.astro` iki rotanın ortak bileşeni). COSA OPS (4) ve Kırık Pot Gişe (2) ekran görüntüleri "Ekranlar" bölümünde. İzni gelen 14 görsel geri eklendi.
+- Önizleme: `/{tr,en}/v2/sanat/` ve `/{tr,en}/v2/analist/` (`src/components/v2/`, `src/styles/v2.css`); bağlantı yok, site haritasında yok. Sanat sayfası 11 bölüm yerine 6, kutulu açılış yerine fotoğraflı giriş, Seçilmiş Çalışmalar elle kaydırılan şerit. Masaüstünde boyu yaklaşık yarıya iniyor (headless Chrome ekran görüntüsüyle ölçüldü).
+- Kontroller: `npm run check`, `npm run build` (32 sayfa); headless Chrome'da 1280 px ekran görüntüleri, 390 px'te iframe ölçümüyle taşma yok. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu, Cloudflare'de `_redirects` kuralları.
+
+### 2. tur (2026-12-31, aynı dal, commit yok)
+- v2 tiyatro: yeni portre (sağda boşluklu), "Sıradaki" yanında Sahnede butonu, giriş altında bölüm bağlantıları, Seçilmiş Çalışmalar yeni sırası (Ah'lar Ağacı çıktı), Sahnede kartlarında `/links` renkleri, tarihi olmayan işlerde bilet bağlantısı, Rumuz Goncagül'de dönemli roller (`phases`), Topluluklar altındaki pratik satırı aynı ızgarada, "Atölyeler ve Eğitimler" başlığı, iki sütun eşit satır, No Tiyatro bağlantıları. Zaman çizelgesindeki fotoğraf kırpma hatası düzeldi.
+- v2 analist: portre solda, beceriler/sertifikalar/ödüller özetin altında küçük, projeler karuselde (2 yeni proje), deneyim ve eğitim iki sütun.
+- Proje sayfaları: tek şablon (`WorkPage.astro`): kapak üstünde başlık, afişli künye, adımlar + fotoğraf karuseli (Godot), teknik dokümanda ışık eskizleri sekmede; 16 oyun için standart sayfa; yazılım projeleri sıkı düzende. Bütün uzun sayfalarda "başa dön" butonu.
+- Sitedeki uzun tireler kısa çizgi oldu; "Palyaço" eğitimi "Clown".
+- Kontroller: `npm run check`, `npm run build` (64 sayfa), headless Chrome ekran görüntüleri (1400 px), Astro araç çubuğu denetimi.
+
+### 3. tur (2027-01-02, aynı dal, commit yok)
+- Ana sayfa: "Öne çıkan çalışma" kutusu Seçilmiş Çalışmalar listesinden (`curation.json`) beslenir, 6 sn'de bir döner; üzerine gelince ya da odaklanınca bekler, durdur butonu var, azaltılmış hareket tercihinde dönmez.
+- `/links`: Yapay Zamanlar'da "Bilet yakında" (`shows.json` `"ticket": false`); CV ve portfolyo yan yana iki buton.
+- v2 tiyatro: giriş altındaki çizgi ve tekrar eden "İletişim" bağlantısı kalktı; Sahnede giriş metni tam satır; kartlarda önce "Sıradaki: tarih", altında bilet bağlantısı (işteki adıyla, ör. "Bilet (Bubilet)"), bilet yoksa "Bilet yakında"; topluluk metinleri yenilendi (canlı sayfada da geçerli); teknik pratik metni tam genişlik.
+- v2 analist: üç sütun, üstleri hizalı: büyük portre · ad ve özet · beceriler, sertifikalar, ödüller; çizgi kalktı.
+- Proje sayfaları: Teknik Dokümantasyon metni tam genişlik.
+- Kontroller: `npm run check`, `npm run build` (64 sayfa, uyarı yok; sandbox worktree'ye yazmadığı için kopyada), bağlantı denetimi, T3 önizlemede 1400 px görüntü ve 390 px taşma kontrolü.
+
+### Yayına alma (2027-01-02)
+- Sahibi onayladı: v2 tasarımı gerçek adreslere taşındı (`/{tr,en}/{sanat,analist}/`), `/v2/` rotaları ve önizleme bandı kalktı. Eski profil sayfasının bağlantı hedefleri yenilendi (`#v-selected`, `#v-projects`, `#v-contact`).
+- Impeccable bulguları: karuseldeki kartlar kaydırma alanının kenarına yapışıktı (artık 8 px içeride, başlıkla aynı hizada); ekran görüntüsü yer tutucusundaki çizgili desen düz zemin oldu.
+- Değişiklikler worktree'den `main` çalışma kopyasına aktarıldı (sandbox worktree'ye yazmıyordu). Kontroller: `npm run check`, `npm run build` (60 sayfa, uyarı yok), bağlantı denetimi (kırık yok, site haritasında 58 adres), yerel önizlemede `/tr/sanat/` ve `/en/analist/`. **Denenmedi:** gerçek telefon, Safari/Firefox, ekran okuyucu.

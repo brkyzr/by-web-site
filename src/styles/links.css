@@ -47,7 +47,8 @@
 .lk-link.primary span { color: rgba(255, 255, 255, 0.85); }
 .lk-link.primary:focus-visible { outline-color: var(--ink); }
 .lk-social { display: flex; gap: 0.5rem; }
-.lk-social a { flex: 1; display: grid; place-items: center; min-height: 48px; border: 1px solid var(--line); font-size: 0.9rem; text-decoration: none; }
+.lk-social a { flex: 1; display: grid; place-items: center; align-content: center; min-height: 48px; padding: 0.3rem 0.5rem; border: 1px solid var(--line); font-size: 0.9rem; text-align: center; text-decoration: none; }
+.lk-social a span { font-size: 0.75rem; color: var(--mute); }
 
 .lk-box { padding: 0.75rem; background: #fff; border: 1px solid var(--line); }
 .lk-month { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }

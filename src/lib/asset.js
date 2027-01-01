@@ -17,5 +17,6 @@ export const cover = (work, lang) => {
   return m?.cover ? { img: asset(work, m.cover), alt: m.gallery.find((g) => g.src === m.cover).alt[lang], quality: m.quality } : null;
 };
 
-// A work has its own page when it is in media.json (see [work].astro).
-export const page = (work, lang) => (media[work] ? `/${lang}/sanat/${work}/` : null);
+// A work has its own page when it is in media.json (see WorkPage.astro); media.json `base` moves it out of /sanat/.
+export const baseOf = (work) => media[work]?.base ?? 'sanat';
+export const page = (work, lang) => (media[work] ? `/${lang}/${baseOf(work)}/${work}/` : null);

@@ -1,0 +1,31 @@
+---
+// Photo carousel for a case-study block (media.json `figures`, all rows as one strip): one photo at a time in a fixed frame,
+// contained (never cropped), caption below, hand-scrolled with snap; previous/next buttons and an "n / total" counter.
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/asset.js';
+import '../styles/rail.css';
+const { rows, work, lang, quality, label, t } = Astro.props;
+const figs = rows.flat().map((f) => ({ ...f, img: asset(work, f.src) }));
+const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
+---
+<div class="car" data-rail>
+  <ol class="v-rail car-rail" tabindex="0" aria-label={label}>
+    {figs.map((f) => (
+      <li>
+        <figure>
+          <div class="car-frame"><Picture src={f.img} alt={f.alt[lang]} formats={['avif', 'webp']} widths={[480, 800, 1200].filter((w) => w <= f.img.width)} sizes="(min-width: 900px) 46vw, 92vw" quality={quality} loading="lazy" /></div>
+          <figcaption>{f.caption[lang]}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ol>
+  <div class="car-nav">
+    <button type="button" class="v-rail-btn" aria-label={t.slidePrev}><svg viewBox="0 0 100 100" aria-hidden="true" style="transform:scaleX(-1)" set:html={arrow} /></button>
+    <span class="car-count" data-rail-count aria-hidden="true">1 / {figs.length}</span>
+    <button type="button" class="v-rail-btn" aria-label={t.slideNext}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></button>
+  </div>
+</div>
+<script>
+  import { rails } from '../lib/rail.js';
+  rails();
+</script>

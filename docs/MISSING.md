@@ -25,16 +25,19 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [x] **Kırık Pot Doğaçlama:** Temmuz 2025 Cosa doğaçlama dersleri, Mayıs 2026 ilk Kırık Pot temsili; oyuncu ve organizasyon desteği, kısa form ve tiyatro sporu. Ders ve provalar Cosa Sahne bünyesinde sürüyor.
 - [ ] **Kırık Pot ayrıntıları (isteğe bağlı):** temsil sayısı, ekip ve yeni formatlar.
 - [x] **DasDas Doğaçlama Tiyatro Festivali:** festival 4–6 Eylül 2026; Cosa Sahne 5 Eylül'de bir saatlik kısa ve orta form gösteri.
-- [ ] **DasDas:** resmi festival bağlantısı ve video. Fotoğraflar yayın izni bekliyor.
-- [ ] **Medya izinleri:** diğer oyuncuların göründüğü Godot, Kırık Pot ve DasDas kareleri; ışık eskizlerinin çizeni (`kaynak/v03/izin-bekleyen/`).
-- [ ] **Godot:** ev provası fotoğrafının aslı (eldeki kopya 600×800, portfolyo PDF'inden); Ester performans kaydının YouTube bağlantısı.
+- [x] **DasDas:** festival bağlantısı eklendi (2026-12-31), fotoğraflara izin verildi. Video yok.
+- [x] **Medya izinleri:** Godot, Kırık Pot ve DasDas karelerine ve ışık eskizlerine sahibi izin verdi (2026-12-31); 14 görsel geri eklendi.
+- [ ] **Godot:** ev provası fotoğrafının aslı (eldeki kopya 600×800, portfolyo PDF'inden). Ester performans videosu konmayacak (sahibi kararı).
 - [ ] **Fotoğraflar:** headshot, yapım fotoğrafları, afişler. Yapım kayıtlarında `photo` ve `alt` alanları hazır; fotoğraf eklenince siyah-beyaz görünür, üzerine gelince renklenir. Fotoğraflarda başkalarının yüzü varsa yayın izni kullanıcı kararı.
-- [ ] **Paylaşım görseli (`og:image`):** iyi bir portre gelince eklenecek.
+- [x] **Paylaşım görseli (`og:image`):** kare portre, bütün sayfalarda (092cd40 ile eklendi).
 - [ ] **Feryat:** YouTube bağlantısı eklendi. Başka showreel/video var mı?
 - [x] **Kaktüslü Adam ödülü:** "En İyi Oyun Yazarı" metnin ödülü, oyuncuya ait değil; iki krediye de bu şekilde yazıldı.
 
 ## İş analisti
-- [ ] LinkedIn PDF'inde Hacettepe yüksek lisans (Şubat 2021, bir dönem, kayıt yenilenmedi) var; siteye **eklenmedi**. Eklensin mi?
+- [x] Hacettepe Bilgisayar Mühendisliği yüksek lisans eklendi: bir dönem, kayıt yenilenmedi, tamamlanmadı. Bitiş ayı (Haziran 2021) varsayım.
+- [ ] Analist içeriği genişletilecek: Allianz ve Anadolu Sigorta'da somut projeler ve sonuçlar, kullanılan analiz teknikleri, Scrum ekip bilgisi, İngilizce seviyesi, "Yapay Zekaya İlk Adım" kurumu ve yılı.
+- [ ] Yeni yazılım projeleri eklendi (Eylül Berivan Kızılırmak portfolyo sitesi, Cumartesi Gecesi web sitesi; Ocak 2027, herkese açık). Ekran görüntüsü ve bağlantı bekleniyor; gelince birer proje sayfası açılabilir.
+- [ ] Bitirme projesi (Çok Ekipli, Zaman Pencereli Ekip Rotalama, Güven Hastanesi) için proje sayfası; kodlar GitHub'da paylaşılıp bağlanabilir.
 - [x] Analist CV'si 1 sayfaya sığıyor (kontrol edildi).
 
 ## Portfolyo
@@ -45,15 +48,19 @@ Siteye yazılmayan, birlikte tamamlanacak bilgiler. Tamamlananı silin ya da iş
 - [ ] **CV, Sanatçı Beyanı ve portfolyo için toplu geri bildirim** bekleniyor. Portfolyo dosyası v01 taslağı: kapakta "UW MFA in Drama · Autumn 2027", Drawer Boy sayfalarında v01 render'lar var. Beyan metninde UW'ye özel bir paragraf var. Türkçe CV ve beyan yok.
 - [x] **CV v02 ile site arasındaki farklar:** tam tablo ve karar bekleyen sorular `docs/V03.md` bölüm 1 ve 6. Kural: Master Data ve CV v02 esas (V03.2b).
 - [ ] **Feryat film karesi** portfolyo PDF'inden alındı (1280×720, renk düzenlemesi yapılmamış, arkada mikrofon görünüyor). Daha iyi bir kare varsa değiştirilecek.
-- [ ] **COSA OPS ve Kırık Pot Gişe:** metinler yazıldı (2026-12-26); dummy verili ekran görüntüleri bekleniyor.
+- [x] **COSA OPS ve Kırık Pot Gişe:** ekran görüntüleri eklendi (2026-12-31). Kişi adları ve e-posta bulanıklaştırıldı, COSA OPS'ta atölye ve etkinlik adları temsili adlarla değiştirildi. Düzenlenmiş dosyalar `src/assets/works/{cosa-ops,kirik-pot-gise}/`.
 - [ ] Başvuruya özel, eğitimleri de içeren sanat CV varyantları.
 - [x] Seçilmiş çalışmalar ve güncel sahne çalışmaları ayrımı; tüm çalışma kredileri ayrıca erişilebilir.
 - [ ] Fotoğraflı 5×3 ızgaranın kutu içeriği, yazarlık alanı kararı ve DESIGN.md.
 
 ## Site
+- [ ] **Sanatçı Beyanı:** metin sonra düzenlenecek, Türkçesi eklenecek (TR sayfada not var).
+- [x] **Yeni profil tasarımı:** onaylandı, 2027-01-02'de gerçek adreslere taşındı.
+- [ ] Proje sayfalarına alt gezinti (önceki/sonraki proje) ve ikon kararı.
+- [ ] **Oyun sayfaları:** her oyunun standart sayfası açıldı (16 oyun, `media.json` girdisi = sayfa). Envanter sonraki turda gözden geçirilecek (ör. iki ayrı Kaktüslü Adam kaydı birleşsin mi); afiş (`poster`), kapak fotoğrafı (`hero`) ve galeri buldukça eklenecek.
 - [ ] BY DEV Cloudflare hesabındaki fazladan `byazar` Worker'ı: adresi 2026-12-24'te 404 veriyor; silindiğini sahibi teyit etmeli.
 - [x] Cloudflare Git otomatik deploy'u çalışıyor (2026-12-23).
-- [ ] Arama motoru indekslemesi kapalı; açılacak.
+- [ ] Arama motoru indekslemesi kapalı; şimdilik kapalı kalıyor (sahibi kararı, 2026-12-31).
 - [ ] Alan adı (isteğe bağlı).
 
 ## Dil denetimi (2026-10-14)

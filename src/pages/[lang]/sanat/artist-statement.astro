@@ -3,6 +3,7 @@
 import Head from '../../../components/Head.astro';
 import '../../../styles/landing.css';
 import '../../../styles/work.css';
+import ToTop from '../../../components/ToTop.astro';
 import ui from '../../../content/ui.json';
 import statement from '../../../content/artist-statement.json';
 
@@ -15,12 +16,12 @@ const title = statement.title[lang];
 <!doctype html>
 <html lang={lang}>
   <head>
-    <Head lang={lang} path="sanat/artist-statement/" title={`${title} · Berkay Yazar`} description={`Berkay Yazar: ${title}`} />
+    <Head lang={lang} path="sanat/artist-statement/" title={`${title} · Berkay Yazar`} description={statement.desc?.[lang] ?? `Berkay Yazar: ${title}`} />
   </head>
   <body data-mode="sanat">
     <a class="skip" href="#content">{t.skip}</a>
     <nav class="work-nav wrap">
-      <a href={`/${lang}/sanat/#sanat-documents`}>← {t.sanat}</a>
+      <a href={`/${lang}/sanat/#v-contact`}>← {t.sanat}</a>
       <a href={`/${other}/sanat/artist-statement/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
     </nav>
     <main id="content" tabindex="-1">
@@ -32,5 +33,6 @@ const title = statement.title[lang];
         <div class="wrap" lang="en">{statement.text.map((p) => <p class="case-text">{p}</p>)}</div>
       </section>
     </main>
+    <ToTop label={t.toTop} />
   </body>
 </html>

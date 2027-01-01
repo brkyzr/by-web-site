@@ -1,8 +1,10 @@
 ---
-import Landing from '../../components/Landing.astro';
+// Profile pages: /tr/sanat/, /en/analist/ … (src/components/profile/).
+import Sanat from '../../components/profile/Sanat.astro';
+import Analist from '../../components/profile/Analist.astro';
 
 export const getStaticPaths = () =>
   ['tr', 'en'].flatMap((lang) => ['sanat', 'analist'].map((profile) => ({ params: { lang, profile } })));
 const { lang, profile } = Astro.params;
 ---
-<Landing lang={lang} mode={profile} />
+{profile === 'sanat' ? <Sanat lang={lang} /> : <Analist lang={lang} />}

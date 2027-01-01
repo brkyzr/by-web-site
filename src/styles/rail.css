@@ -1,0 +1,19 @@
+/* Hand-scrolled carousels (src/lib/rail.js): a .v-rail strip with snap, .v-rail-btn previous/next buttons.
+   Used by the profile pages (selected works, projects) and by Carousel.astro on project pages. */
+.v-rail { display: flex; gap: 1rem; margin: 0 -0.5rem; padding: 0.5rem 0.5rem 1rem; scroll-padding-inline: 0.5rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.v-rail:focus-visible { outline-offset: 4px; }
+.v-rail-btn { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); background: none; color: inherit; cursor: pointer; }
+.v-rail-btn:hover:not(:disabled) { border-color: var(--ink); }
+.v-rail-btn:disabled { opacity: 0.35; cursor: default; }
+.v-rail-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* photo carousel on project pages: one photo per view, contained in a fixed frame, caption below */
+.car-rail { gap: 0; margin: 0; padding: 0; scroll-padding-inline: 0; }
+.car-rail > li { flex: 0 0 100%; scroll-snap-align: start; }
+.car-rail figure { margin: 0; }
+.car-frame { aspect-ratio: 4 / 5; max-height: 78svh; background: #141414; }
+.car-frame picture, .car-frame img { display: block; width: 100%; height: 100%; }
+.car-frame img { object-fit: contain; }
+.car-rail figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--mute); text-wrap: pretty; }
+.car-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.car-count { min-width: 3.5rem; text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--mute); }

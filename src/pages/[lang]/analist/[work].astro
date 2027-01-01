@@ -1,0 +1,11 @@
+---
+// Case-study pages under /{lang}/analist/ (see src/components/WorkPage.astro).
+import WorkPage from '../../../components/WorkPage.astro';
+import media from '../../../content/media.json';
+import { baseOf } from '../../../lib/asset.js';
+
+export const getStaticPaths = () =>
+  ['tr', 'en'].flatMap((lang) => Object.keys(media).filter((w) => baseOf(w) === 'analist').map((work) => ({ params: { lang, work } })));
+const { lang, work } = Astro.params;
+---
+<WorkPage lang={lang} work={work} />

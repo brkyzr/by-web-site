@@ -1,24 +1,29 @@
 ---
-// Home page: who, two equal profile entrances, one work from each side, contact.
+// Home page: who, two equal profile entrances, the theatre side's selected works (rotating) and COSA OPS, contact.
 // Links are solid tiles or underlined text with an arrow; everything else is plain and has no hover.
 import { ClientRouter } from 'astro:transitions';
 import { Picture } from 'astro:assets';
 import Head from './Head.astro';
 import '../styles/landing.css';
 import '../styles/home.css';
-import { page } from '../lib/asset.js';
+import { page, cover } from '../lib/asset.js';
 import { showsFor, showDate } from '../lib/showList.js';
 import { upcoming, dayOf } from '../lib/shows.js';
 import ui from '../content/ui.json';
 import analistTr from '../content/analist/tr.json';
+import sanatTr from '../content/sanat/tr.json';
+import sanatEn from '../content/sanat/en.json';
+import curation from '../content/curation.json';
 import portrait from '../assets/home/headshot.jpg';
-import ester from '../assets/home/godot-ester.jpg';
 
 const { lang } = Astro.props;
 const t = ui[lang];
 const h = t.homePage;
 const linkedin = analistTr.sections.at(-1).items[0].links?.find((l) => l.url.includes('linkedin.com'))?.url;
-const godot = page('waiting-for-waiting-for-godot', lang); // null until the case study is in media.json
+// featured works: the theatre profile's Selected Works (curation.json), one at a time, rotating
+const art = (lang === 'tr' ? sanatTr : sanatEn).sections.flatMap((s) => s.items);
+const featured = curation.selected.map((c) => ({ ...art.find((i) => i.id === c.id), tags: c.tags, c: cover(c.id, lang) }))
+  .map((i) => ({ ...i, url: page(i.id, lang) ?? i.links?.find((l) => l.url.startsWith('/'))?.url ?? `/${lang}/sanat/` }));
 const ops = page('cosa-ops', lang);
 const contact = [
   { label: h.email, url: 'mailto:yazar.berkay98@gmail.com' },
@@ -35,6 +40,7 @@ const jsonLd = {
   jobTitle: [h.art, h.analyst],
   description: t.descHome,
   address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
+  sameAs: contact.map((c) => c.url).filter((u) => u.startsWith('https://')),
 };
 // every upcoming date is in the page, CSS shows the first; the browser removes dates that pass after the build
 const next = upcoming(showsFor(lang), dayOf(new Date()));
@@ -80,15 +86,20 @@ const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
         <span><strong>{t.analist}</strong><span class="desc">{h.analystDesc}</span></span>
         <svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} />
       </a>
-      <a class="h-work" href={godot ?? `/${lang}/sanat/#sanat-featured`}>
-        <Picture class="h-img" pictureAttributes={{ class: 'h-shot' }} src={ester} alt={h.workAlt} formats={['avif', 'webp']} widths={[320, 640, 960]} sizes="(max-width: 1099px) 40vw, 18vw" />
-        <span class="h-body">
-          <span class="h-label">{h.featured}</span>
-          <strong>{h.workTitle}</strong>
-          <span class="desc">{h.workMeta}</span>
-          <span class="h-go"><span>{godot ? h.pageLink : h.workLink}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></span>
-        </span>
-      </a>
+      <div class="h-works" data-rotate role="region" aria-roledescription="carousel" aria-label={h.featured}>
+        {featured.map((i, k) => (
+          <a class="h-work" href={i.url} hidden={k > 0}>
+            {i.c && <Picture class="h-img" pictureAttributes={{ class: 'h-shot' }} src={i.c.img} alt={i.c.alt} formats={['avif', 'webp']} widths={[320, 640, 960]} sizes="(max-width: 1099px) 40vw, 18vw" quality={i.c.quality} style={i.c.pos && `object-position:${i.c.pos}`} />}
+            <span class="h-body">
+              <span class="h-label">{h.featured} · {i.tags.map((x) => t.cats[x]).join(' · ')}</span>
+              <strong>{i.title}</strong>
+              <span class="desc">{i.meta}</span>
+              <span class="h-go"><span>{h.pageLink}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></span>
+            </span>
+          </a>
+        ))}
+        <button type="button" class="h-pause" data-pause aria-label={h.pause} aria-pressed="false" hidden></button>
+      </div>
       <section class="h-ops" aria-labelledby="h-ops">
         <p class="h-label">{h.opsLabel}</p>
         <h2 id="h-ops">COSA OPS</h2>
@@ -105,6 +116,29 @@ const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
     <script>
       import { prune } from '../lib/shows.js';
       document.addEventListener('astro:page-load', prune); // this page uses the client router
+
+      // featured works: next slide every 6 s; holds while hovered or focused, stops with the pause button or under reduced motion
+      let timer;
+      document.addEventListener('astro:page-load', () => {
+        clearInterval(timer);
+        const box = document.querySelector('[data-rotate]');
+        const slides = box ? [...box.querySelectorAll('.h-work')] : [];
+        if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const btn = box.querySelector('[data-pause]');
+        const paused = () => btn.getAttribute('aria-pressed') === 'true';
+        let i = 0, hold = false;
+        btn.hidden = false;
+        btn.addEventListener('click', () => btn.setAttribute('aria-pressed', String(!paused())));
+        box.addEventListener('mouseenter', () => (hold = true));
+        box.addEventListener('mouseleave', () => (hold = false));
+        box.addEventListener('focusin', () => (hold = true));
+        box.addEventListener('focusout', (e) => (hold = box.contains(e.relatedTarget)));
+        timer = setInterval(() => {
+          if (hold || paused() || !box.isConnected) return;
+          i = (i + 1) % slides.length;
+          slides.forEach((s, k) => (s.hidden = k !== i));
+        }, 6000);
+      });
     </script>
   </body>
 </html>

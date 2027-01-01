@@ -1,0 +1,94 @@
+---
+// Page frame for the profile pages at /{lang}/{sanat,analist}/ (Sanat.astro, Analist.astro).
+// Top bar: home link, section links (sticky), language switch.
+import Head from '../Head.astro';
+import ToTop from '../ToTop.astro';
+import ui from '../../content/ui.json';
+import '../../styles/landing.css';
+import '../../styles/profile.css';
+
+const { lang, mode, title, description, sections, jsonLd } = Astro.props;
+const other = lang === 'tr' ? 'en' : 'tr';
+const L = {
+  tr: { skip: 'Ana içeriğe geç', home: 'Ana sayfa', lang: 'Dil', sections: 'Bölümler' },
+  en: { skip: 'Skip to content', home: 'Home', lang: 'Language', sections: 'Sections' },
+}[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path={`${mode}/`} title={title} description={description} jsonLd={jsonLd} />
+  </head>
+  <body data-mode={mode}>
+    <a class="skip" href="#content">{L.skip}</a>
+    <header class="v-top">
+      <a class="v-home" href={`/${lang}/`}>Berkay Yazar</a>
+      <nav class="v-sections" aria-label={L.sections}>
+        <ul>{sections.map((s) => <li><a href={`#${s.id}`} data-s={s.id}>{s.nav}</a></li>)}</ul>
+      </nav>
+      <nav class="v-lang" aria-label={L.lang}>
+        {['tr', 'en'].map((l) => <a href={`/${l}/${mode}/`} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <ToTop label={ui[lang].toTop} />
+    <script>
+      import { prune } from '../../lib/shows.js';
+      import { rails } from '../../lib/rail.js';
+      prune(); // dates that passed since the build
+
+      // section bar: mark the section being read
+      const links = document.querySelectorAll('.v-sections a[data-s]');
+      const seen = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.s === e.target.id))), { rootMargin: '-35% 0px -60% 0px' });
+      document.querySelectorAll('main > section[id]').forEach((s) => seen.observe(s));
+
+      rails(); // carousels: hand scrolling with snap, buttons step one card
+
+      // timeline : hover, focus or click selects the node whose detail is shown
+      document.querySelectorAll('.tl').forEach((tl) => {
+        const nodes = [...tl.querySelectorAll('.node')];
+        const pick = (n) => nodes.forEach((x) => {
+          const on = x === n;
+          x.setAttribute('aria-expanded', String(on));
+          x.closest('li').toggleAttribute('data-on', on);
+        });
+        nodes.forEach((n) => {
+          n.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pick(n));
+          n.addEventListener('focus', () => pick(n));
+          n.addEventListener('click', () => pick(n));
+        });
+        if (nodes[0]) pick(nodes[0]);
+      });
+
+      // filter chips 
+      document.querySelectorAll('.filterbox').forEach((box) => {
+        const band = box.closest('.band');
+        const groups = [...box.querySelectorAll('.filters')];
+        const press = (g, f) => g.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+        const apply = () => {
+          const on = groups.map((g) => [g.dataset.key, g.querySelector('[aria-pressed="true"]').dataset.f]);
+          let n = 0;
+          band.querySelectorAll('[data-cat]').forEach((el) => {
+            el.hidden = !on.every(([k, f]) => f === 'all' || el.dataset[k].split(' ').includes(f));
+            n += !el.hidden;
+          });
+          box.querySelector('.filter-status span').textContent = n;
+          box.querySelector('.filter-none').hidden = n > 0;
+          band.querySelector('.tl')?.toggleAttribute('hidden', !band.querySelector('.tl li:not([hidden])'));
+          band.querySelector('.tl li:not([hidden]) .node')?.click();
+        };
+        box.addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip');
+          if (!chip) return;
+          if ('clear' in chip.dataset) {
+            groups.forEach((g) => press(g, 'all'));
+            groups[0].querySelector('.chip').focus();
+          } else press(chip.closest('.filters'), chip.dataset.f);
+          apply();
+        });
+      });
+    </script>
+  </body>
+</html>

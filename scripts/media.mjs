@@ -19,7 +19,7 @@ for (const [work, m] of Object.entries(media)) {
   const to = `src/assets/works/${work}`;
   mkdirSync(to, { recursive: true });
   const docs = new Set((m.docs?.items ?? []).map((d) => d.src));
-  const photos = new Set([m.hero, ...Object.values(m.figures ?? {}).flat(2)].filter(Boolean).map((f) => f.src));
+  const photos = new Set([m.hero, m.poster, ...Object.values(m.figures ?? {}).flat(2)].filter(Boolean).map((f) => f.src));
   for (const src of new Set([...(m.gallery ?? []), ...(m.cues ?? []), ...(m.docs?.items ?? [])].map((x) => x.src).concat([...photos]))) {
     const dest = join(to, src);
     if (existsSync(dest)) continue;

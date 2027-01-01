@@ -1,6 +1,10 @@
 {
   "title": { "tr": "Sanatçı Beyanı", "en": "Artist Statement" },
-  "note": { "tr": "Metin İngilizcedir." },
+  "note": { "tr": "Metin şimdilik yalnızca İngilizce; Türkçesi daha sonra eklenecek." },
+  "desc": {
+    "tr": "Berkay Yazar'ın sanatçı beyanı: tiyatro pratiği, fiziksel tiyatro, palyaço, topluluk çalışması ve eğitmenlik. Metin İngilizcedir.",
+    "en": "Berkay Yazar's artist statement: a theatre practice shaped by physical theatre, clown, ensemble work and teaching."
+  },
   "text": [
     "I have spent much of my adult life moving between two worlds. During the day, I work on software projects as a business analyst and Scrum Master. In the evenings and at weekends, I make theatre.",
     "I began acting in high school and continued through my university theatre group while studying industrial engineering. I went on to co-found two independent theatre companies in Ankara, Gri Şehir Tiyatrosu and Sisifos Sanat. In these companies, I learned to perform, produce, build sets and operate lights. More recently, at Cosa Sahne, I began teaching acting and developing software to reduce the administrative workload of our collective.",

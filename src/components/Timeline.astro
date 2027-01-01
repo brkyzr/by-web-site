@@ -27,6 +27,7 @@ const sorted = sortItems(items);
           {it.meta && <p class="when">{it.meta}</p>}
           {it.categories?.some((c) => cats[c]) && <p class="tags">{it.categories.filter((c) => cats[c]).map((c) => cats[c]).join(' · ')}</p>}
           {it.roles?.length > 0 && <ul class="roles">{it.roles.map((r) => <li>{r}</li>)}</ul>}
+          {it.phases?.map((ph) => <p class="phase"><span>{ph.when}</span> {ph.roles.join(', ')}</p>)}
           {it.text && <p>{it.text}</p>}
           {it.links && <p class="links">{it.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
         </div>

@@ -45,6 +45,7 @@ const groups = [
             <h3>{i.title}</h3>
             {i.meta && <p class="when">{i.meta}</p>}
             {i.roles?.length > 0 && <ul class="roles">{i.roles.map((r) => <li>{r}</li>)}</ul>}
+            {i.phases?.map((ph) => <p class="phase"><span>{ph.when}</span> {ph.roles.join(', ')}</p>)}
             {i.text && <p>{i.text}</p>}
             {i.practice && <p><strong>{t.practice}:</strong> {i.practice}</p>}
             {i.training && <p><strong>{t.trainingLabel}:</strong> {i.training}</p>}

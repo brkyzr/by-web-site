@@ -216,8 +216,15 @@
     ]
   },
   "waiting-for-waiting-for-godot": {
+    "hero": {
+      "src": "godot_ester_val.jpg",
+      "alt": {
+        "tr": "Ester ve Val karanlık sahnede yüz yüze, birbirlerinin kolunu tutuyor; Val gülümsüyor.",
+        "en": "Ester and Val face to face on a dark stage, holding each other by the arm; Val is smiling."
+      }
+    },
     "figures": {
-      "character": [
+      "process": [
         [
           {
             "src": "godot_ester_portre.jpg",
@@ -229,11 +236,7 @@
               "tr": "Berkay Yazar Ester rolünde: açık renk gömlekle, tek bir sahne ışığının önünde yana bakıyor.",
               "en": "Berkay Yazar as Ester, in a pale shirt, looking to the side in front of a single stage light."
             }
-          }
-        ]
-      ],
-      "physical": [
-        [
+          },
           {
             "src": "godot_ester_durus.jpg",
             "caption": {
@@ -244,11 +247,29 @@
               "tr": "Ester yandan: başı geride, göğsü yukarıda, elleri yeleğinin üzerinde.",
               "en": "Ester in profile: head back, chest lifted, hands on his waistcoat."
             }
-          }
-        ]
-      ],
-      "gallery": [
-        [
+          },
+          {
+            "src": "godot_kol.jpg",
+            "caption": {
+              "tr": "Anlatımcı kollar: Ester ve Val",
+              "en": "Expressive arms: Ester and Val"
+            },
+            "alt": {
+              "tr": "Ester bir kolunu havaya kaldırmış ileriye bakıyor; yanındaki Val onu izliyor.",
+              "en": "Ester looks ahead with one arm raised; Val watches him from his side."
+            }
+          },
+          {
+            "src": "godot_ev_provasi.jpg",
+            "caption": {
+              "tr": "Ev ortamında prova",
+              "en": "Rehearsal in a domestic space"
+            },
+            "alt": {
+              "tr": "Bir oturma odasında üç oyuncu: ikisi kostüm askılığını tutuyor, biri askılığın altından yerde uzanıyor.",
+              "en": "Three actors in a living room: two hold a costume rail while the third crawls out from under it."
+            }
+          },
           {
             "src": "godot_ester_ceket.jpg",
             "caption": {
@@ -258,6 +279,28 @@
             "alt": {
               "tr": "Ester havaya kaldırdığı bordo cekete bakıyor.",
               "en": "Ester looks up at a burgundy jacket he holds in the air."
+            }
+          },
+          {
+            "src": "godot_karsilikli.jpg",
+            "caption": {
+              "tr": "Ester ve Val",
+              "en": "Ester and Val"
+            },
+            "alt": {
+              "tr": "Ester ve sırtı dönük Val parmaklarıyla birbirini işaret ediyor.",
+              "en": "Ester and Val, whose back is turned, point at each other."
+            }
+          },
+          {
+            "src": "godot_bekleyis.jpg",
+            "caption": {
+              "tr": "Bekleyiş",
+              "en": "The wait"
+            },
+            "alt": {
+              "tr": "Val ve Ester yan yana oturmuş yukarı bakıyor; Val şapkasını kucağında tutuyor.",
+              "en": "Val and Ester sit side by side looking up; Val holds his hat in his lap."
             }
           }
         ]
@@ -289,11 +332,119 @@
             "en": "Rider page in Turkish: general lighting, five spotlights, an RGB spotlight, a standard sound system and a list of the set pieces."
           },
           "page": 3
+        },
+        {
+          "src": "godot_isik_eskizi_1.jpg",
+          "caption": {
+            "tr": "Işık bölgeleri eskizi",
+            "en": "Lighting areas sketch"
+          },
+          "alt": {
+            "tr": "Defterde sahne planı eskizi: masalar ve bavullar üzerinde renkli dairelerle ışık bölgeleri.",
+            "en": "A notebook sketch of the stage plan with coloured circles marking lighting areas over the tables and suitcases."
+          }
+        },
+        {
+          "src": "godot_isik_eskizi_2.jpg",
+          "caption": {
+            "tr": "“Döngü” sahnesi LED renkleri",
+            "en": "“Döngü” scene LED colours"
+          },
+          "alt": {
+            "tr": "Defterde sahne planı eskizi: kırmızı, turuncu, sarı ve beyaz LED daireleri ile renk kodları.",
+            "en": "A notebook sketch of the stage plan with red, orange, yellow and white LED circles and their colour codes."
+          }
         }
+      ]
+    },
+    "poster": {
+      "src": "godot_afis.jpg",
+      "alt": {
+        "tr": "Godot'yu Beklerken'i Beklerken afişi: sarı çerçeve içinde iki oyuncunun yakın plan yüzleri, oyunun adı ve künyesi.",
+        "en": "Poster for Waiting for Waiting for Godot: close-ups of two actors in a yellow frame, with the title and credits in Turkish."
+      }
+    }
+  },
+  "cosa-sahne": {
+    "figures": {
+      "kirik-pot": [
+        [
+          {
+            "src": "kirik_pot_ikili.jpg",
+            "caption": {
+              "tr": "Kırık Pot, kısa form gösteri",
+              "en": "Kırık Pot, short-form show"
+            },
+            "alt": {
+              "tr": "Berkay Yazar ve bir oyuncu sahnede yan yana bir şeyi izliyor; topluluk arkada oturuyor.",
+              "en": "Berkay Yazar and another performer stand side by side watching something; the ensemble sits behind them."
+            }
+          }
+        ],
+        [
+          {
+            "src": "kirik_pot_karsilasma.jpg",
+            "caption": {
+              "tr": "Karşılaşma",
+              "en": "A confrontation"
+            },
+            "alt": {
+              "tr": "Berkay Yazar elleri belinde duran bir oyuncuya parmağını uzatıyor.",
+              "en": "Berkay Yazar points a finger at a performer who stands with her hands on her hips."
+            }
+          },
+          {
+            "src": "kirik_pot_topluluk.jpg",
+            "caption": {
+              "tr": "Topluluk sahnesi",
+              "en": "Ensemble scene"
+            },
+            "alt": {
+              "tr": "Önde iki oyuncu birbirine bağırıyor; Berkay Yazar ve bir oyuncu arkadan izliyor.",
+              "en": "Two performers shout at each other in front while Berkay Yazar and another performer watch from behind."
+            }
+          }
+        ]
+      ],
+      "dasdas": [
+        [
+          {
+            "src": "dasdas_bes_kisi.jpg",
+            "caption": {
+              "tr": "Beş kişilik ekip sahnede",
+              "en": "The five-person team on stage"
+            },
+            "alt": {
+              "tr": "Beş oyuncu aynı sahnede: üçü ayakta birbirine sokulmuş, ikisi yerde üst üste.",
+              "en": "Five performers in one scene: three stand close together and two lie on the floor."
+            }
+          },
+          {
+            "src": "dasdas_ikili.jpg",
+            "caption": {
+              "tr": "DasDas, İstanbul",
+              "en": "DasDas, Istanbul"
+            },
+            "alt": {
+              "tr": "Berkay Yazar ve bir oyuncu üzerinde adları yazan beyaz tişörtlerle seyirciye dönük oynuyor.",
+              "en": "Berkay Yazar and another performer play towards the audience in white T-shirts with their names on them."
+            }
+          },
+          {
+            "src": "dasdas_yuruyus.jpg",
+            "caption": {
+              "tr": "Festival gösterisi",
+              "en": "Festival show"
+            },
+            "alt": {
+              "tr": "İki oyuncu yan yana yürürken birbirine bakıyor; arkada başka bir oyuncu bekliyor.",
+              "en": "Two performers look at each other as they walk side by side; another waits behind them."
+            }
+          }
+        ]
       ]
     }
   },
-  "cosa-sahne": {},
   "cosa-sahne-atolyesi": {
     "figures": {
       "structure": [
@@ -343,6 +494,116 @@
       ]
     }
   },
-  "cosa-ops": {},
-  "kirik-pot-gise": {}
+  "cosa-ops": {
+    "base": "analist",
+    "cover": "ops_atolyeler.png",
+    "gallery": [
+      {
+        "src": "ops_pano.png",
+        "caption": {
+          "tr": "Ana sayfa",
+          "en": "Dashboard"
+        },
+        "alt": {
+          "tr": "COSA OPS ana sayfası: finans özeti, aktif atölye ve katılımcı sayıları, beklenen ve toplanan aidat, dikkat gerektiren işler ve hızlı işlem düğmeleri.",
+          "en": "COSA OPS dashboard: a finance summary, active workshop and participant counts, expected and collected fees, items needing attention and quick-action buttons."
+        }
+      },
+      {
+        "src": "ops_atolyeler.png",
+        "caption": {
+          "tr": "Atölyeler",
+          "en": "Workshops"
+        },
+        "alt": {
+          "tr": "Atölye listesi: her kartta atölye adı, eğitmen, katılımcı sayısı ve toplanan aidat; üstte durum, eğitmen, ödeme ve tarih filtreleri.",
+          "en": "Workshop list: each card shows the workshop name, instructor, participant count and fees collected, with status, instructor, payment and date filters above."
+        }
+      },
+      {
+        "src": "ops_atolye_aidat.png",
+        "caption": {
+          "tr": "Atölye ve aidat",
+          "en": "Workshop and fees"
+        },
+        "alt": {
+          "tr": "Bir atölyenin aylık tahsilat ekranı: beklenen, toplanan ve kalan tutar, tahsilat oranı çubuğu ve katılımcı başına ödeme durumu.",
+          "en": "A workshop's monthly collection screen: expected, collected and outstanding amounts, a progress bar and each participant's payment status."
+        }
+      },
+      {
+        "src": "ops_alan_kullanimi.png",
+        "caption": {
+          "tr": "Alan kullanımı",
+          "en": "Space use"
+        },
+        "alt": {
+          "tr": "Aylık salon takvimi: atölye, prova ve dış grup kullanımları gün kutularında saatleriyle listeleniyor.",
+          "en": "Monthly room calendar: workshop, rehearsal and external group bookings listed with their times in each day."
+        }
+      }
+    ]
+  },
+  "kirik-pot-gise": {
+    "base": "analist",
+    "cover": "gise_ozet.png",
+    "gallery": [
+      {
+        "src": "gise_ozet.png",
+        "caption": {
+          "tr": "Özet",
+          "en": "Summary"
+        },
+        "alt": {
+          "tr": "Gişe özet ekranı: kapasite 74/70, taşma uyarısı, boş yer ve kalan taşma hakkı, gelen ve kalan giriş sayıları.",
+          "en": "Box office summary: capacity 74/70, an overflow warning, free seats and remaining overflow allowance, and arrived and remaining entries."
+        }
+      },
+      {
+        "src": "gise_liste_odeme.png",
+        "caption": {
+          "tr": "Liste ve ödeme",
+          "en": "List and payment"
+        },
+        "alt": {
+          "tr": "Rezervasyon listesi ve seçili kaydın ödeme paneli: filtreler, kayıt başına bilet ve giriş durumu, kalan borç, nakit veya IBAN ile ödeme alma.",
+          "en": "Reservation list with the payment panel for the selected booking: filters, tickets and entries per booking, the outstanding amount and taking payment in cash or by IBAN."
+        }
+      }
+    ]
+  },
+  "lysistrata-nin-elmasi": {},
+  "domuz": {},
+  "rumuz-goncagul": {},
+  "yapay-zamanlar": {},
+  "heybeden-gercekustu-cocuklar": {},
+  "kocasini-pisiren-kadinlar": {},
+  "ispirtizma": {},
+  "kaktuslu-adam-2023": {},
+  "leenane": {},
+  "ahlar-agaci": {
+    "figures": {
+      "overview": [
+        [
+          {
+            "src": "ahlar_dekor_kurulum.jpg",
+            "caption": {
+              "tr": "Dekor kurulumu",
+              "en": "Set installation"
+            },
+            "alt": {
+              "tr": "Siyah beyaz: merdivenin üstünde çalışan bir kişi, uzun kumaş şeritlerden oluşan ağacı sahnenin üstüne bağlıyor.",
+              "en": "Black and white: a person on a ladder ties up a tree made of long fabric strips above the stage."
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "art": {},
+  "kaktuslu-adam-2021": {},
+  "teleport-2024": {},
+  "ormanlardan-hemen-onceki-gece": {},
+  "jekyll-hyde": {},
+  "colonel-bird": {}
 }

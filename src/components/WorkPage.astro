@@ -1,0 +1,134 @@
+---
+// Page for a theatre item (a work, a play or a company) or a software project that has an entry in media.json.
+// Standard layout, top to bottom:
+//   hero (media.json `hero`: the photo with the title and the item text over it; no hero: title and text on paper)
+//   · overview (facts, roles and role phases, links; media.json `poster` beside it)
+//   · the item's `case` blocks from sanat/{tr,en}.json, in order.
+// An item without `case` blocks gets only the overview, built from the item itself (production line, roles, links):
+// that is the standard play page, filled in later with a poster, a hero photo and blocks as they come.
+// Block kinds: `facts` (the overview), `text`, `parts`, `links`, `steps` (headings and texts on the left, the block's photos as a
+// carousel on the right), `media` (gallery, cues, docs: that part of media.json). media.json `figures` adds photos to the block
+// with that id: beside the text when there is one, else below it (`visual`: above it).
+// Software projects (media.json `base: "analist"`) use a compact layout: block headings in a column on the left.
+// Rendered by src/pages/[lang]/sanat/[work].astro and src/pages/[lang]/analist/[work].astro; page() in src/lib/asset.js builds the URL.
+import { statSync } from 'node:fs';
+import { Picture } from 'astro:assets';
+import Head from './Head.astro';
+import TabViewer from './TabViewer.astro';
+import CueViewer from './CueViewer.astro';
+import Figures from './Figures.astro';
+import Carousel from './Carousel.astro';
+import ToTop from './ToTop.astro';
+import { asset, baseOf } from '../lib/asset.js';
+import '../styles/landing.css';
+import '../styles/work.css';
+import ui from '../content/ui.json';
+import media from '../content/media.json';
+import tr from '../content/sanat/tr.json';
+import en from '../content/sanat/en.json';
+
+const { lang, work } = Astro.props;
+const t = ui[lang];
+const other = lang === 'tr' ? 'en' : 'tr';
+const item = (lang === 'tr' ? tr : en).sections.flatMap((s) => s.items).find((i) => i.id === work);
+const m = media[work];
+const base = baseOf(work);
+const compact = base === 'analist';
+const links = item.links?.filter((l) => l.url !== `/${lang}/${base}/${work}/`) ?? []; // all but the link to this page
+const pdf = m.docs && `/docs/${work}/${m.docs.pdf}`;
+const pdfMb = pdf && (statSync(`public${pdf}`).size / 1048576).toFixed(1);
+const docs = m.docs?.items.map((d) => ({ ...d, href: d.page ? `${pdf}#page=${d.page}` : undefined }));
+const blocks = item.case ?? [{ id: 'overview', title: t.overview, facts: [{ label: t.production, value: item.meta }] }];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} path={`${base}/${work}/`} title={`${item.title} · Berkay Yazar`} description={item.text ?? `${item.title}: ${item.meta}`} />
+  </head>
+  <body data-mode={base} class:list={{ compact }}>
+    <a class="skip" href="#content">{t.skip}</a>
+    <nav class="work-nav wrap">
+      {base === 'analist'
+        ? <><a href={`/${lang}/analist/#v-projects`}>← {t.analist}</a><a href={`/${lang}/sanat/#v-selected`}>← {t.sanat}</a></>
+        : <a href={`/${lang}/sanat/#v-selected`}>← {t.sanat}</a>}
+      <a href={`/${other}/${base}/${work}/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      {m.hero ? (
+        <header class="work-hero">
+          <Picture src={asset(work, m.hero.src)} alt={m.hero.alt[lang]} formats={['avif', 'webp']} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'work-hero-pic' }} style={m.hero.pos && `object-position:${m.hero.pos}`} />
+          <div class="work-hero-text">
+            <div class="wrap">
+              <h1 class:list={{ long: item.title.length > 40 }}>{item.title}</h1>
+              {item.text && <p class="about">{item.text}</p>}
+            </div>
+          </div>
+        </header>
+      ) : (
+        <header class="work-intro wrap">
+          <h1 class:list={{ long: item.title.length > 40 }}>{item.title}</h1>
+          {item.text && <p class="about">{item.text}</p>}
+        </header>
+      )}
+      {blocks.map((b) => ({ ...b, figs: m.figures?.[b.id] })).map((b) => b.steps ? (
+        <section class="case process" id={b.id} aria-labelledby={`h-${b.steps[0].id}`}>
+          <div class="wrap process-in">
+            <div class="steps">
+              {b.steps.map((s) => (
+                <div class="step" id={s.id}>
+                  <h2 id={`h-${s.id}`}>{s.title}</h2>
+                  {s.text.map((p) => <p class="case-text">{p}</p>)}
+                </div>
+              ))}
+            </div>
+            {b.figs && <div class="process-media"><Carousel rows={b.figs} work={work} lang={lang} quality={m.quality} label={t.photos} t={t} /></div>}
+          </div>
+        </section>
+      ) : (
+        <section class="case" id={b.id} aria-labelledby={`h-${b.id}`}>
+          <div class="wrap case-in">
+            <h2 id={`h-${b.id}`}>{b.title}</h2>
+            <div class:list={['case-body', { beside: b.figs?.flat().length === 1 || (b.facts && m.poster) }]}>
+              <div class="case-main">
+                {b.visual && b.figs && <Figures rows={b.figs} work={work} lang={lang} quality={m.quality} />}
+                {b.facts && (
+                  <dl class="facts">
+                    {b.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+                    {item.roles && <div><dt>{t.roles}</dt><dd><ul class="roles">{item.roles.map((r) => <li>{r}</li>)}</ul></dd></div>}
+                    {item.phases?.map((p) => <div><dt>{p.when}</dt><dd><ul class="roles">{p.roles.map((r) => <li>{r}</li>)}</ul></dd></div>)}
+                  </dl>
+                )}
+                {b.text?.map((p) => <p class="case-text">{p}</p>)}
+                {b.facts && m.note && <p class="work-note">{m.note[lang]}</p>}
+                {b.facts && links.length > 0 && <p class="links">{links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+                {b.parts && (
+                  <div class="parts">
+                    {b.parts.map((x) => <div><h3>{x.title}</h3><p class="case-text">{x.text}</p></div>)}
+                  </div>
+                )}
+                {b.links && <p class="links">{b.links.map((l) => <a href={l.url} rel="noopener">{l.label}</a>)}</p>}
+                {b.media === 'gallery' && <TabViewer items={m.gallery} work={work} lang={lang} id="views" label={b.title} quality={m.quality} />}
+                {b.media === 'cues' && <CueViewer cues={m.cues} work={work} lang={lang} t={t} quality={m.quality} />}
+                {b.media === 'cues' && <p class="cv-note">{t.cuesNote}</p>}
+                {b.media === 'docs' && <TabViewer items={docs} work={work} lang={lang} id="docs" label={b.title} quality={m.quality} />}
+                {b.media === 'docs' && (
+                  <p class="links doc-links">
+                    <a href={pdf}>{t.pdfView}</a>
+                    <a href={pdf} download>{t.pdfDownload} <small>PDF · {pdfMb} MB</small></a>
+                  </p>
+                )}
+              </div>
+              {!b.visual && b.figs && <Figures rows={b.figs} work={work} lang={lang} quality={m.quality} />}
+              {b.facts && m.poster && (
+                <figure class="poster">
+                  <Picture src={asset(work, m.poster.src)} alt={m.poster.alt[lang]} formats={['avif', 'webp']} widths={[400, 700, 1080].filter((w) => w <= asset(work, m.poster.src).width)} sizes="(min-width: 820px) 30vw, 92vw" loading="lazy" />
+                </figure>
+              )}
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
+    <ToTop label={t.toTop} />
+  </body>
+</html>

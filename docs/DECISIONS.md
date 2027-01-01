@@ -42,3 +42,13 @@
 - 2026-12-30: QR kod kullanılmayacak; Link Hub için alan adı kararı gerekmiyor. Gösterim tarihleri sanat profilinde Güncel Sahne'nin başında elle kaydırılan şerit olarak (otomatik dönen carousel yok), ana sayfada isim alanında tek satır "Sıradaki" olarak görünür; ana sayfa ızgarası korunur. Salı ve Perşembe sabit prova günü, herkese "dolu gün" olarak.
 - 2026-12-30: 9 Ocak 2027 Rumuz Goncagül (Sıtkı) gösterimi iptal; Yaklaşan kaydı kaldırıldı. Lysistrata'nın Elması Aksi Tiyatro'nun yapımı olarak yazılır. Gösterim tarihleri `npm run shows:add` ve `npm run shows:sync` ile eklenir; betikler yalnızca ekler, silmez. Bütün sayfaların paylaşım görseli kare portre.
 - 2026-12-30: `/links` yalnızca tarihi olan gösterimleri gösterir; tarihsiz güncel oyunlar (repertuvar) orada yer almaz. "Güncel Sahne" listesi tarihlerden bağımsızdır, yalnızca `ongoing` işaretiyle değişir. Rumuz Goncagül'de Sıtkı rolü şimdilik yazılmaz.
+- 2026-12-31: Yazılım projeleri (COSA OPS, Kırık Pot Gişe) `/{tr,en}/analist/<proje>/` altında; eski `/sanat/` adresleri 301 ile yönlenir. Sayfanın hangi bölümde durduğunu `media.json` `base` alanı belirler. Analist profili CV gibi okunur, sanat profili kadar yoğun olması beklenmez.
+- 2026-12-31: Ekran görüntülerinde gerçek kişi adları ve e-posta bulanıklaştırılır; COSA OPS'ta test verisinden kalan atölye ve etkinlik adları temsili adlarla değiştirilir.
+- 2026-12-31: İzin bekleyen Godot, Kırık Pot ve DasDas görsellerine sahibi izin verdi. Ester performans videosu konmaz. Arama motoru indekslemesi şimdilik kapalı; alan adı kararı sonra.
+- 2026-12-31: Bilet bağlantıları ve tarihler `/links`'te toplanır; profil sayfaları "ne oynuyorum"u gösterir ve oraya bağlanır. Her işin tek bir asıl yeri olur, diğer yerler kısa kart ya da satırla oraya bağlanır.
+- 2026-12-31: Profil sayfalarının yeni tasarımı mevcutları bozmadan `/{tr,en}/v2/` altında önizleme olarak hazırlanır; sahibi onaylarsa gerçek adreslere taşınır.
+- 2026-12-31: Her oyunun standart bir sayfası olur: kapak fotoğrafı üzerinde başlık ve metin, yanında afişli künye, sonra varsa bloklar. Sayfası olan işi `media.json` girdisi belirler; bloğu olmayan iş künyesini kendi kaydından alır. Görseller buldukça eklenir.
+- 2026-12-31: Sitede uzun tire (—) kullanılmaz, yerine kısa çizgi (-) yazılır; tarih aralıklarındaki en dash (–) kalır.
+- 2026-12-31: No Tiyatro etkinlikleri (ISC kampları ve oradaki atölyeler) No Tiyatro'nun kendi program sayfalarına bağlanır.
+- 2027-01-02: Yeni profil tasarımı onaylandı ve gerçek adreslere taşındı; eski açılış ızgarası (`Landing.astro`) kaldırıldı.
+- 2027-01-02: Ana sayfanın öne çıkan çalışması ayrı tutulmaz; Seçilmiş Çalışmalar listesi (`curation.json`) döner şekilde gösterilir. Tek liste, iki yer.

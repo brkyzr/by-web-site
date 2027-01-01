@@ -1,6 +1,6 @@
 {
   "name": "Berkay Yazar",
-  "title": "Theatre Maker — Performer, Producer & Technical Theatre Practitioner",
+  "title": "Theatre Maker - Performer, Producer & Technical Theatre Practitioner",
   "about": "I am an independent theatre maker working across acting, ensemble creation, production, technical theatre and teaching. I co-founded Gri Şehir Tiyatrosu and Sisifos Sanat and currently work with Cosa Sahne. Working with limited resources has taught me to think of performance together with the practical labour that makes it possible.",
   "sections": [
     {
@@ -131,7 +131,7 @@
             "acting",
             "production"
           ],
-          "title": "Waiting for Waiting for Godot (Ester)",
+          "title": "Waiting for Waiting for Godot",
           "meta": "Sisifos Sanat, 2025–Feb 2026",
           "roles": [
             "Actor (Ester)",
@@ -196,27 +196,32 @@
               ]
             },
             {
-              "id": "character",
-              "title": "Character Research: Ester",
-              "text": [
-                "I was drawn to Ester from my first reading of Dave Hanson's play. He sees himself as a master actor while waiting backstage for a chance to perform.",
-                "Behind the display are disappointment and an awareness of what has not happened in his life."
-              ]
-            },
-            {
-              "id": "physical",
-              "title": "Physical Approach: The Peacock",
-              "text": [
-                "Through an animal exercise I found the peacock: lifted posture, expressive arms, carefully placed poses and a need to be seen.",
-                "I used the peacock's posture as an entry into the role, then explored how that outward confidence could coexist with vulnerability."
-              ]
-            },
-            {
-              "id": "rehearsal",
-              "title": "Rehearsal and Creative Collaboration",
-              "text": [
-                "Our three actors worked with the directing team and choreographer. Conservatory training and independent theatre experience stood side by side in the team, and rehearsals became a place where we learned from each other.",
-                "Some of the rehearsals took place in a home."
+              "id": "process",
+              "steps": [
+                {
+                  "id": "character",
+                  "title": "Character Research: Ester",
+                  "text": [
+                    "I was drawn to Ester from my first reading of Dave Hanson's play. He sees himself as a master actor while waiting backstage for a chance to perform.",
+                    "Behind the display are disappointment and an awareness of what has not happened in his life."
+                  ]
+                },
+                {
+                  "id": "physical",
+                  "title": "Physical Approach: The Peacock",
+                  "text": [
+                    "Through an animal exercise I found the peacock: lifted posture, expressive arms, carefully placed poses and a need to be seen.",
+                    "I used the peacock's posture as an entry into the role, then explored how that outward confidence could coexist with vulnerability."
+                  ]
+                },
+                {
+                  "id": "rehearsal",
+                  "title": "Rehearsal and Creative Collaboration",
+                  "text": [
+                    "Our three actors worked with the directing team and choreographer. Conservatory training and independent theatre experience stood side by side in the team, and rehearsals became a place where we learned from each other.",
+                    "Some of the rehearsals took place in a home."
+                  ]
+                }
               ]
             },
             {
@@ -242,14 +247,11 @@
               ]
             },
             {
-              "id": "gallery",
-              "title": "Gallery"
-            },
-            {
               "id": "docs",
               "title": "Technical Documentation",
               "text": [
-                "The technical rider contains the credits, the lighting and sound requirements and the set layout made in SketchUp. The layout is drawn for a stage of about 800 × 775 cm and adapts to other stages. The document is in Turkish. Click a preview to open that page of the PDF."
+                "The technical rider contains the credits, the lighting and sound requirements and the set layout made in SketchUp. The layout is drawn for a stage of about 800 × 775 cm and adapts to other stages. The document is in Turkish. Click a preview to open that page of the PDF.",
+                "The lighting sketches in the last two tabs are also part of the production's technical working documents."
               ],
               "media": "docs"
             }
@@ -537,6 +539,10 @@
           ],
           "links": [
             {
+              "label": "Festival page (DasDas)",
+              "url": "https://www.dasdas.com.tr/dogaclama-tiyatro-festivali"
+            },
+            {
               "label": "On the Cosa Sahne page",
               "url": "/en/sanat/cosa-sahne/#dasdas"
             }
@@ -605,7 +611,8 @@
           "id": "rumuz-goncagul",
           "date": "2026",
           "categories": [
-            "technical"
+            "technical",
+            "acting"
           ],
           "title": "Rumuz Goncagül",
           "company": "MasKumpanya",
@@ -629,6 +636,14 @@
             {
               "label": "Instagram @maskumpanya",
               "url": "https://www.instagram.com/maskumpanya/"
+            }
+          ],
+          "phases": [
+            {
+              "when": "2027–Present",
+              "roles": [
+                "Actor (Sıtkı)"
+              ]
             }
           ]
         },
@@ -890,6 +905,14 @@
               ]
             },
             {
+              "id": "screens",
+              "title": "Screens",
+              "text": [
+                "Screenshots from a test environment: people's names are blurred, workshop and event names are placeholders."
+              ],
+              "media": "gallery"
+            },
+            {
               "id": "approach",
               "title": "Development Approach",
               "text": [
@@ -928,7 +951,7 @@
               "links": [
                 {
                   "label": "Kırık Pot Box Office",
-                  "url": "/en/sanat/kirik-pot-gise/"
+                  "url": "/en/analist/kirik-pot-gise/"
                 }
               ]
             },
@@ -961,7 +984,7 @@
           "links": [
             {
               "label": "Project page",
-              "url": "/en/sanat/cosa-ops/"
+              "url": "/en/analist/cosa-ops/"
             }
           ]
         },
@@ -1093,6 +1116,14 @@
               ]
             },
             {
+              "id": "screens",
+              "title": "Screens",
+              "text": [
+                "Screenshots from the box office of the 6 December 2026 show; audience names and the email address are blurred."
+              ],
+              "media": "gallery"
+            },
+            {
               "id": "use",
               "title": "Real-world Use",
               "text": [
@@ -1141,7 +1172,7 @@
               "links": [
                 {
                   "label": "COSA OPS",
-                  "url": "/en/sanat/cosa-ops/"
+                  "url": "/en/analist/cosa-ops/"
                 }
               ]
             }
@@ -1149,7 +1180,7 @@
           "links": [
             {
               "label": "Project page",
-              "url": "/en/sanat/kirik-pot-gise/"
+              "url": "/en/analist/kirik-pot-gise/"
             }
           ]
         }
@@ -1186,14 +1217,14 @@
             "Production coordination",
             "Technical and backstage work"
           ],
-          "text": "Involved in Colonel Bird, Dr. Jekyll & Mr. Hyde, The Beauty Queen of Leenane and Ah'lar Ağacı. The company is now effectively inactive.",
+          "text": "An independent theatre company that grew out of a university theatre club and the friendships made there. I took an active part in running the company and in its artistic work. The company is now effectively inactive.",
           "date": "2018",
           "end": "2023"
         },
         {
           "id": "sisifos-sanat",
           "title": "Sisifos Sanat",
-          "meta": "2021–2026 · Last performance: Feb 2026",
+          "meta": "2021–2026",
           "roles": [
             "Co-founder",
             "Acting",
@@ -1203,14 +1234,14 @@
             "Festival and venue organisation",
             "Technical operation"
           ],
-          "text": "Involved in Kaktüslü Adam, Ormanlardan Hemen Önceki Gece, Art, Teleport and Waiting for Waiting for Godot. I remain affiliated with the company, which has had no new production since Godot's final performance in February 2026.",
+          "text": "Another independent company, where we carried on making theatre after Gri Şehir Tiyatrosu and produced professional work. I remain affiliated with the company, which has had no new production since the final performance of Waiting for Waiting for Godot in February 2026.",
           "date": "2021",
           "end": "2026-02"
         },
         {
           "id": "cosa-sahne",
           "title": "Cosa Sahne",
-          "meta": "Sep 2025–Present",
+          "meta": "2025–Present",
           "roles": [
             "Collective member",
             "Improviser",
@@ -1220,7 +1251,7 @@
             "Workshop organisation",
             "Theatre management software development (COSA OPS)"
           ],
-          "text": "I began attending workshops in 2025 and joined the team around September 2025. I have taught acting since July 2026.",
+          "text": "I met Cosa Sahne through the workshops they ran in April 2025. A bond grew naturally from there, and I joined the team in September 2025. I have taught theatre and acting since July 2026, and I take part in running the team and developing its IT processes.",
           "links": [
             {
               "label": "My work there",
@@ -1280,7 +1311,7 @@
                 },
                 {
                   "label": "Kırık Pot Box Office (separate digital project)",
-                  "url": "/en/sanat/kirik-pot-gise/"
+                  "url": "/en/analist/kirik-pot-gise/"
                 }
               ]
             },
@@ -1290,6 +1321,12 @@
               "visual": true,
               "text": [
                 "5 September 2026, DasDas, Istanbul. A one-hour festival show we performed for Cosa Sahne."
+              ],
+              "links": [
+                {
+                  "label": "Festival page (DasDas)",
+                  "url": "https://www.dasdas.com.tr/dogaclama-tiyatro-festivali"
+                }
               ],
               "parts": [
                 {
@@ -1500,7 +1537,13 @@
           "roles": [
             "On-site operations coordinator"
           ],
-          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
+          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team.",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/international-stage-camp-isc-shakespeares-globe-cappadocia-edition-2026/"
+            }
+          ]
         },
         {
           "id": "isc-ephesus-2026",
@@ -1510,7 +1553,13 @@
           "roles": [
             "On-site operations coordinator"
           ],
-          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team."
+          "text": "Classroom setup and checks, responding to instructors’ and participants’ support needs, and coordinating on-site operations with the organising team.",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/international-stage-camp-isc-ephesus-edition-ii-2026/"
+            }
+          ]
         },
         {
           "id": "cosa-sahne-oyun-cikarma",
@@ -1638,7 +1687,13 @@
             "On-site operations coordinator"
           ],
           "date": "2027-01",
-          "upcoming": true
+          "upcoming": true,
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/isc-winter-2027/"
+            }
+          ]
         }
       ]
     },
@@ -1745,9 +1800,15 @@
           "categories": [
             "physical"
           ],
-          "title": "Mask & Body — Commedia dell'Arte",
+          "title": "Mask & Body - Commedia dell'Arte",
           "meta": "Claudio de Maglio, NO Tiyatro, November 2025 · 12 hours",
-          "text": "Foundational mask work on body–rhythm–gesture relationships and physical improvisation."
+          "text": "Foundational mask work on body–rhythm–gesture relationships and physical improvisation.",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/claudio-de-maglio-mask-and-body-2025/"
+            }
+          ]
         },
         {
           "id": "hale-spolin",
@@ -1783,7 +1844,13 @@
           ],
           "title": "Physical Theatre & Ensemble",
           "meta": "David Glass, NO Tiyatro, 5–7 December 2025 · 18 hours",
-          "date": "2025-12"
+          "date": "2025-12",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/david-glass-the-alchemy-of-the-extraordinary-2025/"
+            }
+          ]
         },
         {
           "id": "meindl-self-tape",
@@ -1792,7 +1859,13 @@
           ],
           "title": "Self-tape / Screen Acting",
           "meta": "Anthony Meindl, NO Tiyatro, 20–21 December 2025 · 12 hours",
-          "date": "2025-12"
+          "date": "2025-12",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/anthony-meindl-acting-for-camera-2025/"
+            }
+          ]
         },
         {
           "id": "letailleur-acting",
@@ -1847,7 +1920,13 @@
           "roles": [
             "Participant"
           ],
-          "end": "2026-02"
+          "end": "2026-02",
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/international-stage-camp-isc-winter-edition-2026/"
+            }
+          ]
         },
         {
           "id": "actors-journey-2026",
@@ -1886,6 +1965,12 @@
           "categories": [
             "physical",
             "creation"
+          ],
+          "links": [
+            {
+              "label": "No Tiyatro page",
+              "url": "https://notiyatro.com/en/program/gecko-theatre-physical-theatre-and-devising-2026/"
+            }
           ]
         },
         {

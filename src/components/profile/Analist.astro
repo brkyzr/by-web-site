@@ -1,0 +1,122 @@
+---
+// Business analyst profile (/{lang}/analist/), read like a CV. Content: analist/{tr,en}.json.
+// Hero: three top-aligned columns: portrait · name, summary, PDF CV and contact links · skills, certificates and awards in small type.
+// Projects: a hand-scrolled carousel (screenshot when the project has a page, a text card otherwise).
+// Experience and education side by side; contact at the end.
+import { Picture } from 'astro:assets';
+import Shell from './Shell.astro';
+import ui from '../../content/ui.json';
+import tr from '../../content/analist/tr.json';
+import en from '../../content/analist/en.json';
+import { cover } from '../../lib/asset.js';
+import { sortItems, years } from '../../lib/sort.js';
+import portrait from '../../assets/home/headshot-analist.jpg';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const d = lang === 'tr' ? tr : en;
+const L = {
+  tr: { crumb: 'Ana sayfa', projects: 'Projeler', page: 'Proje sayfası', soon: 'Ekran görüntüsü ve bağlantı yakında', cv: 'PDF CV', email: 'E-posta', cvNav: 'Deneyim ve Eğitim', onPage: 'Bu sayfada', alt: 'Berkay Yazar, beyaz fonda koyu yeşil gömlek ve lacivert örgü kravatla gülümsüyor.' },
+  en: { crumb: 'Home', projects: 'Projects', page: 'Project page', soon: 'Screenshot and link coming soon', cv: 'PDF CV', email: 'Email', cvNav: 'Experience and Education', onPage: 'On this page', alt: 'Berkay Yazar smiling against a white background, in a dark green shirt and a navy knitted tie.' },
+}[lang];
+
+const sec = (id) => d.sections.find((s) => s.id === id);
+const pageOf = (i) => i.links?.find((l) => l.url.startsWith(`/${lang}/analist/`))?.url;
+// projects with a page first, then the rest; newest first within each
+const projects = sortItems(sec('projects').items).map((i) => {
+  const url = pageOf(i);
+  const id = url?.split('/').filter(Boolean).at(-1);
+  return { ...i, url, c: id ? cover(id, lang) : null };
+}).sort((a, b) => Number(!a.url) - Number(!b.url));
+const contact = sec('contact').items[0];
+const linkedin = contact.links?.find((l) => l.url.includes('linkedin.com'))?.url;
+const email = contact.links?.find((l) => l.url.startsWith('mailto:'))?.url;
+const cv = `/cv/berkay-yazar-cv-analist-${lang}.pdf`;
+const sections = [
+  { id: 'v-projects', nav: L.projects },
+  { id: 'v-cv', nav: L.cvNav },
+  { id: 'v-contact', nav: sec('contact').title },
+];
+const arrow = '<path d="M8 50h76M54 20l30 30-30 30"/>';
+const span = (i) => (i.date ? years(i) : i.meta);
+---
+<Shell lang={lang} mode="analist" title={`Berkay Yazar · ${d.title}`} description={t.descAnalist} sections={sections}>
+  <section class="v-hero cv" aria-labelledby="v-name">
+    <Picture class="v-hero-img" pictureAttributes={{ class: 'v-hero-pic small' }} src={portrait} alt={L.alt} formats={['avif', 'webp']} widths={[360, 496]} sizes="(max-width: 759px) 70vw, 352px" loading="eager" />
+    <div class="v-id">
+      <p class="v-crumb"><a href={`/${lang}/`}>{L.crumb}</a> <span aria-hidden="true">›</span> {t.analist}</p>
+      <h1 id="v-name">{d.name}</h1>
+      <p class="v-role">{d.title}</p>
+      <p class="v-about">{d.about}</p>
+      <p class="v-actions">
+        <a class="v-btn" href={cv} download>{L.cv}</a>
+        {linkedin && <a href={linkedin} rel="noopener">LinkedIn</a>}
+        {email && <a href={email}>{L.email}</a>}
+      </p>
+      <nav class="v-jump" aria-label={L.onPage}>
+        <ul>{sections.map((x) => <li><a href={`#${x.id}`}>{x.nav}</a></li>)}</ul>
+      </nav>
+    </div>
+    <dl class="v-facts" aria-label={sec('skills').title}>
+      {sec('skills').items.map((s) => <div><dt>{s.title}</dt><dd>{s.text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section id="v-projects" class="v-band" aria-labelledby="h-projects">
+    <div class="wrap" data-rail>
+      <div class="v-head">
+        <h2 id="h-projects">{L.projects}</h2>
+        <div class="v-rail-nav">
+          <button type="button" class="v-rail-btn" aria-label={t.slidePrev}><svg viewBox="0 0 100 100" aria-hidden="true" style="transform:scaleX(-1)" set:html={arrow} /></button>
+          <button type="button" class="v-rail-btn" aria-label={t.slideNext}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></button>
+        </div>
+      </div>
+      <ol class="v-rail" tabindex="0" aria-label={L.projects}>
+        {projects.map((p) => (
+          <li class="v-card wide">
+            {p.c
+              ? <a class="v-shot" href={p.url} tabindex="-1" aria-hidden="true"><Picture src={p.c.img} alt="" formats={['avif', 'webp']} widths={[640, 1000]} sizes="(max-width: 699px) 86vw, 520px" /></a>
+              : <div class="v-shot empty" aria-hidden="true"><span>{L.soon}</span></div>}
+            <div class="v-card-body">
+              <h3>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+              <p class="when">{p.meta}</p>
+              {p.text && <p class="v-card-text">{p.text}</p>}
+              {p.url && <a class="v-go" href={p.url}><span>{L.page}</span><svg viewBox="0 0 100 100" aria-hidden="true" set:html={arrow} /></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="v-cv" class="v-band alt" aria-label={L.cvNav}>
+    <div class="wrap v-two">
+      {['experience', 'education'].map((id) => (
+        <div>
+          <h2 id={`h-${id}`}>{sec(id).title}</h2>
+          <ul class="v-cvlist">
+            {sortItems(sec(id).items).map((i) => (
+              <li>
+                <span class="yr">{span(i)}</span>
+                <div>
+                  <h3>{i.title}</h3>
+                  {i.meta && <p class="when">{i.meta}</p>}
+                  {i.text && <p>{i.text}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="v-contact" class="v-band dark" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">{sec('contact').title}</h2>
+      <p class="when">{contact.title}</p>
+      <ul class="v-reach">{(contact.links ?? []).map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}</ul>
+      <p><a class="v-btn light" href={cv} download>{t.cv}</a></p>
+    </div>
+  </section>
+</Shell>

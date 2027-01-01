@@ -48,7 +48,7 @@ for (const p of ['sanat', 'analist']) {
     const b = e.items.map((i) => i.id).join();
     if (a !== b) errors.push(`${p}/${s.id}: item ids differ between tr and en`);
     // everything that drives order and filters must be the same in both languages
-    const data = (i) => JSON.stringify([i?.date, i?.end, i?.ongoing, i?.upcoming, i?.orgs, i?.categories, i?.roles?.length, i?.links?.map((x) => (x.url.startsWith('/') ? 'local' : x.url))]); // outside links (tickets) must match
+    const data = (i) => JSON.stringify([i?.date, i?.end, i?.ongoing, i?.upcoming, i?.orgs, i?.categories, i?.roles?.length, i?.links?.map((x) => (x.url.startsWith('/') ? 'local' : x.url.replace(/^(https:\/\/[^/]+)\/en\//, '$1/')))]); // outside links (tickets) must match; an /en/ version of the same page counts as the same
     s.items.forEach((i, k) => { if (data(i) !== data(e.items[k])) errors.push(`${p}/${s.id}/${i.id ?? i.title}: dates, status, orgs, categories, number of roles or links (outside URLs) differ between tr and en`); });
     if (JSON.stringify([s.filters, s.orgFilters, s.layout]) !== JSON.stringify([e.filters, e.orgFilters, e.layout])) errors.push(`${p}/${s.id}: filters or layout differ between tr and en`);
   });
@@ -60,8 +60,9 @@ const enItems = new Map(itemsIn('en').map((i) => [i.id, i]));
 const both = (o) => Boolean(o?.tr?.trim() && o?.en?.trim());
 for (const [w, m] of Object.entries(media)) {
   if (!enItems.has(w)) errors.push(`media/${w}: no item with this id in sanat`);
-  for (const id of Object.keys(m.figures ?? {})) if (!enItems.get(w)?.case?.some((b) => b.id === id)) errors.push(`media/${w}: figures for ${id}, but no case block with that id`);
+  for (const id of Object.keys(m.figures ?? {})) if (!(enItems.get(w)?.case ?? [{ id: 'overview' }]).some((b) => b.id === id)) errors.push(`media/${w}: figures for ${id}, but no case block with that id`);
   if (m.hero && (!both(m.hero.alt) || !existsSync(`src/assets/works/${w}/${m.hero.src}`))) errors.push(`media/${w}: hero needs its file and both alt texts`);
+  if (m.poster && (!both(m.poster.alt) || !existsSync(`src/assets/works/${w}/${m.poster.src}`))) errors.push(`media/${w}: poster needs its file and both alt texts`);
   if (m.note && !both(m.note)) errors.push(`media/${w}: note needs tr and en`);
   const frames = new Set();
   if (m.cover && !m.gallery?.some((g) => g.src === m.cover)) errors.push(`media/${w}: cover ${m.cover} is not in its gallery`);
@@ -81,14 +82,15 @@ for (const [w, m] of Object.entries(media)) {
   if (frames.size > 1) errors.push(`media/${w}: cue images differ in size (${[...frames].join(', ')}), the crossfade needs one frame`);
 }
 
-// case-study blocks: same block ids in tr and en; a media block needs that part of media.json; a media.json work needs blocks
+// case-study blocks: same block ids in tr and en; a media block needs that part of media.json.
+// A media.json work without case blocks gets the standard play page (overview from the item itself).
 const trItems = itemsIn('tr');
 for (const it of enItems.values()) {
   // same blocks, and as many facts, paragraphs, parts and links in each
-  const blocks = (x) => JSON.stringify((x?.case ?? []).map((b) => [b.id, b.media, b.visual, ...['facts', 'text', 'parts', 'links'].map((k) => b[k]?.length)]));
+  const blocks = (x) => JSON.stringify((x?.case ?? []).map((b) => [b.id, b.media, b.visual, ...['facts', 'text', 'parts', 'links', 'steps'].map((k) => b[k]?.length)]));
   if (blocks(it) !== blocks(trItems.find((x) => x.id === it.id))) errors.push(`sanat/${it.id}: case blocks differ between tr and en`);
   for (const b of it.case ?? []) if (b.media && !media[it.id]?.[b.media]) errors.push(`sanat/${it.id}/${b.id}: no "${b.media}" for it in media.json`);
-  if (media[it.id] && !it.case) errors.push(`sanat/${it.id}: has a media.json entry (so a page) but no case blocks`);
+  if (JSON.stringify((it.phases ?? []).map((x) => x.roles.length)) !== JSON.stringify((trItems.find((x) => x.id === it.id)?.phases ?? []).map((x) => x.roles.length))) errors.push(`sanat/${it.id}: phases differ between tr and en`);
 }
 
 // curation.json: every selected id exists once, tags have labels, a photo has its file and both alt texts

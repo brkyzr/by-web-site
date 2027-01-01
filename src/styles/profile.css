@@ -1,0 +1,174 @@
+/* Profile pages (src/components/profile/; class prefix v-). Builds on landing.css (tokens, .wrap, .band, timeline, chips); carousels: rail.css. */
+@import './rail.css';
+
+/* top bar: home link, section links, language; sticks to the top */
+.v-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2rem); background: rgba(244, 243, 239, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.v-home { font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+.v-sections { flex: 1; min-width: 0; }
+.v-sections ul { display: flex; gap: 1.3rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.v-sections a { display: inline-flex; align-items: center; min-height: 48px; color: var(--mute); font-size: 0.92rem; white-space: nowrap; text-decoration: none; border-bottom: 2px solid transparent; }
+.v-sections a[aria-current] { color: var(--ink); border-color: var(--accent); }
+.v-lang { display: flex; margin-right: -0.6rem; }
+.v-lang a { display: grid; place-items: center; min-width: 40px; min-height: 48px; font-weight: 700; font-size: 0.92rem; color: var(--mute); text-underline-offset: 5px; }
+.v-lang a[aria-current] { color: var(--ink); text-decoration: none; }
+@media (max-width: 759px) {
+  .v-top { flex-wrap: wrap; gap: 0 1rem; }
+  .v-sections { order: 3; flex-basis: 100%; margin: 0 -1rem; padding: 0 1rem; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .v-lang { margin-left: auto; }
+}
+html { scroll-padding-top: 6.5rem; }
+
+/* hero: who, what, next date, CV; picture beside (stacked on phones) */
+.v-hero { display: grid; gap: 0; background: var(--paper); }
+.v-id { padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
+.v-crumb { margin: 0 0 1.5rem; font-size: 0.9rem; color: var(--mute); }
+.v-crumb a { color: inherit; text-underline-offset: 4px; }
+.v-id h1 { margin: 0; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 0.94; letter-spacing: -0.045em; font-weight: 700; }
+.v-role { margin: 1rem 0 0; color: var(--accent); font-weight: 700; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.3; letter-spacing: -0.01em; }
+.v-about { margin: 1.4rem 0 0; max-width: 60ch; font-size: 1.08rem; color: #3f3e3b; }
+.v-next-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 1.2rem 0 0; }
+.v-next { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.v-pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+.v-pill:hover { background: var(--accent); color: #fff; }
+.v-jump { margin-top: 0.8rem; }
+.v-jump ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0; padding: 0; list-style: none; }
+.v-jump a { display: inline-flex; align-items: center; min-height: 40px; color: var(--mute); font-size: 0.92rem; text-underline-offset: 4px; }
+.v-jump a:hover { color: var(--accent); }
+.v-next li:not(:first-child) { display: none; }
+.v-next a { display: inline-flex; flex-wrap: wrap; gap: 0 0.45rem; align-items: baseline; min-height: 44px; padding: 0.5rem 0; color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.v-next span { padding: 0 0.35rem; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.v-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin: 1.6rem 0 0; }
+.v-actions a:not(.v-btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 5px; }
+.v-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; transition: filter 0.2s; }
+.v-btn:hover { filter: brightness(1.2); }
+.v-btn.light { background: #fff; color: var(--ink); margin-top: 1.5rem; }
+.v-hero-pic { position: relative; display: block; min-height: 20rem; background: #000; overflow: hidden; }
+.v-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+@media (min-width: 760px) {
+  .v-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: min(42rem, calc(100svh - 5rem)); }
+  .v-id { display: flex; flex-direction: column; justify-content: center; }
+}
+/* theatre hero: the portrait sits inside the frame with room around it, not bled to the edge */
+.v-hero-pic.inset { margin: 0 clamp(1rem, 4vw, 3rem) 2rem; min-height: 26rem; }
+.v-hero-pic.inset .v-hero-img { object-position: 55% 30%; }
+@media (min-width: 760px) { .v-hero-pic.inset { margin: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem) 0; } }
+/* analyst hero, read like a CV: portrait · name and summary · skills, certificates and awards; one padding for the whole row so the three tops line up */
+.v-hero.cv { min-height: 0; gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem); align-items: start; }
+.v-hero.cv .v-id { padding: 0; }
+.v-hero-pic.small { min-height: 0; aspect-ratio: 4 / 5; width: min(70vw, 22rem); background: #fff; }
+.v-hero-pic.small .v-hero-img { object-position: 50% 30%; }
+.v-facts { display: grid; gap: 0.9rem; margin: 0; font-size: 0.88rem; line-height: 1.45; }
+.v-facts dt { font-weight: 700; }
+.v-facts dd { margin: 0.15rem 0 0; color: var(--mute); }
+@media (min-width: 760px) {
+  .v-hero.cv { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); }
+  .v-hero-pic.small { width: 100%; }
+  .v-hero.cv .v-facts { grid-column: 2; }
+}
+@media (min-width: 1200px) {
+  .v-hero.cv { grid-template-columns: minmax(0, 20rem) minmax(0, 1.5fr) minmax(0, 1fr); }
+  .v-hero.cv .v-facts { grid-column: 3; }
+}
+
+/* sections */
+.v-band { padding: clamp(3rem, 7vw, 5.5rem) 0; background: var(--paper); border-top: 1px solid var(--line); }
+.v-band.alt, main > .band { background: var(--band); }
+main > .band .node::before { background: var(--band); }
+.v-band.dark { background: var(--accent); color: #fff; border: 0; --mute: rgba(255, 255, 255, 0.8); --line: rgba(255, 255, 255, 0.35); }
+.v-band h2, main > .band h2 { margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); font-size: clamp(1.9rem, 4.5vw, 3.2rem); letter-spacing: -0.04em; line-height: 1; font-weight: 700; }
+.v-band h2::before, main > .band h2::before { content: ''; display: block; width: 3rem; height: 3px; background: var(--accent); margin-bottom: 1rem; }
+.v-band.dark h2::before { background: #fff; }
+main > .band { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.v-sub { margin: 0 0 1rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mute); }
+.v-lead { margin: -0.8rem 0 1.8rem; color: var(--mute); }
+.v-lead a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; white-space: nowrap; }
+.v-band .when { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--mute); }
+.v-band h3 { text-wrap: balance; }
+.v-go { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: auto; padding-top: 0.6rem; color: var(--accent); font-weight: 700; }
+.v-go span { text-decoration: underline; text-underline-offset: 5px; }
+.v-go svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.v-two { display: grid; gap: 2.5rem clamp(2rem, 5vw, 4rem); }
+@media (min-width: 900px) { .v-two { grid-template-columns: 1fr 1fr; } }
+
+/* selected works: a rail scrolled by hand (no autoplay); buttons step one card */
+.v-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.v-rail-nav { display: flex; gap: 0.5rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.v-card { flex: 0 0 min(23rem, 82%); scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); }
+.v-card-pic { display: block; height: 15rem; background: var(--stone); }
+.v-card-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v-card-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 0.6rem; }
+.v-card h3 { margin: 0.3rem 0 0; font-size: 1.2rem; line-height: 1.18; letter-spacing: -0.02em; }
+.v-tag { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.v-card.text { background: var(--ink); color: #fff; --mute: rgba(255, 255, 255, 0.75); }
+.v-card.text .v-tag, .v-card.text .v-go { color: #fff; }
+.v-card-text { margin: 1rem 0 0; }
+.v-card.wide { flex-basis: min(30rem, 86%); }
+.v-card .v-shot { border: 0; border-bottom: 1px solid var(--line); }
+.v-shot.empty { display: grid; place-items: center; padding: 1rem; background: var(--stone); color: var(--mute); font-size: 0.9rem; font-weight: 700; text-align: center; }
+.v-card .v-card-text { font-size: 0.95rem; }
+
+/* on stage: compact cards; the next date as text, the ticket link under it */
+.v-now { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.v-now > li { display: flex; flex-direction: column; padding: 1rem 1.1rem; background: var(--paper); border-top: 5px solid var(--c, var(--accent)); } /* --c: the work's colour from shows.json, as on /links */
+.v-phase { margin: 0.7rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--line); font-size: 0.9rem; line-height: 1.45; }
+.v-phase .when { display: block; margin: 0 0 0.15rem; }
+.v-now h3 { margin: 0; font-size: 1.1rem; line-height: 1.2; letter-spacing: -0.02em; }
+.v-now h3 a { text-underline-offset: 4px; }
+.v-roles { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.45; }
+.v-when-next { margin: auto 0 0; padding-top: 0.8rem; }
+.v-when-next p { margin: 0; font-size: 0.9rem; font-weight: 700; }
+.v-soon { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.9rem; color: var(--mute); }
+.v-when-next a, .v-out { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.9rem; font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
+
+/* all credits: companies and the technical practice above the filters; the practice text runs the full width */
+.v-companies { margin-bottom: 2.5rem; }
+.v-companies ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin: 0; padding: 0; list-style: none; }
+.v-companies li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.v-companies h4 { margin: 0; font-size: 1.1rem; letter-spacing: -0.02em; }
+.v-companies li p:not(.when) { margin: 0.4rem 0 0; color: var(--mute); font-size: 0.95rem; }
+.v-practice { display: grid; gap: 0.4rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.v-practice h4 { margin: 0; font-size: 1.1rem; letter-spacing: -0.02em; }
+.v-practice p { margin: 0; color: var(--mute); font-size: 0.95rem; }
+.v-out { display: inline-flex; margin-top: 0.1rem; min-height: 32px; }
+
+/* teaching and training: rows with the year in front; training folds after eight */
+.v-rows, .v-cvlist { margin: 0; padding: 0; list-style: none; }
+.v-rows li { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.v-rows .yr, .v-cvlist .yr { font-size: 0.9rem; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.v-rows strong { display: block; font-weight: 700; line-height: 1.3; }
+.v-rows strong a { text-underline-offset: 4px; }
+.v-rows .when { display: block; }
+.v-more { margin-top: 0.2rem; }
+.v-more summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+
+/* skills */
+.v-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.6rem clamp(1.5rem, 4vw, 3rem); margin: 0; padding: 0; list-style: none; }
+.v-skills li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.v-skills h3 { margin: 0; font-size: 1.1rem; letter-spacing: -0.02em; }
+.v-skills p { margin: 0.4rem 0 0; color: var(--mute); font-size: 0.95rem; }
+.v-k { font-weight: 700; color: var(--ink); }
+@media (min-width: 900px) { .v-skills.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* CV and contact */
+.v-docs { margin: 0; padding: 0; list-style: none; }
+.v-docs li { display: grid; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.v-docs .links { gap: 0 1.4rem; }
+.v-docs .links a { font-size: 1rem; }
+.v-reach { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.v-reach a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 5px; }
+.v-band.dark a:focus-visible { outline-color: #fff; }
+
+/* analyst: project screenshots in the carousel, then a CV list */
+.v-projects { display: grid; gap: 2.5rem clamp(1.5rem, 4vw, 3rem); margin: 0 0 3rem; padding: 0; list-style: none; }
+@media (min-width: 900px) { .v-projects { grid-template-columns: 1fr 1fr; } }
+.v-projects li { display: flex; flex-direction: column; }
+.v-shot { display: block; aspect-ratio: 2000 / 1039; overflow: hidden; border: 1px solid var(--line); background: var(--stone); }
+.v-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.4s var(--ease); }
+.v-shot:hover img { transform: scale(1.02); }
+.v-projects h3 { margin: 1rem 0 0; font-size: 1.35rem; letter-spacing: -0.025em; line-height: 1.15; }
+.v-projects h3 a { text-underline-offset: 5px; }
+.v-projects p:not(.when) { margin: 0.6rem 0 0; max-width: 60ch; }
+.v-cvlist li { display: grid; gap: 0.2rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.v-cvlist h3, .v-cvlist h4 { margin: 0; font-size: 1.12rem; letter-spacing: -0.02em; line-height: 1.25; }
+.v-cvlist p:not(.when) { margin: 0.5rem 0 0; max-width: 68ch; }
+@media (min-width: 700px) { .v-cvlist li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.2rem 1.25rem; } .v-cvlist .yr { padding-top: 0.15rem; } }
